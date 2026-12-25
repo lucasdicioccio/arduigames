@@ -3,8 +3,10 @@
 
 Shows how much of the pinned plan is done (features and steps), the plan's
 status mix, and how many decisions wait on a person: unanswered chat forms,
-developer escalations and pull requests awaiting merge (cards in review with
-a PR link; reviews without one are shown apart, as they are probably stale). Refreshes every
+developer escalations with the decisions they wait on (their unanswered
+questions), and pull requests awaiting merge (cards in review with a PR
+link; reviews without one are shown apart, as they are probably stale). Above
+five escalations the tile turns red. Refreshes every
 minute. Needs the board running games/hostlink.
 
     python3 host/projectz_dash.py [--key NAME ...] [--base-url URL] [--every S] [--rotate S]
@@ -34,12 +36,13 @@ CONF = pathlib.Path.home() / ".config" / "projectz"
 BG, FG, DIM = rgb(14, 16, 28), rgb(236, 232, 220), rgb(130, 128, 150)
 TRACK, HEAD = rgb(44, 48, 70), rgb(255, 210, 110)
 GOOD, WARN, BAD = rgb(80, 200, 120), rgb(240, 180, 60), rgb(230, 80, 70)
-TILE, TILE_HOT = rgb(30, 34, 56), rgb(96, 60, 20)
+TILE, TILE_HOT, TILE_ALARM = rgb(30, 34, 56), rgb(96, 60, 20), rgb(150, 28, 28)
 STATUS_COLOURS = [("untriaged", rgb(110, 110, 130)), ("todo", rgb(70, 110, 190)),
                   ("doing", rgb(240, 180, 60)), ("review", rgb(190, 110, 220)),
                   ("done", rgb(80, 200, 120))]
 DECISIONS = [("forms", "Chat forms"), ("escalations", "Escalations"),
              ("review", "Awaiting merge")]
+ALARM_ABOVE = {"escalations": 5}   # tile turns red above this many
 
 
 # ---------------------------------------------------------------- data
@@ -82,13 +85,16 @@ class Project:
             status = Counter(c.get("status") for c in cards)
             done_steps = sum(1 for s in steps if s.get("status") == "done")
             reviews = [c for c in cards if c.get("status") == "review"]
+            escalations = ov.get("developerEscalations") or []
+            decisions = pending_decisions(self, escalations) if escalations else 0
             with_pr = sum(1 for c in reviews if has_pr(c))
             self.data = {
                 "pinned": bool(ov.get("pinnedPlan")),
                 "features": len(cards), "done": status.get("done", 0), "status": status,
                 "steps": len(steps), "done_steps": done_steps,
                 "forms": forms.get("count", 0),
-                "escalations": len(ov.get("developerEscalations") or []),
+                "escalations": len(escalations),
+                "decisions": decisions,                     # their unanswered questions
                 "review": with_pr,                          # a PR waits on a merge
                 "review_nopr": len(reviews) - with_pr,      # in review, but no PR linked
             }
@@ -109,6 +115,21 @@ def has_pr(card):
     for note in card.get("notes") or []:
         links += (note.get("metadata") or {}).get("rampup/links") or []
     return any(isinstance(l, dict) and l.get("kind") in PR_KINDS for l in links)
+
+
+def pending_decisions(project, escalations):
+    """Questions waiting on open escalations. An escalation's questions are all
+    answered by the resolution that closes it (a question needing clarification
+    becomes a new escalation), so every question on an open one is pending; an
+    escalation filed without questions is one decision. The questions are in
+    the escalation feature's metadata ("rampup/questions")."""
+    features = {f["id"]: f for f in project.get(f"/projects/{project.id}/features")}
+    total = 0
+    for e in escalations:
+        meta = (features.get(e.get("escalationFeatureId")) or {}).get("metadata") or {}
+        questions = meta.get("rampup/questions")
+        total += max(1, len(questions) if isinstance(questions, (list, dict)) else 0)
+    return total
 
 
 def usable_projects(base, entries):
@@ -163,9 +184,13 @@ class Dashboard:
                                 d["pinned"]), lambda: self.completion(d))
         self.put("mix", tuple(sorted(d["status"].items())), lambda: self.mix(d))
         for i, (key, label) in enumerate(DECISIONS):
-            extra = d.get("review_nopr", 0) if key == "review" else 0
-            self.put(("tile", i), (d[key], extra), lambda i=i, key=key, label=label, extra=extra:
-                     self.tile(i, label, d[key], extra))
+            extra = (f"+{d['review_nopr']} in review, no PR" if key == "review" and d.get("review_nopr")
+                     else f"{d['decisions']} decision{'s' * (d['decisions'] != 1)} pending"
+                     if key == "escalations" and d.get("decisions") else "")
+            alarm = d[key] > ALARM_ABOVE.get(key, float("inf"))
+            self.put(("tile", i), (d[key], extra, alarm),
+                     lambda i=i, key=key, label=label, extra=extra, alarm=alarm:
+                     self.tile(i, label, d[key], extra, alarm))
 
     def header(self, title, index, total):
         b = self.b
@@ -212,18 +237,19 @@ class Dashboard:
             b.text(cx + 9, 149, str(d["status"].get(name, 0)), fg=FG)
             b.text(cx, 161, name[:7], fg=DIM)
 
-    def tile(self, i, label, n, extra=0):
+    def tile(self, i, label, n, extra="", alarm=False):
         b = self.b
         y = 180 + i * 46
         hot = n > 0
-        b.fill_round_rect(6, y, 228, 40, 6, TILE_HOT if hot else TILE)
-        if extra:   # e.g. cards in review with no PR linked: probably stale
+        b.fill_round_rect(6, y, 228, 40, 6, TILE_ALARM if alarm else TILE_HOT if hot else TILE)
+        if extra:   # a second line: reviews without a PR, decisions pending
             b.text(16, y + 10, label, fg=FG)
-            b.text(16, y + 23, f"+{extra} in review, no PR", fg=WARN)
+            b.text(16, y + 23, extra, fg=FG if alarm else WARN)
         else:
             b.text(16, y + 16, label, fg=FG)
         num = str(n)
-        b.text(222 - len(num) * 18, y + 8, num, size=3, fg=WARN if hot else DIM)
+        b.text(222 - len(num) * 18, y + 8, num, size=3,
+               fg=FG if alarm else WARN if hot else DIM)
 
     def reset(self):
         self.shown = {}
