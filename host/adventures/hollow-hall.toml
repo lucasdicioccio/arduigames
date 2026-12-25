@@ -1,0 +1,926 @@
+# Room for One More: a medium haunted-castle comedy for grown-ups (English).
+# You are a ghost-relocation consultant. Hollow Hall is becoming a B&B, and its
+# resident ghosts must be settled first. Your job sheet lists four. Your badge says five.
+
+[meta]
+title = "Room for One More"
+lang = "en"
+audience = "adults"
+start = "drive"
+cover = "drive"
+intro = "Hollow Hall is becoming a bed-and-breakfast, and you have been hired to settle its ghosts. Four of them, says your job sheet. The badge on your clipboard says five. Odd."
+counter = { label = "Settled", total = 5, left = "{n} to go.", done = "Five of five. Including you." }
+stash = ["jobsheet", "brochure"]
+walkthrough = [
+  "Enter the hall", "Kitchen", "Take the lantern", "Down to the cellar", "Open the trunk",
+  "Take the shovel", "Up to the kitchen", "Back to the hall", "Gallery upstairs", "Talk to Hobb",
+  "Give him his cap", "Vacant possession", "The solar", "Your Ladyship", "Ask about the will",
+  "Back to gallery", "Down to the hall", "Library", "Browse the shelves", "Open «Thrift»",
+  "Back to the hall", "Gallery upstairs", "The solar", "Open the box", "Read her the will",
+  "Back to gallery", "Down to the hall", "Courtyard", "The yew walk", "Dig by the stone",
+  "Back to courtyard", "Throw the ball", "The stables", "Take the rope", "Back to courtyard",
+  "The chapel", "Talk to Edmund", "Back to courtyard", "Back to the hall", "Gallery upstairs",
+  "Tower stairs", "Talk to the lady", "Tie the rope on", "Ring the bell", "«Different bells»",
+  "Down the stairs", "Down to the hall", "Look in the mirror", "Read the register",
+  "Check in: Room 5",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+jester = [
+  "Y.......Y.",
+  "RR..Y..YY.",
+  ".RR.Y.YY..",
+  "..RRYYY...",
+  "..WWWWWW..",
+  "..WKWWKW..",
+  "..WWWWWW..",
+  "...WRRW...",
+  ".RRRYYYY..",
+  "WRRRYYYYW.",
+  ".RRRYYYY..",
+  "..RR..YY..",
+  "..WW..WW..",
+]
+dowager = [
+  "..Y.Y.Y..",
+  "..YYYYY..",
+  "..WWWWW..",
+  ".WWWWWWW.",
+  ".WKWWWKW.",
+  ".WWWWWWW.",
+  "..WWAWW..",
+  ".IWIWIWI.",
+  "IIIIIIIII",
+  "IWIIIIIWI",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  ".IIIIIII.",
+  "..I.I.I..",
+]
+lady = [
+  "...FFF...",
+  "..FWWWF..",
+  "..FKWKF..",
+  "..FWWWF..",
+  "..FWRWF..",
+  "..FWWWF..",
+  "..IIIII..",
+  ".IIIIIII.",
+  "W.IIIII.W",
+  "..IIIII..",
+  ".IIIIIII.",
+  "IIIIIIIII",
+  "I.I.I.I.I",
+]
+dog = [
+  "..........II..",
+  ".........IIKI.",
+  "I........IIIIK",
+  ".I......IIII..",
+  "..IIIIIIIII...",
+  "..IIIIIIIII...",
+  "..III....II...",
+  "..I.I....I.I..",
+  "..I.I....I.I..",
+]
+bell = [
+  "...YY...",
+  "..YYYY..",
+  ".YYYYYY.",
+  ".YYYYYY.",
+  ".YYYYYY.",
+  "YYYYYYYY",
+  "...oo...",
+]
+bus = [
+  "RRRRRRRRRRRRRRRR",
+  "RSSRSSRSSRSSRSSR",
+  "RSSRSSRSSRSSRSSR",
+  "RRRRRRRRRRRRRRRR",
+  "RRRRRRRRRRRRRRRY",
+  ".KK.........KK..",
+]
+
+[icons]
+clipboard = [
+  "....AAAA....",
+  "..OOAAAAOO..",
+  "..OWWWWWWO..",
+  "..OWKKKKWO..",
+  "..OWWWWWWO..",
+  "..OWKKKWWO..",
+  "..OWWWWWWO..",
+  "..OWKKKKWO..",
+  "..OWWWWWWO..",
+  "..OOOOOOOO..",
+]
+leaflet = [
+  "............",
+  ".WWWWWWWWWW.",
+  ".WSSSSSSSSW.",
+  ".WSASSSSASW.",
+  ".WSAAAAAASW.",
+  ".WSAAoAAASW.",
+  ".WGGGGGGGGW.",
+  ".WWKKKKKKWW.",
+  ".WWWWWWWWWW.",
+  "............",
+]
+scroll = [
+  "............",
+  "..WWWWWWWW..",
+  ".WWWWWWWWWW.",
+  "..WKKKKKKW..",
+  "..WWWWWWWW..",
+  "..WKKKKWWW..",
+  "..WWWWWRRW..",
+  "..WKKWWRRW..",
+  ".WWWWWWWWWW.",
+  "..WWWWWWWW..",
+]
+cap = [
+  "Y..........Y",
+  "RR...Y....YY",
+  ".RR.YYY..YY.",
+  ".RRRYYYYYYY.",
+  "..RRRYYYYY..",
+  "..RRRRYYYY..",
+  "..WWWWWWWW..",
+  "..WWWWWWWW..",
+  "............",
+  "............",
+]
+ball = [
+  "............",
+  "....oooo....",
+  "...oOOOOo...",
+  "..oOOWOOOo..",
+  "..oOOOOOOo..",
+  "..oWWWWWWo..",
+  "..oOOOOOOo..",
+  "...oOOOOo...",
+  "....oooo....",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.jobsheet]
+icon = "clipboard"
+text = "Job sheet, Hollow Hall: one dowager, one jester, two lovers, one dog. Fee on completion. Tap it again to check your notes."
+[[items.jobsheet.use]]
+do = ["hint"]
+say = "You flip through your notes."
+
+[items.brochure]
+icon = "leaflet"
+text = "The estate agent's brochure: «Charming castle, 14 bedrooms, moat (dry). Sold with vacant possession.»"
+
+[items.lantern]
+icon = "lantern"
+text = "A brass kitchen lantern. Steady light, no draughts."
+
+[items.key]
+icon = "key"
+text = "A tiny brass key, from the one book nobody ever read."
+
+[items.will]
+icon = "scroll"
+text = "A will, sealed in red wax, in a spiky and very determined hand."
+
+[items.cap]
+icon = "cap"
+text = "A jester's cap with three bells. It jingles reproachfully."
+
+[items.shovel]
+icon = "shovel"
+text = "A rusty shovel. It has buried things before, and is not ashamed."
+
+[items.ball]
+icon = "ball"
+text = "A chewed leather ball, dug up from under the yew. Still faintly doggy."
+
+[items.rope]
+icon = "rope"
+text = "A coil of stout stable rope. Long enough for most purposes."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!trusted"
+text = "Lady Agatha, in the solar, insists on proper address. A duchess is «Your Grace». A mere lady is not."
+[[hints]]
+when = "!told"
+text = "Now ask the dowager about the will."
+[[hints]]
+when = "!thrift_open"
+text = "Bertram scribbled in every book he read. Browse the library for the one he never opened."
+[[hints]]
+when = "!dowager_ok"
+text = "Open her writing box with the little key, then read her what is inside."
+[[hints]]
+when = "!has:lantern !cap_found"
+text = "Old trunks end up in cellars, and the cellar is dark. The kitchen will have a lantern."
+[[hints]]
+when = "!cap_found"
+text = "Look for Hobb's trunk in the cellar, under the kitchen."
+[[hints]]
+when = "!cap_given"
+text = "Give Hobb his cap in the minstrels' gallery."
+[[hints]]
+when = "!jester_ok"
+text = "Two words a lawyer would love. Your brochure is full of lawyer words."
+[[hints]]
+when = "!dug !has:shovel"
+text = "The dog keeps looking at the yew walk. Something's buried there. The cellar has a shovel."
+[[hints]]
+when = "!dug"
+text = "Dig by the little stone in the yew walk."
+[[hints]]
+when = "!dog_ok"
+text = "What does every dog want? Throw him the ball, in the courtyard."
+[[hints]]
+when = "!rope_tied !has:rope"
+text = "The great bell in the tower has no rope. The stables will have some."
+[[hints]]
+when = "!rope_tied"
+text = "Tie the rope to the great bell, up the tower stairs."
+[[hints]]
+when = "!lovers_ok !met_edmund"
+text = "Hear Sir Edmund's side, in the chapel."
+[[hints]]
+when = "!lovers_ok !met_marg"
+text = "Hear Lady Marguerite's side, in the bell tower."
+[[hints]]
+when = "!lovers_ok"
+text = "Ring the great bell. Then think: «meet me at the bell». Which bell did each of them mean?"
+[[hints]]
+when = "!register_read"
+text = "Four settled, badge says five. Look in the hall mirror, then read the guest register."
+[[hints]]
+text = "Your own handwriting, 1923. Decide how to sign the register: stay, or depart."
+
+# ---------------------------------------------------------------- rooms
+[rooms.drive]
+title = "The gravel drive"
+text = "Hollow Hall looms over its dry moat, all turrets and ivy. A sign promises a B&B. Your car is nowhere to be seen. You don't quite recall arriving."
+art = [
+  ["sky", "dusk", 40],
+  ["moon", 68, 4],
+  ["rect", "A", 24, 14, 56, 40],
+  ["rect", "A", 24, 11, 27, 14], ["rect", "A", 30, 11, 33, 14], ["rect", "A", 36, 11, 39, 14],
+  ["rect", "A", 42, 11, 45, 14], ["rect", "A", 48, 11, 51, 14],
+  ["rect", "A", 14, 8, 26, 40],
+  ["rect", "A", 54, 8, 66, 40],
+  ["poly", "r", [12, 8, 20, 0, 28, 8]],
+  ["poly", "r", [52, 8, 60, 0, 68, 8]],
+  ["rect", "Y", 18, 14, 21, 18],
+  ["rect", "K", 58, 14, 61, 18],
+  ["rect", "K", 30, 20, 33, 25], ["rect", "Y", 47, 20, 50, 25],
+  ["door", 36, 28, 8, 12, "o"],
+  ["rect", "g", 14, 26, 18, 40], ["rect", "g", 62, 22, 66, 40],
+  ["ground", "grass", 40],
+  ["rect", "A", 0, 41, 79, 42],
+  ["sprite", "sign", 70, 36],
+  ["sprite", "bat", 34, 2],
+]
+[[rooms.drive.actions]]
+label = "Enter the hall"
+go = "hall"
+[[rooms.drive.actions]]
+label = "Read the sign"
+say = "«COMING SOON: HOLLOW HALL B&B. Ghost-free by spring!» Someone has added, in pencil: «we'll see»."
+[[rooms.drive.actions]]
+label = "Look for your car"
+say = "Gravel, ivy, one crow. No car. No car keys in your pockets, either. Perhaps you came by bus. Perhaps."
+
+[rooms.hall]
+title = "The great hall"
+text = "A vast hall: cold hearth, a fogged mirror, a guest register on the desk, a note pinned up. Stairs climb to the gallery; doors lead off everywhere."
+art = [
+  ["room", "stone", "stone", 38],
+  ["rect", "A", 2, 17, 24, 21],
+  ["rect", "K", 4, 21, 22, 38],
+  ["poly", "F", [7, 38, 13, 27, 19, 38], {when = "count>=4"}],
+  ["poly", "Y", [10, 38, 13, 31, 16, 38], {when = "count>=4"}],
+  ["rect", "Y", 30, 6, 42, 28],
+  ["rect", "I", 31, 7, 41, 27],
+  ["rect", "W", 32, 9, 36, 12, {when = "count<4"}],
+  ["rect", "W", 35, 16, 40, 20, {when = "count<4"}],
+  ["rect", "W", 32, 22, 37, 25, {when = "count<4"}],
+  ["rect", "o", 31, 22, 41, 27, {when = "count>=4"}],
+  ["rect", "K", 33, 14, 39, 21, {when = "count>=4"}],
+  ["torch", 48, 10],
+  ["rect", "O", 52, 28, 74, 38],
+  ["rect", "o", 52, 28, 74, 29],
+  ["rect", "W", 56, 25, 66, 28],
+  ["line", "K", 61, 25, 61, 28],
+  ["sprite", "candle", 69, 20],
+  ["sprite", "dog", 4, 40, {when = "dog_ok"}],
+]
+[[rooms.hall.texts]]
+when = "count>=4"
+text = "The hearth crackles and the hall feels almost lived-in. The mirror has cleared. The register lies open, as if waiting for you."
+[[rooms.hall.extras]]
+when = "dog_ok"
+text = " A ghostly wolfhound snores by the fire."
+[[rooms.hall.actions]]
+label = "Read the note"
+when = "count<2"
+say = "«Dear consultant, so sorry to miss you again! Help yourself to anything. Back soon. The Dunmores.»"
+[[rooms.hall.actions]]
+label = "Read the note"
+when = "count>=2"
+say = "A new note: «The agency rang. They say they haven't sent anyone in years! Some mix-up. Do carry on. The Dunmores.»"
+[[rooms.hall.actions]]
+label = "Look in the mirror"
+when = "count<4"
+say = "The glass is fogged with age. You can make out the hearth, the stairs, the desk... yourself, not so much. Must be the angle."
+[[rooms.hall.actions]]
+label = "Look in the mirror"
+when = "count>=4"
+say = "The fog has gone. The mirror shows the hearth, the stairs, the desk. It does not show you. You wave. Nothing waves back."
+[[rooms.hall.actions]]
+label = "Read the register"
+when = "count<4"
+say = "Last entry, 31 Oct 1923, in a hand rather like yours: «Ghost relocation consultant. Arrival: evening. Departure:» The rest is blank."
+[[rooms.hall.actions]]
+label = "Read the register"
+when = "count>=4 !register_read"
+do = ["set register_read", "found"]
+say = "1923. Your hand. Your job. You came to settle the ghosts and, somewhere along the way, became one. The pen lies ready. How will you sign?"
+[[rooms.hall.actions]]
+label = "Read the register"
+when = "register_read"
+say = "Your own signature, 1923. Arrival: evening. Departure: blank. The pen waits, patient as a ghost."
+[[rooms.hall.actions]]
+label = "Check in: Room 5"
+when = "register_read"
+do = ["end stay"]
+[[rooms.hall.actions]]
+label = "Write a departure"
+when = "register_read"
+do = ["end beyond"]
+[[rooms.hall.actions]]
+label = "Gallery upstairs"
+go = "minstrels"
+[[rooms.hall.actions]]
+label = "Library"
+go = "library"
+[[rooms.hall.actions]]
+label = "Kitchen"
+go = "kitchen"
+[[rooms.hall.actions]]
+label = "Courtyard"
+go = "courtyard"
+[[rooms.hall.actions]]
+label = "Out to the drive"
+go = "drive"
+
+[rooms.minstrels]
+title = "Minstrels' gallery"
+text = "A wooden gallery above the hall. A ghost in motley sits on the rail, swinging his legs, glum. «Hobb. Jester. Late. Very late.» Doors: solar, tower stairs."
+art = [
+  ["room", "wood", "wood", 34],
+  ["rect", "R", 6, 3, 14, 18], ["poly", "R", [6, 18, 10, 23, 14, 18]],
+  ["rect", "Y", 66, 3, 74, 18], ["poly", "Y", [66, 18, 70, 23, 74, 18]],
+  ["door", 20, 14, 9, 20, "o"],
+  ["door", 52, 14, 9, 20, "o"],
+  ["sprite", "jester", 30, 10, {scale = 2, when = "!jester_ok"}],
+  ["sprite", "jester", 35, 22, {when = "jester_ok"}],
+  ["dot", "R", 34, 18, {when = "jester_ok"}],
+  ["dot", "Y", 40, 15, {when = "jester_ok"}],
+  ["dot", "G", 45, 18, {when = "jester_ok"}],
+  ["rect", "O", 0, 36, 79, 38],
+  ["rect", "O", 4, 38, 5, 49], ["rect", "O", 14, 38, 15, 49], ["rect", "O", 24, 38, 25, 49],
+  ["rect", "O", 34, 38, 35, 49], ["rect", "O", 44, 38, 45, 49], ["rect", "O", 54, 38, 55, 49],
+  ["rect", "O", 64, 38, 65, 49], ["rect", "O", 74, 38, 75, 49],
+]
+[[rooms.minstrels.texts]]
+when = "jester_ok"
+text = "The gallery echoes with faint giggles: Hobb is rehearsing for the guests. Doors lead to the solar and the tower stairs."
+[[rooms.minstrels.actions]]
+label = "Talk to Hobb"
+when = "!cap_given !jester_ok"
+say = "«Died mid-joke. Quail's egg, wrong pipe. I'd do the setup, but without my cap I'm just a man in tights. My trunk's wherever they dump old trunks.»"
+[[rooms.minstrels.actions]]
+label = "Give him his cap"
+when = "has:cap !cap_given"
+do = ["take cap", "set cap_given"]
+say = "Jingle! Hobb lights up. «Ahem! What do you call a castle with no ghosts?» He freezes. «...Blast. Two words. A lawyer would love it.»"
+[[rooms.minstrels.actions]]
+label = "Ask for the setup"
+when = "cap_given !jester_ok"
+say = "«What do you call a castle with no ghosts? Two words, a lawyer would love it.» He squints at you. «Nice suit. Very 1923.»"
+[[rooms.minstrels.actions]]
+label = "A fixer-upper"
+when = "cap_given !jester_ok"
+say = "Hobb winces. «Too modern, and that's three words if you count the hyphen, which I do.» Try again."
+[[rooms.minstrels.actions]]
+label = "Ghost town"
+when = "cap_given !jester_ok"
+say = "«That's a town. Keep up.» Somewhere a cricket coughs. Try again."
+[[rooms.minstrels.actions]]
+label = "Vacant possession"
+when = "cap_given !jester_ok"
+do = ["take brochure", "set jester_ok", "found"]
+say = "Hobb howls, falls clean through the rail and floats back up wheezing. «VACANT POSSESSION!» He keeps your brochure for material."
+[[rooms.minstrels.actions]]
+label = "The solar"
+go = "solar"
+[[rooms.minstrels.actions]]
+label = "Tower stairs"
+go = "belfry"
+[[rooms.minstrels.actions]]
+label = "Down to the hall"
+go = "hall"
+
+[rooms.solar]
+title = "The solar"
+text = "A sunny room gone grey. The plaque says LADY AGATHA HOLLOW. Her ghost, in pearls, sits bolt upright by a locked writing box, glaring."
+art = [
+  ["room", "wood", "carpet", 38],
+  ["window", 58, 5, 16, 14],
+  ["rect", "Y", 40, 5, 50, 18], ["rect", "o", 41, 6, 49, 17],
+  ["ellipse", "P", 43, 8, 47, 13], ["rect", "r", 42, 13, 48, 17],
+  ["rect", "r", 52, 28, 68, 34],
+  ["rect", "Y", 59, 30, 61, 32],
+  ["rect", "R", 52, 25, 68, 27, {when = "box_open"}],
+  ["rect", "o", 48, 34, 72, 36],
+  ["rect", "o", 50, 36, 51, 46], ["rect", "o", 69, 36, 70, 46],
+  ["sprite", "dowager", 14, 12, {scale = 2}],
+]
+[[rooms.solar.texts]]
+when = "dowager_ok"
+text = "The solar is warm again. Lady Agatha is drafting house rules for the guests: no slamming doors, no singing, breakfast at eight sharp."
+[[rooms.solar.actions]]
+label = "Hello, Agatha"
+when = "!trusted"
+say = "The temperature drops ten degrees. «We have not been introduced, and at this rate we never shall be.» Try another greeting."
+[[rooms.solar.actions]]
+label = "Your Grace"
+when = "!trusted"
+say = "«I am not a duchess, and flattery is common.» She turns to the window. Try another greeting."
+[[rooms.solar.actions]]
+label = "Your Ladyship"
+when = "!trusted"
+do = ["set trusted"]
+say = "She inclines her head a quarter of an inch. «Finally, manners.» She peers at you. «You are very pale for a consultant, dear. Do eat something.»"
+[[rooms.solar.actions]]
+label = "Hiya, granny"
+when = "!trusted"
+say = "«Out.» A door you didn't know was there slams. Try another greeting."
+[[rooms.solar.actions]]
+label = "Ask about the will"
+when = "!trusted"
+say = "«I do not discuss family matters with persons who cannot address me properly.»"
+[[rooms.solar.actions]]
+label = "Ask about the will"
+when = "trusted !dowager_ok"
+do = ["set told"]
+say = "«Bertram forged it! The true will is in my box. I hid the key in the one book my nephew never opened. Which narrows it down: he opened all the others.»"
+[[rooms.solar.actions]]
+label = "Open the box"
+when = "!has:key !box_open"
+say = "Locked. A very small keyhole stares back at you."
+[[rooms.solar.actions]]
+label = "Open the box"
+when = "has:key !trusted"
+say = "«Hands OFF, whoever you are!» The lid slams on its own. Perhaps start with a proper greeting."
+[[rooms.solar.actions]]
+label = "Open the box"
+when = "has:key trusted"
+do = ["take key", "give will", "set box_open"]
+say = "The little key turns. Beneath pressed violets lies a will, sealed in red wax."
+[[rooms.solar.actions]]
+label = "Read her the will"
+when = "has:will"
+do = ["take will", "set dowager_ok", "found"]
+say = "«...I leave Hollow Hall to whoever fills it with guests.» A pause. «I wrote that. Before Bertram.» She beams. «An inn! Just as I wished.» She stays on, to supervise."
+[[rooms.solar.actions]]
+label = "Back to gallery"
+go = "minstrels"
+
+[rooms.library]
+title = "The library"
+text = "Shelves to the ceiling, smelling of damp and disappointment. Every book here belonged to Bertram, the dowager's nephew."
+art = [
+  ["room", "wood", "wood", 38],
+  ["rect", "o", 2, 3, 77, 33],
+  ["rect", "O", 2, 11, 77, 12], ["rect", "O", 2, 21, 77, 22], ["rect", "O", 2, 31, 77, 33],
+  ["rect", "F", 4, 5, 5, 11],
+  ["rect", "r", 6, 7, 7, 11],
+  ["rect", "g", 8, 7, 9, 11],
+  ["rect", "r", 11, 6, 12, 11],
+  ["rect", "R", 13, 6, 15, 11],
+  ["rect", "R", 16, 5, 17, 11],
+  ["rect", "g", 18, 5, 19, 11],
+  ["rect", "F", 21, 6, 22, 11],
+  ["rect", "B", 24, 7, 25, 11],
+  ["rect", "r", 26, 5, 28, 11],
+  ["rect", "N", 29, 5, 31, 11],
+  ["rect", "R", 33, 5, 35, 11],
+  ["rect", "S", 36, 7, 37, 11],
+  ["rect", "O", 38, 6, 39, 11],
+  ["rect", "g", 40, 5, 41, 11],
+  ["rect", "O", 43, 7, 44, 11],
+  ["rect", "B", 45, 6, 47, 11],
+  ["rect", "S", 48, 5, 49, 11],
+  ["rect", "O", 50, 5, 51, 11],
+  ["rect", "S", 52, 5, 54, 11],
+  ["rect", "N", 55, 6, 56, 11],
+  ["rect", "r", 57, 6, 59, 11],
+  ["rect", "r", 60, 6, 61, 11],
+  ["rect", "O", 63, 6, 65, 11],
+  ["rect", "N", 66, 7, 67, 11],
+  ["rect", "G", 69, 6, 70, 11],
+  ["rect", "g", 71, 5, 72, 11],
+  ["rect", "g", 73, 7, 74, 11],
+  ["rect", "G", 4, 14, 5, 21],
+  ["rect", "G", 6, 15, 8, 21],
+  ["rect", "F", 9, 15, 11, 21],
+  ["rect", "g", 12, 15, 14, 21],
+  ["rect", "g", 16, 14, 17, 21],
+  ["rect", "G", 18, 15, 19, 21],
+  ["rect", "F", 20, 14, 21, 21],
+  ["rect", "N", 22, 16, 24, 21],
+  ["rect", "R", 25, 16, 27, 21],
+  ["rect", "F", 28, 16, 30, 21],
+  ["rect", "O", 31, 14, 32, 21],
+  ["rect", "r", 33, 14, 34, 21],
+  ["rect", "r", 35, 14, 36, 21],
+  ["rect", "R", 37, 14, 38, 21],
+  ["rect", "N", 39, 14, 41, 21],
+  ["rect", "G", 44, 15, 46, 21],
+  ["rect", "N", 47, 16, 48, 21],
+  ["rect", "O", 49, 15, 50, 21],
+  ["rect", "G", 51, 14, 52, 21],
+  ["rect", "B", 54, 16, 55, 21],
+  ["rect", "S", 56, 14, 58, 21],
+  ["rect", "G", 60, 15, 62, 21],
+  ["rect", "B", 63, 16, 64, 21],
+  ["rect", "B", 65, 16, 66, 21],
+  ["rect", "g", 67, 15, 68, 21],
+  ["rect", "g", 69, 15, 71, 21],
+  ["rect", "F", 72, 14, 73, 21],
+  ["rect", "S", 4, 24, 5, 31],
+  ["rect", "R", 6, 24, 8, 31],
+  ["rect", "g", 9, 25, 10, 31],
+  ["rect", "N", 11, 25, 12, 31],
+  ["rect", "g", 13, 24, 14, 31],
+  ["rect", "N", 16, 24, 17, 31],
+  ["rect", "R", 18, 26, 20, 31],
+  ["rect", "r", 21, 25, 23, 31],
+  ["rect", "g", 24, 25, 25, 31],
+  ["rect", "N", 26, 25, 27, 31],
+  ["rect", "O", 29, 25, 31, 31],
+  ["rect", "G", 32, 26, 33, 31],
+  ["rect", "G", 35, 24, 36, 31],
+  ["rect", "G", 37, 26, 38, 31],
+  ["rect", "N", 39, 25, 41, 31],
+  ["rect", "R", 43, 24, 45, 31],
+  ["rect", "r", 47, 26, 49, 31],
+  ["rect", "g", 50, 25, 51, 31],
+  ["rect", "B", 52, 24, 53, 31],
+  ["rect", "N", 54, 24, 56, 31],
+  ["rect", "R", 57, 24, 58, 31],
+  ["rect", "S", 59, 25, 60, 31],
+  ["rect", "S", 61, 24, 63, 31],
+  ["rect", "O", 65, 24, 67, 31],
+  ["rect", "G", 68, 24, 70, 31],
+  ["rect", "r", 72, 26, 73, 31],
+  ["rect", "Y", 40, 14, 42, 21, {when = "!thrift_open"}],
+  ["rect", "O", 30, 40, 50, 42],
+  ["rect", "W", 34, 38, 44, 40],
+]
+[[rooms.library.actions]]
+label = "Browse the shelves"
+do = ["set shelves_seen"]
+say = "Bertram scrawled in every margin: «Dull!», «Sell this!», «Ha!». Every spine is cracked, except one pristine volume: «The Virtue of Thrift»."
+[[rooms.library.actions]]
+label = "Open «Thrift»"
+when = "shelves_seen !thrift_open"
+do = ["set thrift_open", "give key"]
+say = "The spine creaks: never opened. The pages are glued into a hollow, and in it lies a tiny brass key."
+[[rooms.library.actions]]
+label = "Read a sermon"
+when = "shelves_seen"
+say = "Bertram has written «Zzz» in the margin of every page. For once, he had a point."
+[[rooms.library.actions]]
+label = "Back to the hall"
+go = "hall"
+
+[rooms.kitchen]
+title = "The kitchen"
+text = "Copper pans, a cold iron range, a scrubbed table. A trapdoor in the floor leads down to the cellar."
+art = [
+  ["room", "stone", "stone", 36],
+  ["line", "K", 12, 0, 12, 5], ["ellipse", "F", 8, 5, 16, 12],
+  ["line", "K", 23, 0, 23, 5], ["ellipse", "F", 20, 5, 26, 10],
+  ["rect", "A", 50, 14, 76, 17],
+  ["rect", "K", 50, 17, 76, 36],
+  ["rect", "o", 54, 22, 64, 32],
+  ["rect", "A", 70, 0, 73, 14],
+  ["rect", "O", 6, 26, 36, 28],
+  ["rect", "O", 8, 28, 9, 36], ["rect", "O", 33, 28, 34, 36],
+  ["line", "K", 42, 3, 42, 8, {when = "!lantern_taken"}],
+  ["sprite", "lantern", 36, 8, {when = "!lantern_taken"}],
+  ["rect", "o", 20, 40, 36, 47],
+  ["box", "K", 20, 40, 36, 47],
+  ["dot", "Y", 28, 43],
+]
+[[rooms.kitchen.extras]]
+when = "!lantern_taken"
+text = " A brass lantern hangs on a hook."
+[[rooms.kitchen.actions]]
+label = "Take the lantern"
+when = "!lantern_taken"
+do = ["give lantern", "set lantern_taken"]
+say = "You unhook the lantern and light it. It burns steady and bright."
+[[rooms.kitchen.actions]]
+label = "Down to the cellar"
+when = "has:lantern"
+go = "cellar"
+[[rooms.kitchen.actions]]
+label = "Down to the cellar"
+when = "!has:lantern"
+say = "You peer through the trapdoor. Black as a coal cellar, because partly it is one. You'll want a light."
+[[rooms.kitchen.actions]]
+label = "Back to the hall"
+go = "hall"
+
+[rooms.cellar]
+title = "The cellar"
+text = "Barrels, cobwebs, and a battered trunk painted with faded diamonds, red and gold."
+art = [
+  ["room", "stone", "dirt", 36],
+  ["web", 0, 0],
+  ["web", 66, 0],
+  ["sprite", "barrel", 4, 24, {scale = 2}],
+  ["sprite", "barrel", 18, 28, {scale = 2}],
+  ["rect", "o", 38, 26, 62, 28],
+  ["rect", "r", 38, 28, 62, 40],
+  ["dot", "Y", 42, 32], ["dot", "Y", 48, 35], ["dot", "Y", 54, 32], ["dot", "Y", 60, 35],
+  ["dot", "R", 45, 37], ["dot", "R", 51, 31], ["dot", "R", 57, 37],
+  ["rect", "Y", 49, 28, 51, 30],
+  ["line", "O", 71, 16, 71, 34, {when = "!shovel_taken"}],
+  ["rect", "A", 68, 34, 74, 40, {when = "!shovel_taken"}],
+]
+[[rooms.cellar.extras]]
+when = "!shovel_taken"
+text = " A rusty shovel leans in the corner."
+[[rooms.cellar.actions]]
+label = "Open the trunk"
+when = "!cap_found"
+do = ["give cap", "set cap_found"]
+say = "Under moth-eaten motley lies a cap with three bells. It jingles accusingly, as if you were late."
+[[rooms.cellar.actions]]
+label = "Open the trunk"
+when = "cap_found"
+say = "Moth-eaten motley and a smell of old greasepaint. Nothing else of use."
+[[rooms.cellar.actions]]
+label = "Take the shovel"
+when = "!shovel_taken"
+do = ["give shovel", "set shovel_taken"]
+say = "You take the shovel. It has the air of a tool with stories."
+[[rooms.cellar.actions]]
+label = "Up to the kitchen"
+go = "kitchen"
+
+[rooms.courtyard]
+title = "The courtyard"
+text = "Cobbles and weeds under a pewter sky. Chapel to one side, stables to the other, and an avenue of yews behind."
+art = [
+  ["sky", "dusk", 34],
+  ["clouds", 3],
+  ["tree", "pine", 38, 34, 14],
+  ["tree", "pine", 46, 34, 11],
+  ["rect", "A", 2, 12, 24, 34],
+  ["poly", "A", [0, 12, 13, 3, 26, 12]],
+  ["rect", "Y", 11, 15, 14, 20],
+  ["door", 9, 24, 8, 10, "o"],
+  ["rect", "O", 54, 16, 78, 34],
+  ["poly", "o", [52, 16, 66, 8, 80, 16]],
+  ["door", 60, 22, 10, 12, "o"],
+  ["ground", "rock", 34],
+  ["sprite", "dog", 44, 32, {scale = 2, when = "!dog_ok"}],
+]
+[[rooms.courtyard.extras]]
+when = "!dog_ok"
+text = " A ghostly wolfhound guards the stable door, glancing at the yews."
+[[rooms.courtyard.actions]]
+label = "Pat the dog"
+when = "!dog_ok"
+say = "You expect your hand to pass through him. It doesn't. He's quite solid, to you. He sniffs your fingers, wags once, and looks pointedly at the yews."
+[[rooms.courtyard.actions]]
+label = "Throw the ball"
+when = "has:ball !dog_ok"
+do = ["take ball", "set dog_ok", "found"]
+say = "He bounds after it and drops it at your feet, tail going like a metronome. His collar says BISCUIT. Guard duty over, he trots in to claim the hearth."
+[[rooms.courtyard.actions]]
+label = "The stables"
+when = "dog_ok"
+go = "stables"
+[[rooms.courtyard.actions]]
+label = "The stables"
+when = "!dog_ok"
+say = "The wolfhound plants himself before the stable door and growls, low and sincere. Not without a very good reason, he says."
+[[rooms.courtyard.actions]]
+label = "The chapel"
+go = "chapel"
+[[rooms.courtyard.actions]]
+label = "The yew walk"
+go = "yews"
+[[rooms.courtyard.actions]]
+label = "Back to the hall"
+go = "hall"
+
+[rooms.yews]
+title = "The yew walk"
+text = "Yews clipped into lumpy chess pieces. Under the biggest, a little stone: GOOD BOY. The earth beside it is scratched, as if by paws that can't quite manage."
+art = [
+  ["sky", "dusk", 32],
+  ["ground", "grass", 32],
+  ["tree", "pine", 8, 40, 30],
+  ["tree", "round", 26, 34, 18],
+  ["tree", "pine", 62, 36, 26],
+  ["tree", "round", 76, 34, 16],
+  ["rect", "A", 42, 30, 50, 38],
+  ["rect", "K", 44, 32, 48, 32],
+  ["rect", "K", 44, 35, 48, 35],
+  ["ellipse", "O", 38, 39, 56, 44, {when = "!dug"}],
+  ["ellipse", "K", 40, 39, 54, 44, {when = "dug"}],
+  ["line", "O", 58, 26, 56, 40, {when = "dug"}],
+  ["rect", "A", 54, 40, 58, 44, {when = "dug"}],
+]
+[[rooms.yews.texts]]
+when = "dug"
+text = "Yews clipped into lumpy chess pieces. By the little GOOD BOY stone, a neat hole and a leaning shovel."
+[[rooms.yews.actions]]
+label = "Dig by the stone"
+when = "has:shovel !dug"
+do = ["take shovel", "set dug", "give ball"]
+say = "A few spadefuls down: a chewed leather ball. You leave the shovel standing in the hole, out of respect."
+[[rooms.yews.actions]]
+label = "Dig by the stone"
+when = "!has:shovel !dug"
+say = "You scrape with your fingers. The earth is as hard as Bertram's heart. A shovel would help."
+[[rooms.yews.actions]]
+label = "Back to courtyard"
+go = "courtyard"
+
+[rooms.stables]
+title = "The stables"
+text = "Empty stalls and a whiff of long-gone horses. Hay, harness, a horseshoe nailed up for luck, prongs down."
+art = [
+  ["room", "wood", "dirt", 36],
+  ["rect", "o", 20, 12, 22, 36],
+  ["rect", "o", 44, 12, 46, 36],
+  ["rect", "o", 0, 12, 79, 13],
+  ["rect", "Y", 4, 30, 18, 36],
+  ["rect", "Y", 26, 32, 40, 36],
+  ["rect", "A", 30, 4, 31, 8], ["rect", "A", 35, 4, 36, 8], ["rect", "A", 30, 3, 36, 4],
+  ["rect", "o", 63, 14, 65, 16],
+  ["sprite", "rope", 58, 15, {scale = 2, when = "!rope_taken"}],
+]
+[[rooms.stables.extras]]
+when = "!rope_taken"
+text = " A coil of stout rope hangs on a peg."
+[[rooms.stables.actions]]
+label = "Take the rope"
+when = "!rope_taken"
+do = ["give rope", "set rope_taken"]
+say = "You shoulder the coil. It's heavy, sound, and smells faintly of horse."
+[[rooms.stables.actions]]
+label = "Back to courtyard"
+go = "courtyard"
+
+[rooms.chapel]
+title = "The chapel"
+text = "Candles, dust, a little bell on the altar. A ghostly knight paces. «Sir Edmund Vane. She swore she'd meet me at the bell at midnight. She never came.»"
+art = [
+  ["room", "stone", "stone", 36],
+  ["rect", "N", 30, 3, 50, 22],
+  ["rect", "B", 32, 5, 48, 21],
+  ["rect", "R", 35, 8, 45, 18],
+  ["rect", "Y", 39, 5, 41, 21],
+  ["rect", "Y", 32, 11, 48, 12],
+  ["rect", "W", 28, 28, 52, 36],
+  ["sprite", "candle", 29, 20],
+  ["sprite", "candle", 46, 20],
+  ["sprite", "bell", 36, 21],
+  ["rect", "o", 2, 40, 22, 43],
+  ["rect", "o", 58, 40, 78, 43],
+  ["sprite", "knight", 56, 14, {scale = 2, tint = {A = "I", R = "S"}, when = "!lovers_ok"}],
+]
+[[rooms.chapel.texts]]
+when = "lovers_ok"
+text = "The chapel is empty and peaceful. Someone has carved two names in a heart on the front pew. The little altar bell gleams."
+[[rooms.chapel.actions]]
+label = "Talk to Edmund"
+when = "!lovers_ok"
+do = ["set met_edmund"]
+say = "«Midnight, 1702. Her note said: meet me at the bell. I stood by this very bell till dawn. If the great bell ever rang again, I'd know she was calling.»"
+[[rooms.chapel.actions]]
+label = "Ring altar bell"
+when = "!lovers_ok"
+say = "Tink. Sir Edmund sighs. «Not this one. The great bell, up the tower. Its rope rotted long ago.» He blinks. «You came through that door, you know. Not via it.»"
+[[rooms.chapel.actions]]
+label = "Back to courtyard"
+go = "courtyard"
+
+[rooms.belfry]
+title = "The bell tower"
+text = "Wind whistles round a great bronze bell with no rope. A lady in grey gazes down at the courtyard. «He promised to meet me at the bell. He never came.»"
+art = [
+  ["sky", "night", 49],
+  ["stars", 7],
+  ["moon", 60, 8],
+  ["rect", "A", 0, 0, 8, 49], ["rect", "A", 72, 0, 79, 49],
+  ["rect", "A", 0, 0, 79, 3],
+  ["rect", "o", 8, 4, 72, 6],
+  ["rect", "o", 0, 42, 79, 49],
+  ["sprite", "bell", 28, 6, {scale = 3}],
+  ["line", "O", 40, 27, 40, 42, {when = "rope_tied"}],
+  ["sprite", "lady", 52, 16, {scale = 2, when = "!lovers_ok"}],
+  ["sprite", "knight", 8, 18, {scale = 2, tint = {A = "I", R = "S"}, when = "rung !lovers_ok"}],
+]
+[[rooms.belfry.texts]]
+when = "lovers_ok"
+text = "The great bell hangs quiet, its new rope swaying. Carved on the beam: E + M, 1702. Beneath, freshly scratched by a ghostly fingernail: AT LAST."
+[[rooms.belfry.texts]]
+when = "rung"
+text = "The bell still hums. Sir Edmund and Lady Marguerite face each other across the boards, both furious, both waiting for you to take a side."
+[[rooms.belfry.texts]]
+when = "rope_tied"
+text = "Wind whistles round the great bronze bell, its new rope dangling. Lady Marguerite watches the courtyard, sighing."
+[[rooms.belfry.actions]]
+label = "Talk to the lady"
+when = "!lovers_ok"
+do = ["set met_marg"]
+say = "«Lady Marguerite. Midnight, 1702. I sent Edmund a note: meet me at the bell. I waited right here, beside it, until the cockerel. Men!»"
+[[rooms.belfry.actions]]
+label = "Tie the rope on"
+when = "has:rope"
+do = ["take rope", "set rope_tied"]
+say = "You knot the rope to the yoke and let it drop down the stairwell. Marguerite raises an eyebrow. «It's been silent since I have.»"
+[[rooms.belfry.actions]]
+label = "Ring the bell"
+when = "rope_tied !rung"
+do = ["set rung"]
+say = "BONG. The tower shudders. Sir Edmund bursts up through the floor. They see each other. «YOU!» they cry, and they do not mean it kindly."
+[[rooms.belfry.actions]]
+label = "«He stood you up»"
+when = "rung !lovers_ok"
+say = "Edmund bristles. «I did not!» The temperature drops sharply. Wrong answer."
+[[rooms.belfry.actions]]
+label = "«She stood you up»"
+when = "rung !lovers_ok"
+say = "Marguerite's eyes flash. «How DARE you.» A pigeon leaves in a hurry. Wrong answer."
+[[rooms.belfry.actions]]
+label = "«Different bells»"
+when = "rung !lovers_ok"
+do = ["set lovers_ok", "found"]
+say = "«The chapel bell?» «The GREAT bell!» Three centuries of sulking over one noun. They laugh till they glow, and drift off arm in arm."
+[[rooms.belfry.actions]]
+label = "Down the stairs"
+go = "minstrels"
+
+# ---------------------------------------------------------------- endings
+[rooms.stay]
+title = "Room 5"
+final = true
+text = "You sign: «Room 5. Staying on.» In spring the B&B opens. Reviews praise the dog, the jokes, the strict breakfasts, and the pale, helpful concierge."
+art = [
+  ["room", "stone", "stone", 38],
+  ["rect", "A", 2, 17, 24, 21],
+  ["rect", "K", 4, 21, 22, 38],
+  ["poly", "F", [7, 38, 13, 27, 19, 38]],
+  ["poly", "Y", [10, 38, 13, 31, 16, 38]],
+  ["sprite", "dog", 4, 40],
+  ["rect", "Y", 30, 4, 40, 18],
+  ["rect", "o", 31, 5, 39, 17],
+  ["rect", "Y", 33, 7, 37, 8], ["rect", "Y", 33, 8, 34, 11], ["rect", "Y", 33, 11, 37, 12],
+  ["rect", "Y", 36, 12, 37, 15], ["rect", "Y", 33, 15, 37, 16],
+  ["sprite", "ghost", 52, 10, {scale = 2}],
+  ["rect", "O", 46, 28, 78, 38],
+  ["rect", "o", 46, 28, 78, 29],
+  ["rect", "W", 56, 25, 66, 28],
+  ["sprite", "candle", 70, 20],
+]
+
+[rooms.beyond]
+title = "Departure"
+final = true
+text = "You write today's date. The pen goes through the paper, then your hand does. Biscuit walks you down the drive, where the bus you came on is finally waiting."
+art = [
+  ["sky", "dawn", 36],
+  ["sun", 64, 22],
+  ["rect", "A", 4, 18, 20, 36],
+  ["rect", "A", 2, 12, 8, 36], ["rect", "A", 16, 12, 22, 36],
+  ["rect", "Y", 11, 24, 13, 27],
+  ["ground", "grass", 36],
+  ["rect", "A", 0, 38, 79, 41],
+  ["sprite", "ghost", 22, 26, {tint = {W = "I"}}],
+  ["sprite", "dog", 33, 29],
+  ["sprite", "bus", 48, 24, {scale = 2}],
+]

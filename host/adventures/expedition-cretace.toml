@@ -1,0 +1,558 @@
+# Carnets du plateau: a short naturalist adventure for grown-ups (French).
+# 1907. A naturalist, a loyal guide and a pompous rival baron reach a hidden
+# plateau where dinosaurs survive. Photograph three species without disturbing
+# them, get down before the baron claims the place, and keep the secret.
+
+[meta]
+title = "Carnets du plateau"
+lang = "fr"
+audience = "adults"
+start = "camp"
+cover = "cirque"
+intro = "Journal, 3 mars 1907. Onze semaines de pirogue, de fièvre et de baron de Morteval. Le plateau nous domine. Ma mission : trois espèces, trois plaques, et ne rien déranger."
+counter = { label = "Plaques", total = 3 }
+stash = ["appareil", "lanterne", "verre", "journal"]
+walkthrough = [
+  "Parler au baron", "Vers la falaise", "Lire les caisses", "Emprunter la corde",
+  "item:lanterne", "Dans la grotte", "Photographier", "Vers le plateau",
+  "Le vieux campement", "Prendre le carnet", "item:carnet", "Retour au plateau",
+  "Le lac", "Mouiller un doigt", "Par la rive ouest", "Photographier", "Retour au plateau",
+  "Attendre midi", "Le pont de lianes", "Nouer la corde", "Traverser", "Photographier",
+  "Repasser le pont", "Retour au plateau", "Redescendre",
+  "item:lanterne", "Allumer la lampe", "Descendre", "Retour au camp", "Garder le secret",
+]
+
+# ---------------------------------------------------------------- pictures
+[sprites]
+mateo = [
+  "...YYYY...", ".YYYYYYYY.", "...OOOO...", "...OKOK...", "...OOOO...",
+  "..FRFRFR..", ".OFRFRFRO.", ".OFRFRFRO.", "..WWWWWW..", "..WW..WW..", "..oo..oo..",
+]
+baron = [
+  "...WWWW...", "..WWWWWW..", ".WWWWWWWW.", "...PPPP...", "...PYPK...",
+  "..KKPPKK..", "...PPPP...", "..RRRRRR..", ".RRRYYRRR.", ".PRRRRRRP.",
+  "..RRRRRR..", "..WW..WW..", "..KK..KK..",
+]
+prof = [
+  "...oooo...", "..oooooo..", "oooooooooo", "...PPPP...", "...PKPK...",
+  "...PPPP...", "..GGGGGG..", ".PGGWWGGP.", ".PGGGGGGP.", "..OOOOOO..",
+  "..OO..OO..", "..KK..KK..",
+]
+pendu = [".O.O", ".OOO", "OOOO", "OOOO", ".OO.", ".FF."]
+ptero = [
+  "O..........O", "OO........OO", ".OOO.OO.OOO.", "..OOOOOOOO..", ".....OOFF...", "......O.....",
+]
+cornu = [
+  "..........OO..", ".........OOOO.", "........OOKOOW", "..OOOOOOOOOOOW",
+  ".OOOOOOOOOOOO.", "OOOOOOOOOOOO..", "..OO.OO.OO....", "..oo.oo.oo....",
+]
+rexdort = [
+  "......RRRRRR......", "...RRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRKKRR",
+  ".RRRRRRRRRRRRRRRWW", "..rr..rr..........",
+]
+zz = ["WWW.", "..W.", ".W..", "WWW."]
+
+# ---------------------------------------------------------------- items
+[items.appareil]
+icon = ["............", "..AA........", ".KKKKKKKKKK.", ".KOOOOOOOOK.", ".KOOAAAAOOK.",
+        ".KOAKKKKAOK.", ".KOAKSKKAOK.", ".KOOAAAAOOK.", ".KKKKKKKKKK.", "............"]
+text = "Un appareil à plaques en acajou, lourd comme un remords. Il ne reste que trois plaques vierges : pas de deuxième essai."
+
+[items.lanterne]
+icon = "lantern"
+text = "Une lanterne à pétrole, fidèle compagne des nuits de chambre noire."
+[[items.lanterne.use]]
+when = "has:verre"
+do = ["take verre", "set verre_monte", "set rouge"]
+say = "Vous fixez le verre rubis devant la flamme. La lanterne ne jette plus qu'une lueur de forge, sourde et rouge."
+[[items.lanterne.use]]
+when = "rouge"
+do = ["clear rouge"]
+say = "Vous ôtez le verre rubis. Flamme blanche, crue, honnête."
+[[items.lanterne.use]]
+when = "verre_monte !rouge"
+do = ["set rouge"]
+say = "Vous remettez le verre rubis : la lanterne rougeoie de nouveau."
+
+[items.verre]
+icon = ["............", "...KKKKKK...", "..KRRRRRRK..", ".KRRWRRRRRK.", ".KRWRRRRRRK.",
+        ".KRRRRRRRRK.", ".KRRRRRRRrK.", "..KRRRRRrK..", "...KKKKKK...", "............"]
+text = "Un verre rubis de chambre noire. Sa lueur ne voile pas les plaques. Les yeux des bêtes nocturnes ne la voient pas non plus, prétend Mateo."
+
+[items.journal]
+icon = "book"
+text = "Votre journal d'expédition. Touchez-le pour relire la dernière entrée."
+[[items.journal.use]]
+when = "morteval_fui"
+say = "Journal : le baron redescend en jurant que la grotte est hantée. Nul ne le croira : il n'a aucune photographie."
+[[items.journal.use]]
+when = "count>=3"
+say = "Journal : trois espèces, trois plaques. Reste à redescendre avant que le baron ne monte."
+[[items.journal.use]]
+when = "count>=1"
+say = "Journal : une plaque exposée. Mes mains tremblent. Mateo dit que c'est la fièvre. C'est la science."
+[[items.journal.use]]
+say = "Journal : le baron prétend avoir vu le plateau le premier. Il prétend aussi avoir dîné avec le pape."
+
+[items.corde]
+icon = "rope"
+text = "Une corde de chanvre neuve, marquée MORTEVAL. Un emprunt, au sens le plus large."
+
+[items.carnet]
+icon = ["............", "..oooooooo..", "..oWWWWWWo..", "..oWKKKWWo..", "..oWWWWWWo..",
+        "..oWKKWOWo..", "..oWWWOOWo..", "..oWKKKWWo..", "..oooooooo..", "............"]
+text = "Le carnet d'A. Lenoir, 1883 : croquis, taches de thé, et une page cornée. Touchez-le pour la lire."
+[[items.carnet.use]]
+do = ["set lenoir_lu"]
+say = "«Le grand carnassier rouge chasse au cirque à l'aube, dort au zénith, boit au lac au couchant. Ne jamais le déranger. Ne jamais manquer de thé.»"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!corde_prise"
+text = "Mateo : «Les porteurs du baron ont laissé une corde au pied de la falaise. Il ne compte que ses médailles, professeur.»"
+[[hints]]
+when = "!verre_monte"
+text = "Mateo : «Mon grand-père chassait la nuit avec un chiffon rouge sur sa lampe. Les bêtes de nuit ne voient pas le rouge.»"
+[[hints]]
+when = "!photo_ptero"
+text = "Mateo : «A la lueur rouge, les bêtes de la grotte dorment. C'est le moment de les photographier.»"
+[[hints]]
+when = "!lenoir_lu"
+text = "Mateo : «Il y a un vieux campement au nord du plateau. Un Français, dit-on, qui prenait beaucoup de notes.»"
+[[hints]]
+when = "!photo_troupeau !vent"
+text = "Mateo : «Les bêtes du lac ont le nez fin. Sachez d'abord d'où vient le vent.»"
+[[hints]]
+when = "!photo_troupeau"
+text = "Mateo : «Le vent porte votre odeur. Approchez du côté où il s'en va, jamais du côté d'où il vient.»"
+[[hints]]
+when = "!pont_ok"
+text = "Mateo : «La main courante du pont est pourrie. Une corde neuve et une bonne attache, et on passe.»"
+[[hints]]
+when = "!photo_rex"
+text = "Mateo : «Relisez le carnet de Lenoir. Il y a une heure où le grand rouge dort dans son cirque.»"
+[[hints]]
+when = "!morteval_fui"
+text = "Mateo : «Le baron monte par la grotte. Rendez à ces bestioles leur lumière blanche, et laissez-les faire.»"
+[[hints]]
+text = "Mateo : «On redescend au camp, professeur. Et ensuite... c'est vous qui voyez.»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.camp]
+title = "Camp de base"
+text = "Tentes, fumée, moustiques. La falaise du plateau se perd dans les nuages. Sous sa tente rayée, le baron de Morteval astique ses médailles."
+art = [
+  ["sky", "day", 30],
+  ["clouds", 2],
+  ["poly", "o", [46, 30, 50, 6, 80, 6, 80, 30]],
+  ["rect", "g", 50, 4, 79, 7],
+  ["ground", "grass", 30],
+  ["tree", "palm", 8, 34, 20],
+  ["poly", "R", [52, 40, 61, 26, 70, 40], {when = "!morteval_fui"}],
+  ["line", "W", 61, 26, 61, 40, {when = "!morteval_fui"}],
+  ["line", "W", 57, 32, 56, 40, {when = "!morteval_fui"}],
+  ["line", "W", 65, 32, 66, 40, {when = "!morteval_fui"}],
+  ["poly", "A", [52, 40, 61, 34, 70, 40], {when = "morteval_fui"}],
+  ["sprite", "baron", 70, 28, {when = "!morteval_fui"}],
+  ["rect", "o", 33, 43, 41, 44],
+  ["poly", "F", [34, 43, 37, 36, 40, 43]],
+  ["dot", "Y", 37, 41],
+  ["sprite", "mateo", 20, 33],
+  ["sprite", "prof", 42, 32],
+]
+[[rooms.camp.texts]]
+when = "morteval_fui"
+text = "Le camp est calme. Le baron soigne son orgueil au bord du fleuve. Mateo bourre sa pipe et vous regarde : «Et maintenant, professeur ?»"
+[[rooms.camp.actions]]
+label = "Garder le secret"
+when = "morteval_fui"
+do = ["end secret"]
+[[rooms.camp.actions]]
+label = "Tout publier"
+when = "morteval_fui"
+do = ["end gloire"]
+[[rooms.camp.actions]]
+label = "Parler au baron"
+when = "!morteval_fui"
+say = "«Ah, le petit naturaliste ! Demain mes porteurs ouvrent la voie, et ce plateau portera mon nom. Terre de Morteval : cela sonne, non ?»"
+[[rooms.camp.actions]]
+label = "Consulter Mateo"
+do = ["hint"]
+[[rooms.camp.actions]]
+label = "Vers la falaise"
+when = "!morteval_fui"
+go = "falaise"
+
+[rooms.falaise]
+title = "Pied de la falaise"
+text = "La paroi monte droit vers le ciel, verte de mousse. Une fente noire s'ouvre à sa base. Près des caisses marquées MORTEVAL traîne une corde roulée."
+art = [
+  ["sky", "day", 49],
+  ["rect", "o", 26, 0, 79, 49],
+  ["line", "O", 34, 0, 32, 30], ["line", "O", 60, 0, 64, 24], ["line", "O", 74, 6, 72, 34],
+  ["rect", "g", 26, 0, 79, 2],
+  ["ground", "dirt", 42],
+  ["cave", 42, 22, 16, 20],
+  ["tree", "fern", 22, 44, 10],
+  ["rect", "O", 2, 34, 12, 43], ["box", "o", 2, 34, 12, 43],
+  ["rect", "O", 6, 26, 14, 33], ["box", "o", 6, 26, 14, 33],
+  ["line", "R", 4, 38, 10, 38],
+  ["sprite", "rope", 26, 36, {when = "!corde_prise"}],
+  ["sprite", "baron", 12, 30, {when = "morteval_fui", flip = true, tint = {W = "A", R = "A"}}],
+]
+[[rooms.falaise.texts]]
+when = "morteval_fui"
+text = "Le baron, couvert de guano, détale vers le camp avec ses porteurs. «Hantée ! Cette grotte est hantée !» Personne ne le suit pour vérifier."
+[[rooms.falaise.texts]]
+when = "corde_prise"
+text = "La paroi monte droit vers le ciel, verte de mousse. Une fente noire s'ouvre à sa base. Les caisses du baron montent la garde, une corde en moins."
+[[rooms.falaise.actions]]
+label = "Emprunter la corde"
+when = "!corde_prise"
+do = ["give corde", "set corde_prise"]
+say = "Un emprunt scientifique. Le baron l'aurait voulu, si on l'avait consulté."
+[[rooms.falaise.actions]]
+label = "Lire les caisses"
+say = "DYNAMITE. NE PAS SECOUER. Le baron compte donc ouvrir la falaise. Et le plateau avec, comme une boîte de sardines."
+[[rooms.falaise.actions]]
+label = "Dans la grotte"
+go = "grotte"
+[[rooms.falaise.actions]]
+label = "Retour au camp"
+go = "camp"
+
+[rooms.grotte]
+title = "La grotte"
+text = "Noir d'encre. L'air sent l'ammoniaque et le cuir mouillé. Au-dessus de vous, dans le noir, des centaines de choses respirent."
+art = [
+  ["fill", "K"],
+  ["ellipse", "r", -20, -10, 100, 70, {when = "rouge"}],
+  ["ellipse", "N", 30, 30, 50, 50, {when = "!rouge"}],
+  ["ellipse", "o", -20, -10, 100, 70, {when = "!rouge morteval_fui"}],
+  ["ellipse", "O", 10, 10, 70, 60, {when = "!rouge morteval_fui"}],
+  ["poly", "K", [0, 0, 4, 12, 8, 0, 14, 0, 17, 8, 20, 0]],
+  ["poly", "K", [60, 0, 64, 10, 68, 0, 72, 0, 76, 14, 80, 0]],
+  ["poly", "K", [0, 49, 6, 36, 12, 49]],
+  ["poly", "K", [66, 49, 72, 38, 80, 49]],
+  ["sprite", "pendu", 22, 1, {when = "rouge !morteval_fui"}],
+  ["sprite", "pendu", 29, 2, {when = "rouge !morteval_fui"}],
+  ["sprite", "pendu", 36, 1, {when = "rouge !morteval_fui"}],
+  ["sprite", "pendu", 43, 3, {when = "rouge !morteval_fui"}],
+  ["sprite", "pendu", 50, 1, {when = "rouge !morteval_fui"}],
+  ["sprite", "pendu", 57, 2, {when = "rouge !morteval_fui"}],
+  ["dot", "Y", 30, 6, {when = "!rouge !morteval_fui"}], ["dot", "Y", 32, 6, {when = "!rouge !morteval_fui"}],
+  ["dot", "Y", 50, 9, {when = "!rouge !morteval_fui"}], ["dot", "Y", 52, 9, {when = "!rouge !morteval_fui"}],
+  ["sprite", "baron", 66, 30, {when = "count>=3 !morteval_fui"}],
+  ["sprite", "prof", 26, 30],
+  ["sprite", "lamp", 38, 34, {when = "rouge", tint = {Y = "R"}}],
+  ["sprite", "lamp", 38, 34, {when = "!rouge", tint = {A = "W"}}],
+]
+[[rooms.grotte.texts]]
+when = "morteval_fui"
+text = "La voûte est vide : la colonie raccompagne le baron jusqu'au fleuve. Elle rentrera ce soir, plus fière que jamais."
+[[rooms.grotte.texts]]
+when = "count>=3"
+text = "Des jurons montent du boyau, avec une odeur de vétiver : le baron grimpe vers vous ! Au plafond, la colonie dort toujours, serrée comme un vestiaire."
+[[rooms.grotte.texts]]
+when = "rouge"
+text = "Sous la lueur rubis, la voûte est tapissée de reptiles ailés pendus tête en bas, becs serrés. Ils dorment. Un boyau monte vers le jour."
+[[rooms.grotte.actions]]
+label = "Allumer la lampe"
+when = "!rouge count>=3 !morteval_fui"
+do = ["set morteval_fui"]
+say = "Flamme blanche ! La colonie s'abat dans le boyau comme une avalanche de parapluies. En bas, un hurlement très aristocratique."
+[[rooms.grotte.actions]]
+label = "Allumer la lampe"
+when = "!rouge count<3"
+say = "Flamme blanche ! La voûte explose en cris et en ailes. Vous plongez au sol. Peu à peu, la colonie se raccroche, offensée."
+[[rooms.grotte.actions]]
+label = "Allumer la lampe"
+when = "!rouge morteval_fui"
+say = "La flamme éclaire une voûte vide et un tapis de guano. Le baron, lui, en a emporté une bonne part."
+[[rooms.grotte.actions]]
+label = "Avancer à tâtons"
+when = "!rouge !morteval_fui"
+say = "Votre front rencontre une stalactite. Là-haut, quelque chose remue. Il faut de la lumière, mais pas n'importe laquelle."
+[[rooms.grotte.actions]]
+label = "Photographier"
+when = "rouge !photo_ptero !morteval_fui"
+do = ["set photo_ptero", "found"]
+say = "Pose longue, souffle retenu. Clac. Pas un battement d'aile. Vous les baptisez Pendula noctivaga."
+[[rooms.grotte.actions]]
+label = "Vers le plateau"
+when = "rouge"
+go = "plateau"
+[[rooms.grotte.actions]]
+label = "Vers le plateau"
+when = "!rouge morteval_fui"
+go = "plateau"
+[[rooms.grotte.actions]]
+label = "Descendre"
+when = "count<3"
+go = "falaise"
+[[rooms.grotte.actions]]
+label = "Descendre"
+when = "morteval_fui"
+go = "falaise"
+[[rooms.grotte.actions]]
+label = "Descendre"
+when = "count>=3 !morteval_fui"
+say = "Impossible : le baron et trois porteurs bouchent le boyau. Et ils montent, au rythme des jurons."
+[[rooms.grotte.actions]]
+label = "Consulter Mateo"
+do = ["hint"]
+
+[rooms.plateau]
+title = "Le plateau"
+text = "Fougères géantes, brume tiède, et des cris qu'aucun manuel ne décrit. L'aube rosit un volcan. Au nord, un vieux campement ; à l'est, un lac ; à l'ouest, une gorge."
+art = [
+  ["sky", "dawn", 30, {when = "!midi !soir"}],
+  ["sky", "day", 30, {when = "midi"}],
+  ["sun", 8, 3, {when = "midi"}],
+  ["sky", "dusk", 30, {when = "soir"}],
+  ["volcano", 58, 30, 16],
+  ["ground", "grass", 30],
+  ["sprite", "dino", 22, 22, {tint = {G = "g", g = "o"}}],
+  ["tree", "fern", 8, 44, 16],
+  ["tree", "palm", 72, 48, 22],
+  ["tree", "fern", 34, 34, 8],
+  ["sprite", "prof", 42, 36],
+  ["sprite", "mateo", 54, 37],
+]
+[[rooms.plateau.texts]]
+when = "midi"
+text = "Midi écrase le plateau. Tout se tait, même les insectes, comme par respect pour la sieste de quelqu'un de très grand."
+[[rooms.plateau.texts]]
+when = "soir"
+text = "Le soir dore les fougères. Du côté du lac, un rugissement descend la gamme, lentement, comme un violoncelle qui aurait faim."
+[[rooms.plateau.actions]]
+label = "Le lac"
+go = "lac"
+[[rooms.plateau.actions]]
+label = "Le pont de lianes"
+go = "pont"
+[[rooms.plateau.actions]]
+label = "Le vieux campement"
+go = "bivouac"
+[[rooms.plateau.actions]]
+label = "Attendre midi"
+when = "!midi !soir"
+do = ["set midi"]
+[[rooms.plateau.actions]]
+label = "Attendre le soir"
+when = "midi"
+do = ["clear midi", "set soir"]
+[[rooms.plateau.actions]]
+label = "Bivouaquer"
+when = "soir"
+do = ["clear soir"]
+say = "Nuit agitée, pleine de bruits de mastication. Puis l'aube revient, et rosit le volcan comme si de rien n'était."
+[[rooms.plateau.actions]]
+label = "Consulter Mateo"
+do = ["hint"]
+[[rooms.plateau.actions]]
+label = "Redescendre"
+go = "grotte"
+
+[rooms.bivouac]
+title = "Vieux campement"
+text = "Une tente en lambeaux, une caisse de thé vide et une pancarte : «Parti chercher du thé. A. Lenoir, 1883.» Le thé était manifestement loin."
+art = [
+  ["sky", "day", 26],
+  ["ground", "dirt", 34],
+  ["tree", "round", 10, 36, 26],
+  ["tree", "fern", 70, 38, 14],
+  ["rect", "g", 0, 26, 79, 33],
+  ["poly", "A", [30, 42, 42, 24, 56, 42]],
+  ["poly", "K", [40, 42, 43, 32, 46, 42]],
+  ["dot", "o", 36, 34], ["dot", "o", 50, 36], ["dot", "o", 46, 30],
+  ["rect", "O", 58, 36, 70, 44], ["box", "o", 58, 36, 70, 44],
+  ["rect", "W", 61, 34, 67, 36, {when = "!lenoir_pris"}],
+  ["sprite", "sign", 18, 34],
+]
+[[rooms.bivouac.extras]]
+when = "!lenoir_pris"
+text = " Un carnet moisi dépasse de la caisse."
+[[rooms.bivouac.actions]]
+label = "Prendre le carnet"
+when = "!lenoir_pris"
+do = ["give carnet", "set lenoir_pris"]
+say = "Le carnet de Lenoir : croquis superbes, taches de thé, et une page soigneusement cornée. Touchez-le pour la lire."
+[[rooms.bivouac.actions]]
+label = "Fouiller la tente"
+say = "Une boussole folle, une chaussette orpheline, un sachet de thé vide. Lenoir voyageait léger, mais il voyageait mal."
+[[rooms.bivouac.actions]]
+label = "Retour au plateau"
+go = "plateau"
+
+[rooms.lac]
+title = "Le lac"
+text = "Un lac vert et tiède. Sur la rive nord, un troupeau d'herbivores à collerette broute les prêles. On peut les approcher par la rive est ou par l'ouest."
+art = [
+  ["sky", "day", 22, {when = "!soir"}],
+  ["sky", "dusk", 22, {when = "soir"}],
+  ["rect", "G", 0, 14, 79, 22],
+  ["tree", "fern", 6, 20, 8], ["tree", "fern", 74, 20, 9],
+  ["sea", 22],
+  ["sprite", "cornu", 22, 9, {when = "!soir !lac_proche"}],
+  ["sprite", "cornu", 40, 8, {when = "!soir !lac_proche", flip = true}],
+  ["sprite", "cornu", 54, 10, {when = "!soir !lac_proche"}],
+  ["sprite", "cornu", 14, 12, {when = "!soir lac_proche", scale = 2}],
+  ["sprite", "cornu", 46, 10, {when = "!soir lac_proche", scale = 2, flip = true}],
+  ["sprite", "bigdino", 40, 6, {when = "soir", scale = 2, flip = true, tint = {G = "R", g = "r"}}],
+  ["tree", "fern", 10, 49, 12], ["tree", "fern", 66, 49, 14],
+]
+[[rooms.lac.texts]]
+when = "soir"
+text = "Les herbivores ont disparu. Au bord de l'eau, le grand carnassier rouge boit à longues lampées. Il ne vous a pas encore remarqué."
+[[rooms.lac.texts]]
+when = "lac_proche"
+text = "Dans les prêles, sous le vent, le troupeau broute à dix pas de vous : collerettes, cornes, et un parfum de basse-cour mouillée."
+[[rooms.lac.actions]]
+label = "Mouiller un doigt"
+when = "!soir !lac_proche"
+do = ["set vent"]
+say = "Vous levez un index mouillé. Son côté est fraîchit aussitôt. Mateo hoche la tête, impressionné, ou poli."
+[[rooms.lac.actions]]
+label = "Par la rive est"
+when = "!soir !lac_proche"
+say = "Le vent porte votre odeur droit sur eux. Barrissements, panique, plongeons ! Le troupeau met une heure à revenir brouter."
+[[rooms.lac.actions]]
+label = "Par la rive ouest"
+when = "!soir !lac_proche"
+do = ["set lac_proche"]
+say = "Le vent vous apporte leur odeur et emporte la vôtre. Vous voici à dix pas du troupeau, qui ne se doute de rien."
+[[rooms.lac.actions]]
+label = "Photographier"
+when = "!soir lac_proche !photo_troupeau"
+do = ["set photo_troupeau", "found"]
+say = "Clac. Un petit lève le museau, éternue, se remet à brouter. Vous les baptisez Collaria placida."
+[[rooms.lac.actions]]
+label = "Photographier"
+when = "!soir !lac_proche !photo_troupeau"
+say = "De si loin, votre plaque ne montrerait que des cailloux bruns. Il faut approcher, et sans vous faire sentir."
+[[rooms.lac.actions]]
+label = "Retour au plateau"
+when = "!soir"
+do = ["clear lac_proche", "go plateau"]
+[[rooms.lac.actions]]
+label = "Battre en retraite"
+when = "soir"
+do = ["clear lac_proche", "go plateau"]
+say = "Vous reculez sur la pointe des bottes. Le carnassier ne lève pas la tête. Lenoir avait raison : jamais au lac le soir."
+
+[rooms.pont]
+title = "Le pont de lianes"
+text = "Une gorge vertigineuse. Un pont de lianes la franchit vers un cirque rocheux. L'une des mains courantes pend, rongée, au-dessus du vide."
+art = [
+  ["sky", "day", 49],
+  ["rect", "N", 20, 30, 60, 49],
+  ["line", "B", 30, 48, 50, 48],
+  ["poly", "A", [0, 22, 24, 22, 28, 49, 0, 49]],
+  ["poly", "A", [56, 22, 79, 22, 79, 49, 52, 49]],
+  ["rect", "G", 0, 20, 24, 22], ["rect", "G", 56, 20, 79, 22],
+  ["line", "O", 24, 24, 40, 28], ["line", "O", 40, 28, 56, 24],
+  ["line", "o", 24, 18, 40, 22], ["line", "o", 40, 22, 56, 18],
+  ["line", "o", 24, 18, 32, 20, {when = "!pont_ok"}],
+  ["line", "o", 32, 20, 33, 28, {when = "!pont_ok"}],
+  ["line", "o", 56, 18, 48, 20, {when = "!pont_ok"}],
+  ["line", "o", 48, 20, 47, 26, {when = "!pont_ok"}],
+  ["line", "Y", 24, 16, 40, 20, {when = "pont_ok"}],
+  ["line", "Y", 40, 20, 56, 16, {when = "pont_ok"}],
+  ["sprite", "prof", 8, 10],
+  ["sprite", "mateo", 14, 11],
+]
+[[rooms.pont.texts]]
+when = "pont_ok"
+text = "Le pont de lianes enjambe la gorge, sa main courante neuve tendue comme une corde de violon. Au-delà, le cirque rocheux."
+[[rooms.pont.actions]]
+label = "Nouer la corde"
+when = "has:corde !pont_ok"
+do = ["take corde", "set pont_ok"]
+say = "Vous remplacez la main courante pourrie par la corde du baron. Mateo vérifie votre attache trois fois, puis une quatrième."
+[[rooms.pont.actions]]
+label = "Traverser"
+when = "!pont_ok"
+say = "Au premier pas, le pont bascule du côté rongé. Mateo vous rattrape par la ceinture : «Pas sans main courante, professeur.»"
+[[rooms.pont.actions]]
+label = "Traverser"
+when = "pont_ok"
+go = "cirque"
+[[rooms.pont.actions]]
+label = "Retour au plateau"
+go = "plateau"
+
+[rooms.cirque]
+title = "Le cirque"
+text = "Un cirque de roche ocre jonché d'os. Au centre, un énorme carnassier rouge dépèce son petit déjeuner. Il vous voit. Il mâche plus lentement."
+art = [
+  ["sky", "day", 16, {when = "!soir"}],
+  ["sky", "dusk", 16, {when = "soir"}],
+  ["ground", "sand", 16],
+  ["poly", "o", [0, 16, 0, 4, 12, 8, 20, 16]],
+  ["poly", "o", [60, 16, 70, 6, 79, 2, 79, 16]],
+  ["sprite", "bones", 8, 40], ["sprite", "bones", 64, 44], ["sprite", "skull", 70, 34],
+  ["sprite", "bigdino", 20, 12, {when = "!midi !soir", scale = 2, tint = {G = "R", g = "r"}}],
+  ["sprite", "bones", 52, 34, {when = "!midi !soir"}],
+  ["sprite", "rexdort", 16, 26, {when = "midi", scale = 2}],
+  ["sprite", "zz", 58, 18, {when = "midi"}],
+  ["sprite", "zz", 64, 12, {when = "midi"}],
+  ["poly", "O", [30, 30, 32, 26, 34, 30], {when = "soir"}],
+  ["poly", "O", [42, 38, 44, 34, 46, 38], {when = "soir"}],
+  ["poly", "O", [54, 46, 56, 42, 58, 46], {when = "soir"}],
+]
+[[rooms.cirque.texts]]
+when = "midi"
+text = "Au centre du cirque, le carnassier rouge dort sur le flanc, repu. Ses ronflements font tinter les os alentour."
+[[rooms.cirque.texts]]
+when = "soir"
+text = "Le cirque est vide. De larges empreintes fraîches filent vers le lac, en direction de l'apéritif."
+[[rooms.cirque.actions]]
+label = "Photographier"
+when = "midi !photo_rex"
+do = ["set photo_rex", "found"]
+say = "Vous rampez jusqu'à vingt pas. Clac. Le monstre soupire, se gratte la panse et ronfle de plus belle. Rex Lenoiri, en hommage."
+[[rooms.cirque.actions]]
+label = "Photographier"
+when = "!midi !soir !photo_rex"
+do = ["go pont"]
+say = "Le déclic fait pivoter une tête grosse comme une baignoire. Vous reculez très, très lentement jusqu'au pont."
+[[rooms.cirque.actions]]
+label = "Photographier"
+when = "soir !photo_rex"
+say = "Des empreintes, c'est de la géologie. L'Académie voudra la bête, et de préférence endormie."
+[[rooms.cirque.actions]]
+label = "Repasser le pont"
+go = "pont"
+
+[rooms.secret]
+title = "Le secret"
+final = true
+text = "Journal, dernière entrée. Trois plaques dorment dans une boîte de fer, sous mon lit. Le plateau ne sera sur aucune carte. Mateo garde le chemin ; le baron, sa honte."
+art = [
+  ["sky", "night", 49],
+  ["moon", 66, 4],
+  ["poly", "K", [0, 34, 6, 12, 50, 12, 56, 34]],
+  ["rect", "g", 6, 10, 50, 12],
+  ["ground", "grass", 34],
+  ["rect", "o", 30, 43, 38, 44],
+  ["poly", "F", [31, 43, 34, 36, 37, 43]],
+  ["sprite", "chest", 50, 36],
+  ["sprite", "mateo", 16, 34],
+  ["sprite", "prof", 40, 33],
+  ["sprite", "ptero", 20, 4],
+]
+
+[rooms.gloire]
+title = "La gloire"
+final = true
+text = "Paris, 1908. Votre conférence fait salle comble. En 1911, le baron vend des billets pour le plateau, et le grand rouge pose, empaillé, au Muséum. Fin amère."
+art = [
+  ["room", "plaster", "wood", 38],
+  ["rect", "o", 20, 4, 60, 28],
+  ["rect", "W", 22, 6, 58, 26],
+  ["sprite", "bigdino", 30, 10, {tint = {G = "K", g = "K"}}],
+  ["sprite", "baron", 64, 26],
+  ["sprite", "prof", 6, 27],
+  ["ellipse", "K", 22, 42, 27, 47], ["ellipse", "o", 31, 43, 36, 48], ["ellipse", "K", 40, 42, 45, 47], ["ellipse", "O", 49, 43, 54, 48],
+]

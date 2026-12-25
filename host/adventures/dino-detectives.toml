@@ -1,0 +1,634 @@
+# Dino Detectives: a medium mystery adventure for children (English).
+# Kit and Zip, a clever little raptor, find out who ate Granny Petal's prize
+# melons. Three clues: tiny three-toed footprints, a yellow feather, a trail
+# of seeds. The culprits: Mama Plume's hungry chicks.
+
+[meta]
+title = "Dino Detectives"
+lang = "en"
+audience = "kids"
+start = "patch"
+intro = "Oh no! Someone ate Granny Petal's prize melons, the night before the Melon Fair! Kit and Zip the little raptor are on the case. Find 3 clues!"
+counter = { label = "Clues", total = 3 }
+stash = ["magnifier", "notebook"]
+walkthrough = [
+  "Talk to Granny", "Look closely", "Sea cliffs", "Watch Swoop", "Three loops", "Ask about melons",
+  "Back to the patch", "Meadow", "Blow the shell", "Ask about melons", "Ask for help",
+  "Back to the patch", "Jungle", "Waterfall", "Look at the rocks", "Behind the falls", "Pick a flower",
+  "Back to waterfall", "Back to jungle",
+  "Fern grove", "Say hello", "Give the flower", "Ask about melons", "Back to jungle", "Waterfall",
+  "Tar pit", "Tie the vine", "Swing across", "Solve the case", "Mama Plume", "The chicks",
+  "Plant the seeds",
+]
+
+# ---------------------------------------------------------------- pictures
+[sprites]
+melon = [".gGgGg.", "gGgGgGg", "GgGgGgG", "gGgGgGg", ".gGgGg."]
+rind = ["G.......G", "GRRRWRRRG", ".GRRRRRG.", "..GGGGG.."]
+prints = ["o.o.o", ".ooo.", ".ooo.", "..o.."]
+stego = [
+  "......F.F.F.....",
+  ".....FFFFFFF....",
+  "....GGGGGGGGG...",
+  "..GGGGGGGGGGGGG.",
+  ".GGGGGGGGGGGGKGG",
+  "FGGGGGGGGGGGGGGG",
+  "F.GGGGGGGGGGG...",
+  "...gg.gg.gg.gg..",
+  "...gg.gg.gg.gg..",
+]
+brachio = [
+  "..BBB.................",
+  ".BKBBB................",
+  "BBBBBB................",
+  "..BBB.................",
+  "...BB.................",
+  "...BB.................",
+  "....BB................",
+  "....BB................",
+  ".....BB...............",
+  ".....BBB..............",
+  "......BBBBBBBBB.......",
+  ".....BBBBBBBBBBBB.....",
+  ".....BBBBBBBBBBBBBB...",
+  ".....BBBBBBBBBBBBBBBBB",
+  "......BBBBBBBBBBBB....",
+  "......BB.BB...BB.BB...",
+  "......BB.BB...BB.BB...",
+  "......NN.NN...NN.NN...",
+]
+ptero = [
+  "......rr........",
+  ".....FKFFFF.....",
+  "FF...FFFF....FF.",
+  ".FFF.FFFF..FFF..",
+  "..FFFFFFFFFFF...",
+  "...FFFFFFFFF....",
+  ".....FFFFF......",
+  "......F..F......",
+]
+trike = [
+  "..........FF....",
+  ".........FFFF.W.",
+  ".........FFOOWW.",
+  "....OOOOOOOOKOO.",
+  "..OOOOOOOOOOOOOW",
+  ".OOOOOOOOOOOOO..",
+  "OOOOOOOOOOOOO...",
+  "O.OOOOOOOOOO....",
+  "..OO.OO..OO.OO..",
+  "..oo.oo..oo.oo..",
+]
+plume = [
+  ".......R.R..",
+  "......YYYYY.",
+  ".....YYKYYYF",
+  ".....YYYYYY.",
+  "Y...YYYYY...",
+  "YY.YYYYYYY..",
+  ".YYYYYYYYYY.",
+  "..YYYYYYY...",
+  "..YY...YY...",
+  "..FF...FF...",
+]
+chick = ["..YY.", ".YKYF", "YYYY.", ".YYY.", ".F.F."]
+
+[icons]
+magnifier = [
+  "...KKKK.....",
+  "..KIIIIK....",
+  ".KIIWIIIK...",
+  ".KIWIIIIK...",
+  ".KIIIIIIK...",
+  "..KIIIIK....",
+  "...KKKKOO...",
+  ".......OOO..",
+  "........OOO.",
+  ".........OO.",
+]
+shell = [
+  "............",
+  ".....FF.....",
+  "....FWWF....",
+  "...FWFFWF...",
+  "..FWFWWFWF..",
+  "..FWFWWFWF..",
+  "...FFWWFF...",
+  "....FFFF....",
+  ".....FF.....",
+  "............",
+]
+vine = [
+  ".gG.........",
+  "..gG........",
+  "...gGG......",
+  ".....gG.....",
+  "......gGG.G.",
+  ".....GgGGG..",
+  "....G..gG...",
+  ".........gG.",
+  "..........gG",
+  "...........g",
+]
+yfeather = [
+  "........YY..",
+  ".......YYY..",
+  "......YFYY..",
+  ".....YFYY...",
+  "....YFYY....",
+  "...YFYY.....",
+  "..YYY.......",
+  ".O..........",
+  "O...........",
+  "............",
+]
+seeds = [
+  "............",
+  "..YO....YO..",
+  ".YOO...YOO..",
+  ".OO..YO.OO..",
+  ".....YOO....",
+  "..YO..OO.YO.",
+  ".YOO....YOO.",
+  ".OO..YO.OO..",
+  ".....OO.....",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.magnifier]
+icon = "magnifier"
+text = "Your detective magnifying glass. It makes tiny things look BIG!"
+
+[items.notebook]
+icon = "book"
+text = "Your detective notebook. Tap it to read your notes!"
+[[items.notebook.use]]
+do = ["hint"]
+say = "You read your notes."
+
+[items.shell]
+icon = "shell"
+text = "Swoop's big shell. Blow it and it goes HOOO! Very loud."
+
+[items.vine]
+icon = "vine"
+text = "A long, strong jungle vine from Lofty. Good for swinging!"
+
+[items.flower]
+icon = "flower"
+text = "A pretty red flower from the cave behind the waterfall."
+
+[items.feather]
+icon = "yfeather"
+text = "Clue! A soft yellow feather. Whose is it?"
+
+[items.seeds]
+icon = "seeds"
+text = "Clue! Melon seeds from the trail. Someone spat them out!"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!prints"
+text = "Zip: «Detectives look closely! Use your magnifying glass in the melon patch.»"
+[[hints]]
+when = "!has:shell !lofty_awake"
+text = "Zip: «Swoop the show-off lives on the sea cliffs. Watch his trick and count the loops!»"
+[[hints]]
+when = "!lofty_awake"
+text = "Zip: «Lofty is fast asleep in the meadow. Swoop's shell is LOUD. Blow it!»"
+[[hints]]
+when = "!has:vine !vine_tied"
+text = "Zip: «Lofty is so tall! Ask him for help. He can reach the treetops.»"
+[[hints]]
+when = "!seeds"
+text = "Zip: «Let's go to the waterfall in the jungle and look at the rocks.»"
+[[hints]]
+when = "!feather !has:flower"
+text = "Zip: «Bramble is very shy. A pretty flower might help. Look behind the waterfall!»"
+[[hints]]
+when = "!feather"
+text = "Zip: «Go to the fern grove and give Bramble the flower.»"
+[[hints]]
+when = "!vine_tied"
+text = "Zip: «The seeds lead over the tar pit. Tie Lofty's vine and swing across!»"
+[[hints]]
+when = "!solved"
+text = "Zip: «Tiny feet, yellow fluff, a seed trail. Who fits ALL the clues? Look at the nest!»"
+[[hints]]
+text = "Zip: «Case closed! Let's plant those seeds and grow melons for everyone!»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.patch]
+title = "Melon patch"
+text = "Granny Petal's melon patch. Only melon rinds are left! Granny the stegosaurus is very sad."
+art = [
+  ["sky", "day", 24],
+  ["sun", 66, 4],
+  ["clouds", 3],
+  ["ground", "grass", 24],
+  ["rect", "O", 22, 31, 50, 33],
+  ["rect", "O", 22, 40, 50, 42],
+  ["sprite", "rind", 24, 29],
+  ["sprite", "rind", 40, 29],
+  ["sprite", "rind", 32, 38],
+  ["sprite", "melon", 44, 37, {when = "solved"}],
+  ["sprite", "prints", 26, 44],
+  ["sprite", "prints", 36, 45],
+  ["sprite", "kid", 2, 25],
+  ["sprite", "dino", 12, 27, {tint = {G = "F", g = "r"}}],
+  ["sprite", "stego", 58, 26, {tint = {G = "S", g = "B"}, flip = true}],
+]
+[[rooms.patch.extras]]
+when = "!prints"
+text = " Little marks dot the soil."
+[[rooms.patch.actions]]
+label = "Talk to Granny"
+say = "«My prize melons are gone! Please help, detectives. Oh, and a new family moved up to the volcano lookout.»"
+[[rooms.patch.actions]]
+label = "Look closely"
+when = "has:magnifier !prints"
+do = ["set prints", "found"]
+say = "Clue! Tiny footprints with three toes, smaller than Zip's! They run off toward the jungle."
+[[rooms.patch.actions]]
+label = "Ask Zip"
+do = ["hint"]
+[[rooms.patch.actions]]
+label = "Meadow"
+go = "meadow"
+[[rooms.patch.actions]]
+label = "Sea cliffs"
+go = "cliffs"
+[[rooms.patch.actions]]
+label = "Jungle"
+go = "jungle"
+
+[rooms.meadow]
+title = "Sunny meadow"
+text = "Lofty the brachiosaurus is fast asleep in the grass. ZZZ... His snores shake the trees!"
+art = [
+  ["sky", "day", 28],
+  ["clouds", 5],
+  ["hill", "g", 50, 80, 20],
+  ["ground", "grass", 30],
+  ["tree", "round", 72, 32, 22],
+  ["sprite", "brachio", 34, 13],
+  ["line", "W", 24, 4, 28, 4, {when = "!lofty_awake"}],
+  ["line", "W", 28, 4, 24, 8, {when = "!lofty_awake"}],
+  ["line", "W", 24, 8, 28, 8, {when = "!lofty_awake"}],
+  ["line", "W", 18, 0, 21, 0, {when = "!lofty_awake"}],
+  ["line", "W", 21, 0, 18, 3, {when = "!lofty_awake"}],
+  ["line", "W", 18, 3, 21, 3, {when = "!lofty_awake"}],
+  ["sprite", "kid", 3, 30],
+  ["sprite", "dino", 13, 32, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.meadow.texts]]
+when = "lofty_awake"
+text = "Lofty the brachiosaurus is awake now. His long neck reaches the tops of the trees."
+[[rooms.meadow.actions]]
+label = "Blow the shell"
+when = "has:shell !lofty_awake"
+do = ["set lofty_awake", "take shell"]
+say = "HOOOOO! Lofty jumps. «Wha? Who? Oh, hello, little detectives! Yawn...»"
+[[rooms.meadow.actions]]
+label = "Tickle his toe"
+when = "!lofty_awake"
+say = "Hee hee... ZZZ. Lofty just snores louder. You need something LOUD to wake him."
+[[rooms.meadow.actions]]
+label = "Ask about melons"
+when = "lofty_awake"
+say = "«Not me! My feet are huge and round. But last night I saw small yellow fluffs run into the jungle.»"
+[[rooms.meadow.actions]]
+label = "Ask for help"
+when = "lofty_awake !got_vine"
+do = ["set got_vine", "give vine"]
+say = "Lofty pulls a long vine down from the treetop. «Here! It's great for swinging over sticky places.»"
+[[rooms.meadow.actions]]
+label = "Back to the patch"
+go = "patch"
+
+[rooms.cliffs]
+title = "Sea cliffs"
+text = "Wind and waves! Swoop the pterodactyl zooms around. «Hey! Want to see my super trick?»"
+art = [
+  ["sky", "day", 40],
+  ["sea", 40],
+  ["poly", "A", [52, 49, 58, 18, 80, 14, 80, 49]],
+  ["line", "K", 60, 26, 66, 34],
+  ["rect", "A", 0, 37, 28, 49],
+  ["rect", "G", 0, 36, 28, 37],
+  ["ellipse", "W", 2, 4, 14, 14, {when = "swoop_seen"}],
+  ["ellipse", "S", 4, 6, 12, 12, {when = "swoop_seen"}],
+  ["ellipse", "W", 58, 2, 70, 12, {when = "swoop_seen"}],
+  ["ellipse", "S", 60, 4, 68, 10, {when = "swoop_seen"}],
+  ["ellipse", "W", 36, 26, 48, 36, {when = "swoop_seen"}],
+  ["ellipse", "S", 38, 28, 46, 34, {when = "swoop_seen"}],
+  ["sprite", "ptero", 20, 6, {scale = 2}],
+  ["sprite", "kid", 3, 26],
+  ["sprite", "dino", 14, 27, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.cliffs.texts]]
+when = "swoop_q"
+text = "Swoop: «Loop! Loop! Loop! Ta-daa! Did you count? How many loops did I do?»"
+[[rooms.cliffs.texts]]
+when = "swoop_done"
+text = "Swoop does one more loop, just to show off. «Am I the best flyer in Dino Valley, or what?»"
+[[rooms.cliffs.actions]]
+label = "Watch Swoop"
+when = "!swoop_done !swoop_q"
+do = ["set swoop_q", "set swoop_seen"]
+say = "Swoop: «Loop! Loop! Loop! Ta-daa! Did you count? How many loops did I do?»"
+[[rooms.cliffs.actions]]
+label = "Two loops"
+when = "swoop_q"
+say = "«Two? No way! Watch again: Loop! Loop! Loop! Try again!»"
+[[rooms.cliffs.actions]]
+label = "Three loops"
+when = "swoop_q"
+do = ["clear swoop_q", "set swoop_done", "give shell"]
+say = "«Yes! Three! You're a great audience. Take my shell. Blow it and it goes HOOO!»"
+[[rooms.cliffs.actions]]
+label = "Ten loops"
+when = "swoop_q"
+say = "Swoop laughs. «Ten? I wish! Count again: Loop! Loop! Loop! Try again!»"
+[[rooms.cliffs.actions]]
+label = "Ask about melons"
+when = "swoop_done"
+say = "«Melons? Yuck, I eat fish! And feathers? Not me. Look: my wings are fuzzy, no feathers!»"
+[[rooms.cliffs.actions]]
+label = "Back to the patch"
+when = "!swoop_q"
+go = "patch"
+
+[rooms.jungle]
+title = "Deep jungle"
+text = "Tall trees, hanging vines and chirping bugs. Paths go to a fern grove and a noisy waterfall."
+art = [
+  ["sky", "day", 18],
+  ["ground", "grass", 40],
+  ["rect", "g", 0, 18, 79, 39],
+  ["tree", "palm", 8, 42, 30],
+  ["tree", "palm", 70, 42, 28],
+  ["tree", "round", 22, 40, 24],
+  ["tree", "round", 58, 40, 22],
+  ["line", "G", 30, 0, 32, 16],
+  ["line", "G", 50, 0, 48, 12],
+  ["rect", "O", 32, 40, 48, 49],
+  ["tree", "fern", 16, 48, 10],
+  ["tree", "fern", 64, 48, 10],
+  ["sprite", "kid", 30, 30],
+  ["sprite", "dino", 40, 32, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.jungle.actions]]
+label = "Ask Zip"
+do = ["hint"]
+[[rooms.jungle.actions]]
+label = "Fern grove"
+go = "grove"
+[[rooms.jungle.actions]]
+label = "Waterfall"
+go = "waterfall"
+[[rooms.jungle.actions]]
+label = "Back to the patch"
+go = "patch"
+
+[rooms.grove]
+title = "Fern grove"
+text = "Big green ferns everywhere. Something behind them is trembling. Two horns peek out!"
+art = [
+  ["sky", "day", 14],
+  ["ground", "grass", 38],
+  ["rect", "g", 0, 14, 79, 37],
+  ["tree", "fern", 8, 40, 14],
+  ["tree", "fern", 24, 38, 12],
+  ["sprite", "trike", 44, 16, {when = "!bramble_out", scale = 2, flip = true}],
+  ["ellipse", "G", 40, 21, 80, 46, {when = "!bramble_out"}],
+  ["tree", "fern", 50, 44, 14, {when = "!bramble_out"}],
+  ["tree", "fern", 62, 44, 16, {when = "!bramble_out"}],
+  ["tree", "fern", 72, 44, 14, {when = "!bramble_out"}],
+  ["sprite", "trike", 42, 22, {when = "bramble_out", scale = 2, flip = true}],
+  ["sprite", "kid", 14, 30],
+  ["sprite", "dino", 24, 32, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.grove.texts]]
+when = "bramble_out"
+text = "Bramble the triceratops stands in the open now, smiling and munching a fern."
+[[rooms.grove.actions]]
+label = "Say hello"
+when = "!bramble_out"
+say = "«Eek!» The ferns shake. Bramble the triceratops is too shy to come out. Maybe a present would help?"
+[[rooms.grove.actions]]
+label = "Give the flower"
+when = "has:flower !bramble_out"
+do = ["set bramble_out", "take flower", "set feather", "give feather", "found"]
+say = "Bramble steps out. «For me? Thank you! I found this yellow feather in my ferns. It isn't mine!»"
+[[rooms.grove.actions]]
+label = "Ask about melons"
+when = "bramble_out"
+say = "«I only eat ferns. And look, my feet are big and round!» Not Bramble, then."
+[[rooms.grove.actions]]
+label = "Back to jungle"
+go = "jungle"
+
+[rooms.waterfall]
+title = "The waterfall"
+text = "Splash! A waterfall tumbles into a blue pool. There seems to be a gap behind the falling water."
+art = [
+  ["sky", "day", 12],
+  ["rect", "A", 0, 6, 79, 34],
+  ["line", "K", 8, 14, 14, 22],
+  ["line", "K", 62, 10, 70, 18],
+  ["rect", "G", 0, 4, 79, 6],
+  ["rect", "I", 32, 6, 46, 36],
+  ["line", "W", 35, 6, 35, 36],
+  ["line", "W", 40, 6, 40, 36],
+  ["line", "W", 44, 6, 44, 36],
+  ["ground", "grass", 36],
+  ["ellipse", "B", 20, 33, 60, 46],
+  ["ellipse", "W", 30, 33, 48, 37],
+  ["ellipse", "A", 4, 40, 16, 47],
+  ["ellipse", "A", 62, 42, 76, 48],
+  ["rect", "K", 7, 42, 8, 43, {when = "!seeds"}],
+  ["rect", "K", 12, 43, 13, 44, {when = "!seeds"}],
+  ["rect", "K", 18, 46, 19, 47, {when = "!seeds"}],
+  ["rect", "K", 64, 44, 65, 45, {when = "!seeds"}],
+  ["rect", "K", 69, 43, 70, 44, {when = "!seeds"}],
+  ["rect", "K", 73, 45, 74, 46, {when = "!seeds"}],
+  ["sprite", "kid", 2, 27],
+  ["sprite", "dino", 64, 27, {tint = {G = "F", g = "r"}, flip = true}],
+]
+[[rooms.waterfall.extras]]
+when = "!seeds"
+text = " Little black dots sit on the rocks."
+[[rooms.waterfall.actions]]
+label = "Look at the rocks"
+when = "!seeds"
+do = ["set seeds", "give seeds", "found"]
+say = "Clue! A trail of melon seeds, hop by hop over the rocks, toward the tar pit. You pick some up."
+[[rooms.waterfall.actions]]
+label = "Behind the falls"
+go = "cave"
+[[rooms.waterfall.actions]]
+label = "Tar pit"
+go = "tarpit"
+[[rooms.waterfall.actions]]
+label = "Back to jungle"
+go = "jungle"
+
+[rooms.cave]
+title = "Behind the falls"
+text = "A secret cave behind the water! It sparkles and drips. A sunbeam shines on pretty red flowers."
+art = [
+  ["fill", "K"],
+  ["ellipse", "N", -10, 4, 90, 70],
+  ["rect", "I", 0, 0, 10, 49],
+  ["line", "W", 3, 0, 3, 49],
+  ["line", "W", 7, 0, 7, 49],
+  ["sprite", "crystal", 64, 30],
+  ["sprite", "crystal", 72, 22],
+  ["poly", "Y", [40, 0, 46, 0, 58, 44, 44, 44]],
+  ["ground", "rock", 44],
+  ["dot", "R", 48, 40, {when = "!picked_flower"}],
+  ["dot", "R", 52, 39, {when = "!picked_flower"}],
+  ["dot", "R", 50, 41, {when = "!picked_flower"}],
+  ["ellipse", "R", 46, 36, 50, 40, {when = "!picked_flower"}],
+  ["ellipse", "R", 51, 34, 55, 38, {when = "!picked_flower"}],
+  ["dot", "Y", 48, 38, {when = "!picked_flower"}],
+  ["dot", "Y", 53, 36, {when = "!picked_flower"}],
+  ["line", "G", 48, 40, 48, 44, {when = "!picked_flower"}],
+  ["line", "G", 53, 38, 53, 44, {when = "!picked_flower"}],
+  ["sprite", "kid", 14, 33],
+  ["sprite", "dino", 24, 35, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.cave.texts]]
+when = "picked_flower"
+text = "A secret cave behind the water! It sparkles and drips. The sunbeam warms the rocks."
+[[rooms.cave.actions]]
+label = "Pick a flower"
+when = "!picked_flower"
+do = ["set picked_flower", "give flower"]
+say = "You pick a pretty red flower. It smells sweet! Someone shy might love it."
+[[rooms.cave.actions]]
+label = "Shout hello"
+say = "«Hello-lo-lo-lo!» Your echo bounces all around. Zip giggles."
+[[rooms.cave.actions]]
+label = "Back to waterfall"
+go = "waterfall"
+
+[rooms.tarpit]
+title = "The tar pit"
+text = "A big pool of black, sticky tar. Blub, blub! The volcano lookout is on the other side."
+art = [
+  ["sky", "day", 22],
+  ["volcano", 50, 22, 16],
+  ["ground", "dirt", 22],
+  ["ellipse", "K", 18, 28, 62, 47],
+  ["dot", "A", 30, 36], ["dot", "A", 44, 40], ["dot", "A", 52, 33],
+  ["ellipse", "N", 36, 32, 40, 35],
+  ["tree", "dead", 72, 44, 28],
+  ["line", "g", 63, 18, 44, 30, {when = "vine_tied"}],
+  ["line", "G", 63, 19, 44, 31, {when = "vine_tied"}],
+  ["sprite", "kid", 2, 26],
+  ["sprite", "dino", 6, 36, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.tarpit.texts]]
+when = "vine_tied"
+text = "Lofty's vine hangs from the old tree, right over the sticky tar. Ready to swing?"
+[[rooms.tarpit.actions]]
+label = "Walk in the tar"
+when = "!vine_tied"
+say = "Squelch! Your foot sticks! Zip pulls you out. Yuck! It's too sticky to walk across."
+[[rooms.tarpit.actions]]
+label = "Tie the vine"
+when = "has:vine !vine_tied"
+do = ["set vine_tied", "take vine"]
+say = "You throw the vine over the old tree's branch and tie it tight. Now you can swing!"
+[[rooms.tarpit.actions]]
+label = "Swing across"
+when = "vine_tied"
+go = "lookout"
+[[rooms.tarpit.actions]]
+label = "Back to waterfall"
+go = "waterfall"
+
+[rooms.lookout]
+title = "Volcano lookout"
+text = "Wheee! Warm rocks by a sleepy volcano. Mama Plume sits on a big nest. Melon rinds lie all around!"
+art = [
+  ["sky", "day", 30],
+  ["volcano", 62, 30, 24],
+  ["ground", "rock", 30],
+  ["ellipse", "O", 30, 34, 60, 44],
+  ["ellipse", "o", 34, 36, 56, 42],
+  ["sprite", "plume", 34, 16, {scale = 2}],
+  ["dot", "Y", 34, 37, {when = "!solved"}],
+  ["dot", "Y", 57, 38, {when = "!solved"}],
+  ["sprite", "chick", 24, 42, {when = "solved"}],
+  ["sprite", "chick", 62, 42, {when = "solved"}],
+  ["sprite", "chick", 70, 40, {when = "solved"}],
+  ["sprite", "rind", 4, 44],
+  ["sprite", "rind", 64, 33],
+  ["sprite", "kid", 2, 26],
+  ["sprite", "dino", 12, 30, {tint = {G = "F", g = "r"}}],
+]
+[[rooms.lookout.texts]]
+when = "riddle_open"
+text = "Zip: «Tiny three-toed feet. Yellow fluff. Melon seeds. Who ate the melons?»"
+[[rooms.lookout.texts]]
+when = "solved"
+text = "Mama Plume's three chicks hop around, sticky with melon juice. «Sorry, Granny Petal!» they peep."
+[[rooms.lookout.actions]]
+label = "Solve the case"
+when = "count>=3 !solved !riddle_open"
+do = ["set riddle_open"]
+say = "Zip: «Tiny three-toed feet. Yellow fluff. Melon seeds. Who ate the melons?»"
+[[rooms.lookout.actions]]
+label = "Solve the case"
+when = "count<3"
+do = ["hint"]
+say = "Zip: «Not yet! A good detective needs all 3 clues.»"
+[[rooms.lookout.actions]]
+label = "Lofty"
+when = "riddle_open"
+say = "Lofty's feet are huge and round, not tiny. Try again!"
+[[rooms.lookout.actions]]
+label = "Swoop"
+when = "riddle_open"
+say = "Swoop has fuzzy wings, no feathers. And he eats fish! Try again!"
+[[rooms.lookout.actions]]
+label = "Mama Plume"
+when = "riddle_open"
+say = "«Me?» Mama Plume stands up. Her feet are much too big for those tiny prints! Try again!"
+[[rooms.lookout.actions]]
+label = "The chicks"
+when = "riddle_open"
+do = ["clear riddle_open", "set solved", "take feather"]
+say = "Three chicks pop out of the nest! Tiny feet, yellow fluff, seeds on their beaks. «Burp! Sorry!»"
+[[rooms.lookout.actions]]
+label = "Plant the seeds"
+when = "solved has:seeds"
+do = ["take seeds", "end party"]
+say = "Case closed! Everyone hurries back to the melon patch with the seeds."
+[[rooms.lookout.actions]]
+label = "Swing back"
+when = "!riddle_open"
+go = "tarpit"
+
+[rooms.party]
+title = "Melon party!"
+final = true
+text = "The chicks plant the seeds with Granny Petal. «Next year, melons for everyone!» Then they all share one last melon. Case closed!"
+art = [
+  ["sky", "dusk", 30],
+  ["ground", "grass", 30],
+  ["sprite", "ptero", 28, 2],
+  ["sprite", "brachio", 56, 13],
+  ["sprite", "stego", 34, 24, {tint = {G = "S", g = "B"}, flip = true}],
+  ["sprite", "melon", 22, 38, {scale = 2}],
+  ["sprite", "chick", 38, 42],
+  ["sprite", "chick", 46, 40],
+  ["sprite", "chick", 54, 42],
+  ["sprite", "kid", 2, 26],
+  ["sprite", "dino", 12, 28, {tint = {G = "F", g = "r"}}],
+  ["dot", "Y", 6, 6], ["dot", "F", 20, 10], ["dot", "Y", 46, 4],
+]
