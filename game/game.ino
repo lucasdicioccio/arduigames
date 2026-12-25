@@ -20,12 +20,15 @@
 
 // ---- Rules ----
 struct Level { const char *name; uint16_t stayMs, spawnMs; uint8_t maxOut; uint16_t color; };
-const char N_EASY[] PROGMEM = "EASY", N_MED[] PROGMEM = "MEDIUM", N_HARD[] PROGMEM = "HARD";
-const Level LEVELS[3] = {
-  {N_EASY, 2000, 1000, 2, 0x2D40},
-  {N_MED, 1300, 650, 3, 0xD4A0},
-  {N_HARD, 800, 400, 5, 0xC000},
+const char N_EASY[] PROGMEM = "EASY", N_MED[] PROGMEM = "MEDIUM", N_HARD[] PROGMEM = "HARD",
+           N_CONT[] PROGMEM = "CONTINUOUS";
+const Level LEVELS[] = {
+  {N_EASY, 2600, 1300, 2, 0x2D40},
+  {N_MED, 1800, 900, 3, 0xD4A0},
+  {N_HARD, 1100, 600, 4, 0xC000},
+  {N_CONT, 2600, 1300, 2, 0x3B9F},  // EASY settings, no time limit
 };
+const uint8_t NUM_MODES = 4, CONTINUOUS = 3;
 const unsigned long ROUND_MS = 30000;
 const uint8_t MAX_CARROTS = 5;
 
@@ -33,7 +36,7 @@ const uint8_t MAX_CARROTS = 5;
 const int HUD_H = 26;
 const int CW = 24, CH = 40;     // carrot size (leaves on top, root at bottom)
 const int HIT_PAD = 8;          // generous hitbox for a resistive panel
-const int BTN_X = 30, BTN_W = 180, BTN_H = 34, BTN_Y0 = 196, BTN_STEP = 40;
+const int BTN_X = 30, BTN_W = 180, BTN_H = 28, BTN_Y0 = 190, BTN_STEP = 32;
 const int MENUB_X = 184, MENUB_Y = 3, MENUB_W = 52, MENUB_H = 20;
 
 // ---- State ----
@@ -127,7 +130,7 @@ void button(int y, const char *labelP, uint16_t col) {
   tft.fillRoundRect(BTN_X, y, BTN_W, BTN_H, 8, col);
   tft.setTextColor(C_BTNTXT);
   tft.setTextSize(2);
-  tft.setCursor(BTN_X + (BTN_W - strlen_P(labelP) * 12) / 2, y + 10);
+  tft.setCursor(BTN_X + (BTN_W - strlen_P(labelP) * 12) / 2, y + 7);
   tft.print((const __FlashStringHelper *)labelP);
 }
 
@@ -138,7 +141,7 @@ void showMenu() {
   drawRabbit(120, 104);
   drawCarrot(176, 112);
   centerText(F("Carrot Catch"), 160, 3, C_HUDTXT);
-  for (uint8_t l = 0; l < 3; l++) button(BTN_Y0 + l * BTN_STEP, LEVELS[l].name, LEVELS[l].color);
+  for (uint8_t l = 0; l < NUM_MODES; l++) button(BTN_Y0 + l * BTN_STEP, LEVELS[l].name, LEVELS[l].color);
 }
 
 void drawHud() {
@@ -147,7 +150,7 @@ void drawHud() {
   tft.setTextColor(C_HUDTXT);
   tft.setTextSize(1);
   tft.setCursor(MENUB_X + 14, MENUB_Y + 7);
-  tft.print(F("MENU"));
+  tft.print(level == CONTINUOUS ? F("STOP") : F("MENU"));
 }
 
 void drawScore() {
@@ -158,10 +161,23 @@ void drawScore() {
   tft.print(hits);
 }
 
+void printMinSec(unsigned long secs) {
+  tft.print(secs / 60);
+  tft.print(':');
+  if (secs % 60 < 10) tft.print('0');
+  tft.print(secs % 60);
+}
+
 void drawTime(int secs) {
-  tft.fillRect(90, 0, 70, HUD_H, C_HUD);
-  tft.setTextColor(secs <= 5 ? 0xFFE0 : C_HUDTXT);
+  tft.fillRect(84, 0, 90, HUD_H, C_HUD);
   tft.setTextSize(2);
+  if (level == CONTINUOUS) {  // elapsed time, counting up
+    tft.setTextColor(C_HUDTXT);
+    tft.setCursor(secs >= 600 ? 98 : 104, 6);
+    printMinSec(secs);
+    return;
+  }
+  tft.setTextColor(secs <= 5 ? 0xFFE0 : C_HUDTXT);
   tft.setCursor(secs >= 10 ? 102 : 108, 6);
   tft.print(secs);
   tft.print('s');
@@ -214,10 +230,21 @@ void startGame(uint8_t l) {
 void endGame() {
   screen = OVER;
   overSince = millis();
+  for (auto &c : carrots) if (c.st != OFF) { eraseCarrot(c.x, c.y); c.st = OFF; }
+  tft.fillRoundRect(20, 70, 200, 180, 12, C_HUD);
+  if (level == CONTINUOUS) {  // no score to beat: show the run instead
+    centerText(F("Nice run!"), 86, 3, 0xFFE0);
+    tft.setTextColor(C_HUDTXT);
+    tft.setTextSize(2);
+    tft.setCursor(44, 128); tft.print(F("Caught: ")); tft.print(hits);
+    tft.setCursor(44, 152); tft.print(F("Missed: ")); tft.print(misses);
+    tft.setCursor(44, 176); tft.print(F("Time:   ")); printMinSec((overSince - roundStart) / 1000);
+    centerText(F("tap to continue"), 232, 1, C_FUR2);
+    return;
+  }
   uint16_t prev = best(level);
   bool record = hits > prev;
   if (record) saveBest(level, hits);
-  tft.fillRoundRect(20, 70, 200, 180, 12, C_HUD);
   centerText(F("Time's up!"), 86, 3, 0xFFE0);
   tft.setTextColor(C_HUDTXT);
   tft.setTextSize(2);
@@ -229,13 +256,13 @@ void endGame() {
 }
 
 void updatePlay(unsigned long now) {
-  long left = (long)ROUND_MS - (long)(now - roundStart);
-  if (left <= 0) {
-    for (auto &c : carrots) if (c.st != OFF) { eraseCarrot(c.x, c.y); c.st = OFF; }
-    endGame();
-    return;
+  int secs;
+  if (level == CONTINUOUS) secs = (now - roundStart) / 1000;
+  else {
+    long left = (long)ROUND_MS - (long)(now - roundStart);
+    if (left <= 0) { endGame(); return; }
+    secs = (left + 999) / 1000;
   }
-  int secs = (left + 999) / 1000;
   if (secs != lastSecs) { drawTime(secs); lastSecs = secs; }
   for (auto &c : carrots) {
     if (c.st == OFF || now < c.until) continue;
@@ -250,7 +277,10 @@ void updatePlay(unsigned long now) {
 }
 
 void tapPlay(int x, int y, unsigned long now) {
-  if (inRect(x, y, MENUB_X, MENUB_Y, MENUB_W, MENUB_H)) { showMenu(); return; }
+  if (inRect(x, y, MENUB_X, MENUB_Y, MENUB_W, MENUB_H)) {
+    if (level == CONTINUOUS) endGame(); else showMenu();
+    return;
+  }
   for (auto &c : carrots) {
     if (c.st != ALIVE) continue;
     if (inRect(x, y, c.x - HIT_PAD, c.y - HIT_PAD, CW + 2 * HIT_PAD, CH + 2 * HIT_PAD)) {
@@ -281,7 +311,7 @@ void loop() {
   } else if (touching && down) {
     if (screen == OVER) { if (now - overSince > 1000) showMenu(); }  // don't skip results mid-tapping
     else
-      for (uint8_t l = 0; l < 3; l++)
+      for (uint8_t l = 0; l < NUM_MODES; l++)
         if (inRect(x, y, BTN_X, BTN_Y0 + l * BTN_STEP, BTN_W, BTN_H)) { startGame(l); break; }
   }
   delay(5);
