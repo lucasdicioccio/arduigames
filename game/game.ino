@@ -42,7 +42,7 @@ const int MENUB_X = 184, MENUB_Y = 3, MENUB_W = 52, MENUB_H = 20;
 // ---- State ----
 enum Screen : uint8_t { MENU, PLAY, OVER };
 enum CState : uint8_t { OFF, ALIVE, POP };
-struct Carrot { int16_t x, y; unsigned long until; CState st; };
+struct Carrot { int16_t x, y; unsigned long until; CState st; uint8_t frame; };  // POP: until = burst start
 Carrot carrots[MAX_CARROTS];
 Screen screen = MENU;
 uint8_t level;
@@ -86,12 +86,61 @@ void drawCarrot(int x, int y) {
 
 void eraseCarrot(int x, int y) { tft.fillRect(x, y - 3, CW, CH + 4, C_FIELD); }
 
-void drawPop(int x, int y) {
-  eraseCarrot(x, y);
-  tft.setTextColor(C_HUDTXT);
+// ---------- Firework burst when a carrot is caught ----------
+// 8 frames, 50 ms apart: coloured sparks fly outward and shrink, white and
+// yellow twinkles flicker between them, "+1" sits in the middle. Each frame
+// erases the previous one, so only the burst's own pixels are touched;
+// carrots underneath are redrawn afterwards.
+const uint8_t BURST_FRAMES = 8, BURST_MS = 50, BURST_R = 30, PLUS_FRAMES = 6;
+const int8_t COS16[16] = {64, 59, 45, 24, 0, -24, -45, -59, -64, -59, -45, -24, 0, 24, 45, 59};
+const uint16_t SPARK_COLORS[5] = {0xFFE0, 0xF81F, 0x07FF, 0xFFFF, 0xFD20};
+
+int burstCX(const Carrot &c) { return c.x + CW / 2; }
+int burstCY(const Carrot &c) { return c.y + CH / 2 - 2; }
+int8_t sin16(uint8_t i) { return COS16[(i + 12) % 16]; }
+
+void drawBurstFrame(const Carrot &c, uint8_t f, bool erase) {
+  int cx = burstCX(c), cy = burstCY(c), r = 6 + f * 3;
+  uint8_t s = f < 3 ? 3 : f < 6 ? 2 : 1;
+  for (uint8_t k = 0; k < 8; k++) {  // sparks on the 8 main directions
+    int px = cx + COS16[2 * k] * r / 64, py = cy + sin16(2 * k) * r / 64;
+    if (py - s <= HUD_H) continue;
+    tft.fillCircle(px, py, s, erase ? C_FIELD : SPARK_COLORS[(k + f) % 5]);
+  }
+  if (f < 2 || f > 6) return;
+  int r2 = r * 2 / 3;
+  for (uint8_t k = 0; k < 8; k++) {  // twinkles in between
+    int px = cx + COS16[2 * k + 1] * r2 / 64, py = cy + sin16(2 * k + 1) * r2 / 64;
+    if (py - 3 <= HUD_H) continue;
+    uint16_t col = erase ? C_FIELD : (k + f) % 2 ? 0xFFFF : 0xFFE0;
+    tft.drawFastHLine(px - 3, py, 7, col);
+    tft.drawFastVLine(px, py - 3, 7, col);
+  }
+}
+
+void plusOne(const Carrot &c, bool erase) {
+  int cx = burstCX(c), cy = burstCY(c);
+  if (erase) { tft.fillRect(cx - 12, cy - 8, 24, 16, C_FIELD); return; }
+  tft.setTextColor(0xFFE0);
   tft.setTextSize(2);
-  tft.setCursor(x, y + 12);
+  tft.setCursor(cx - 11, cy - 7);
   tft.print(F("+1"));
+}
+
+// clipped square around the burst
+void burstBox(const Carrot &c, int &x, int &y, int &w, int &h) {
+  x = burstCX(c) - BURST_R; y = burstCY(c) - BURST_R; w = h = 2 * BURST_R + 1;
+  if (y < HUD_H) { h -= HUD_H - y; y = HUD_H; }
+}
+
+bool boxesOverlap(int ax, int ay, int aw, int ah, int bx, int by, int bw, int bh) {
+  return ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
+}
+
+void eraseBurst(const Carrot &c) {
+  int x, y, w, h;
+  burstBox(c, x, y, w, h);
+  tft.fillRect(x, y, w, h, C_FIELD);
 }
 
 void drawRabbit(int cx, int cy) {
@@ -192,9 +241,23 @@ uint8_t aliveCount() {
   return n;
 }
 
+// carrots drawn in the burst's square, so sparks never hide them
+void redrawUnderBurst(const Carrot &b) {
+  int x, y, w, h;
+  burstBox(b, x, y, w, h);
+  for (auto &o : carrots)
+    if (o.st == ALIVE && boxesOverlap(x, y, w, h, o.x, o.y - 3, CW, CH + 4)) drawCarrot(o.x, o.y);
+}
+
 bool overlaps(int x, int y) {
-  for (auto &c : carrots)
-    if (c.st != OFF && abs(c.x - x) < CW + 6 && abs(c.y - y) < CH + 6) return true;
+  for (auto &c : carrots) {
+    if (c.st == ALIVE && abs(c.x - x) < CW + 6 && abs(c.y - y) < CH + 6) return true;
+    if (c.st == POP) {  // keep new carrots out of a running burst
+      int bx, by, bw, bh;
+      burstBox(c, bx, by, bw, bh);
+      if (boxesOverlap(bx, by, bw, bh, x, y - 3, CW, CH + 4)) return true;
+    }
+  }
   return false;
 }
 
@@ -230,7 +293,11 @@ void startGame(uint8_t l) {
 void endGame() {
   screen = OVER;
   overSince = millis();
-  for (auto &c : carrots) if (c.st != OFF) { eraseCarrot(c.x, c.y); c.st = OFF; }
+  for (auto &c : carrots) {
+    if (c.st == ALIVE) eraseCarrot(c.x, c.y);
+    else if (c.st == POP) eraseBurst(c);
+    c.st = OFF;
+  }
   tft.fillRoundRect(20, 70, 200, 180, 12, C_HUD);
   if (level == CONTINUOUS) {  // no score to beat: show the run instead
     centerText(F("Nice run!"), 86, 3, 0xFFE0);
@@ -265,10 +332,26 @@ void updatePlay(unsigned long now) {
   }
   if (secs != lastSecs) { drawTime(secs); lastSecs = secs; }
   for (auto &c : carrots) {
-    if (c.st == OFF || now < c.until) continue;
-    if (c.st == ALIVE) misses++;
-    eraseCarrot(c.x, c.y);
-    c.st = OFF;
+    if (c.st == ALIVE && now >= c.until) {  // vanished before being caught
+      misses++;
+      eraseCarrot(c.x, c.y);
+      c.st = OFF;
+    } else if (c.st == POP) {
+      uint8_t f = min((now - c.until) / BURST_MS, (unsigned long)BURST_FRAMES);
+      if (f == c.frame) continue;
+      if (c.frame != 255) drawBurstFrame(c, c.frame, true);
+      if (f >= BURST_FRAMES) {
+        eraseBurst(c);
+        c.st = OFF;
+        redrawUnderBurst(c);
+        continue;
+      }
+      if (f >= PLUS_FRAMES) plusOne(c, true);
+      drawBurstFrame(c, f, false);
+      redrawUnderBurst(c);
+      if (f < PLUS_FRAMES) plusOne(c, false);
+      c.frame = f;
+    }
   }
   if (now >= nextSpawn) {
     if (aliveCount() < LEVELS[level].maxOut) spawn(now);
@@ -286,9 +369,10 @@ void tapPlay(int x, int y, unsigned long now) {
     if (inRect(x, y, c.x - HIT_PAD, c.y - HIT_PAD, CW + 2 * HIT_PAD, CH + 2 * HIT_PAD)) {
       hits++;
       drawScore();
-      drawPop(c.x, c.y);
+      eraseCarrot(c.x, c.y);
       c.st = POP;
-      c.until = now + 300;
+      c.until = now;     // burst start
+      c.frame = 255;     // nothing drawn yet
       return;
     }
   }

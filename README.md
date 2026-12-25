@@ -4,7 +4,8 @@
 MCUFRIEND ILI9341 touch shield (240x320, resistive touch).
 
 The start screen shows a rabbit and four modes. In a 30-second round,
-carrots pop up at random spots and vanish again. Tap them before they go. The
+carrots pop up at random spots and vanish again. Tap them before they go:
+each catch sets off a small firework burst. The
 end screen shows carrots caught and missed, plus the best score for that
 difficulty, which is kept in EEPROM.
 
