@@ -74,8 +74,7 @@ outside the repo; `host/dashboards.example.toml` lists every setting.
 
 Needs `pyserial` and `Pillow`. `host/hostlink.py` is the client library
 (`fill_rect`, `text`, `image`, `wait_tap`, ...). Run it directly for a link
-test. `python3 host/adventure.py --preview DIR` saves every scene as PNGs and
-checks that all texts fit the screen.
+test.
 
 ## Layout
 
