@@ -3,7 +3,8 @@
 
 Shows how much of the pinned plan is done (features and steps), the plan's
 status mix, and how many decisions wait on a person: unanswered chat forms,
-developer escalations and pull requests awaiting merge. Refreshes every
+developer escalations and pull requests awaiting merge (cards in review with
+a PR link; reviews without one are shown apart, as they are probably stale). Refreshes every
 minute. Needs the board running games/hostlink.
 
     python3 host/projectz_dash.py [--key NAME ...] [--base-url URL] [--every S] [--rotate S]
@@ -80,19 +81,34 @@ class Project:
             cards = [c for s in steps for c in s.get("features", [])]
             status = Counter(c.get("status") for c in cards)
             done_steps = sum(1 for s in steps if s.get("status") == "done")
+            reviews = [c for c in cards if c.get("status") == "review"]
+            with_pr = sum(1 for c in reviews if has_pr(c))
             self.data = {
                 "pinned": bool(ov.get("pinnedPlan")),
                 "features": len(cards), "done": status.get("done", 0), "status": status,
                 "steps": len(steps), "done_steps": done_steps,
                 "forms": forms.get("count", 0),
                 "escalations": len(ov.get("developerEscalations") or []),
-                "review": status.get("review", 0),
+                "review": with_pr,                          # a PR waits on a merge
+                "review_nopr": len(reviews) - with_pr,      # in review, but no PR linked
             }
             self.error = None
         except Exception as e:      # keep the last figures, say it's stale
             self.error = f"{type(e).__name__}"
             print(f"{self.name}: refresh failed: {e}")
         self.fetched = time.time()
+
+
+PR_KINDS = {"pull_request", "merge_request"}
+
+
+def has_pr(card):
+    """Does a card carry a pull/merge request link? The links live in its
+    notes' metadata ("rampup/links"), sometimes also on the card itself."""
+    links = list(card.get("links") or [])
+    for note in card.get("notes") or []:
+        links += (note.get("metadata") or {}).get("rampup/links") or []
+    return any(isinstance(l, dict) and l.get("kind") in PR_KINDS for l in links)
 
 
 def usable_projects(base, entries):
@@ -147,8 +163,9 @@ class Dashboard:
                                 d["pinned"]), lambda: self.completion(d))
         self.put("mix", tuple(sorted(d["status"].items())), lambda: self.mix(d))
         for i, (key, label) in enumerate(DECISIONS):
-            self.put(("tile", i), d[key], lambda i=i, key=key, label=label:
-                     self.tile(i, label, d[key]))
+            extra = d.get("review_nopr", 0) if key == "review" else 0
+            self.put(("tile", i), (d[key], extra), lambda i=i, key=key, label=label, extra=extra:
+                     self.tile(i, label, d[key], extra))
 
     def header(self, title, index, total):
         b = self.b
@@ -195,12 +212,16 @@ class Dashboard:
             b.text(cx + 9, 149, str(d["status"].get(name, 0)), fg=FG)
             b.text(cx, 161, name[:7], fg=DIM)
 
-    def tile(self, i, label, n):
+    def tile(self, i, label, n, extra=0):
         b = self.b
         y = 180 + i * 46
         hot = n > 0
         b.fill_round_rect(6, y, 228, 40, 6, TILE_HOT if hot else TILE)
-        b.text(16, y + 16, label, fg=FG)
+        if extra:   # e.g. cards in review with no PR linked: probably stale
+            b.text(16, y + 10, label, fg=FG)
+            b.text(16, y + 23, f"+{extra} in review, no PR", fg=WARN)
+        else:
+            b.text(16, y + 16, label, fg=FG)
         num = str(n)
         b.text(222 - len(num) * 18, y + 8, num, size=3, fg=WARN if hot else DIM)
 
