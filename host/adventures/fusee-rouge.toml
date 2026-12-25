@@ -1,0 +1,548 @@
+# La fusée rouge: une aventure spatiale moyenne pour enfants (français).
+# Le phare des étoiles est éteint : les vaisseaux perdus ne trouvent plus
+# leur chemin. Avec Tic le petit robot, visite les planètes et rapporte
+# les trois pièces qui manquent : la pile-étoile, la roue dorée, la lentille.
+
+[meta]
+title = "La fusée rouge"
+lang = "fr"
+audience = "kids"
+start = "phare"
+intro = "Oh non ! Le phare des étoiles s'est éteint. Sans lui, les vaisseaux se perdent. Avec Tic le robot, trouve les 3 pièces qui manquent !"
+counter = { label = "Pièces", total = 3 }
+walkthrough = [
+  "Parler à Tic", "Regarder le phare", "Monter à bord",
+  "Planète Bonbon", "Cueillir un bonbon", "Forêt de sucettes", "Réveiller Nougat", "Vers la plaine", "Fusée",
+  "Marché des Zigs", "Parler à Glorp", "Donner le bonbon", "Tente de Pilou", "Écouter Pilou",
+  "Un poisson", "Une serviette", "Sortir", "Fusée",
+  "Déplier la carte", "Planète Bonbon", "Forêt de sucettes", "Sonner la cloche", "Prendre la pile",
+  "Vers la plaine", "Fusée",
+  "La comète", "Parler à Frimas", "Glacier", "Tirer la lentille", "Vers Frimas", "Fusée",
+  "Marché des Zigs", "Parler à Mamie Zou", "Fusée", "La comète", "Donner la carotte", "Fusée",
+  "Longue-vue", "Planète Champi", "Parler à Lulu", "Champignon rouge", "Champignon jaune",
+  "Prendre la roue", "Cueillir un champi", "Redescendre", "Fusée",
+  "La comète", "Glacier", "Poser le champi", "Saisir la lentille", "Vers Frimas", "Fusée",
+  "Le phare", "Réparer le phare",
+]
+
+# ---------------------------------------------------------------- art
+[sprites]
+phare = [
+  "...RR...", "..RRRR..", "..AKKA..", "..AKKA..", ".AAAAAA.", "..RRRR..", "..WWWW..", "..RRRR..",
+  "..WWWW..", ".RRRRRR.", ".WWWWWW.", ".RRRRRR.", ".WWWWWW.", "RRRRRRRR", "AAAAAAAA", "AAAAAAAA",
+]
+sucette = [
+  "..RRR..", ".RWWRR.", "RWRRWRR", "RWRWWRR", "RRWRRWR", ".RRWWR.", "..RRR..",
+  "...W...", "...W...", "...W...", "...W...", "...W...",
+]
+canne = [
+  ".WRW.", "R...R", "W...W", "....R", "....W", "....R", "....W", "....R", "....W", "....R",
+]
+escargot = [
+  "......K..K", ".......KK.", "..FFF..GG.", ".FOOOF.GG.", "FOFFOFGGG.", "FOOOFGGGG.", "GGGGGGGGGG",
+]
+lentille = ["..YYY..", ".YSSSY.", "YSWSSSY", "YSSWSSY", "YSSSSSY", ".YSSSY.", "..YYY.."]
+roue = [".Y.Y.Y.", "YYYYYYY", ".YYKYY.", "YYKKKYY", ".YYKYY.", "YYYYYYY", ".Y.Y.Y."]
+champi_mini = [".FFFF.", "FYFFYF", "FFFFFF", "..WW..", "..WW..", ".WWWW."]
+pile = [".AAA.", "YYYYY", "YYWYY", "YWWWY", "YYWYY", "YYYYY", "YYYYY", "AAAAA"]
+
+[icons]
+sucre_orge = [
+  "....RWRW....", "...W....R...", "...R....W...", "........R...", "........W...",
+  "........R...", "........W...", "........R...", "........W...", "........R...",
+]
+clochette = [
+  ".....oo.....", ".....YY.....", "....YYYY....", "...YYYYYY...", "...YYWYYY...",
+  "...YYYYYY...", "..YYYYYYYY..", ".YYYYYYYYYY.", ".....oo.....", "......o.....",
+]
+longue_vue = [
+  "..........AA", "........AAAA", "......OOOAA.", "....OOOOO...", "...OOOOO....",
+  "..OOOO......", ".AOO........", "AAO.........", "..o.........", ".o.o........",
+]
+champi_chaud = [
+  "....FFFF....", "..FFYFFYFF..", ".FFFFFFFFYF.", "FYFFFFYFFFFF", "FFFFFFFFFFFF",
+  "....WWWW....", "..Y.WWWW.Y..", "....WWWW....", "...WWWWWW...", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.sucre_orge]
+icon = "sucre_orge"
+text = "Un sucre d'orge rayé rouge et blanc. Il sent la fraise !"
+
+[items.carte]
+icon = "map"
+text = "La carte des comètes de Glorp. Déplie-la dans la fusée !"
+
+[items.clochette]
+icon = "clochette"
+text = "Une clochette dorée. Dring ! Elle fait un son tout doux."
+
+[items.carotte]
+icon = "carrot"
+text = "Une carotte de l'espace, bien orange et bien pointue."
+
+[items.longue_vue]
+icon = "longue_vue"
+text = "La longue-vue de Frimas. Regarde dedans depuis la fusée !"
+
+[items.champi_chaud]
+icon = "champi_chaud"
+text = "Un champi-lampe. Il brille et il est tout chaud, comme une bouillotte !"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!visited:fusee"
+text = "Tic : « Bip ! Monte dans la fusée rouge. Elle nous emmène sur les planètes ! »"
+[[hints]]
+when = "!glorp_ok !has:sucre_orge"
+text = "Tic : « Sur la planète Bonbon, tout se mange. Glorp, au marché, adore les douceurs ! »"
+[[hints]]
+when = "!glorp_ok"
+text = "Tic : « Va au marché des Zigs et donne ton bonbon à Glorp. »"
+[[hints]]
+when = "!comete_ok"
+text = "Tic : « Déplie la carte de Glorp dans la fusée. Bip ! »"
+[[hints]]
+when = "!ours_ok !has:clochette"
+text = "Tic : « Nougat dort trop fort. Pilou, dans sa tente, a peut-être un objet qui sonne... »"
+[[hints]]
+when = "!ours_ok"
+text = "Tic : « Va sonner la clochette près de Nougat, dans la forêt de sucettes ! »"
+[[hints]]
+when = "!frimas_ok !visited:comete"
+text = "Tic : « Allons voir la comète de glace avec la fusée ! »"
+[[hints]]
+when = "!frimas_ok !has:carotte"
+text = "Tic : « Frimas a perdu son nez. Mamie Zou vend des légumes au marché des Zigs ! »"
+[[hints]]
+when = "!frimas_ok"
+text = "Tic : « Donne la carotte à Frimas, sur la comète. Ce sera un très joli nez ! »"
+[[hints]]
+when = "!champi_vu"
+text = "Tic : « Regarde dans la longue-vue depuis la fusée. Bip bip ! »"
+[[hints]]
+when = "!roue_ok"
+text = "Tic : « Sur la planète Champi, écoute Lulu l'escargot. Il sait quel champignon rebondit ! »"
+[[hints]]
+when = "!glace_ok !has:champi_chaud"
+text = "Tic : « La lentille est gelée. Un champi-lampe tout chaud ferait fondre la glace ! »"
+[[hints]]
+when = "!glace_ok"
+text = "Tic : « Pose ton champi-lampe près du glacier, sur la comète ! »"
+[[hints]]
+text = "Tic : « Tu as les 3 pièces ! Vite, retourne au phare pour le réparer ! »"
+
+# ---------------------------------------------------------------- rooms
+[rooms.phare]
+title = "Le phare éteint"
+text = "Sur un tout petit astéroïde, le phare des étoiles est éteint. Tic le robot te fait signe. La fusée rouge attend."
+art = [
+  ["sky", "space", 38],
+  ["planet", 66, 10, 5, "F", true],
+  ["ground", "rock", 38],
+  ["sprite", "phare", 30, 6, {scale = 2}],
+  ["sprite", "rocket", 60, 25],
+  ["sprite", "kid", 6, 27],
+  ["sprite", "robot", 17, 27, {tint = {A = "S"}}],
+]
+[[rooms.phare.texts]]
+when = "count>=3"
+text = "Tu as les trois pièces ! Tic saute de joie : « Bip bip ! On peut le réparer ! »"
+[[rooms.phare.actions]]
+label = "Parler à Tic"
+do = ["hint"]
+[[rooms.phare.actions]]
+label = "Réparer le phare"
+when = "count>=3"
+do = ["end fin"]
+[[rooms.phare.actions]]
+label = "Regarder le phare"
+when = "count<3"
+say = "La grande lampe est vide. Il manque la pile-étoile, la roue dorée et la lentille."
+[[rooms.phare.actions]]
+label = "Monter à bord"
+go = "fusee"
+
+[rooms.fusee]
+title = "Dans la fusée"
+text = "La fusée rouge ronronne. Par le hublot, tu vois la planète Bonbon et le marché des Zigs. Où aller ?"
+art = [
+  ["room", "metal", "metal", 38],
+  ["window", 40, 4, 34, 22],
+  ["planet", 48, 12, 3, "R"],
+  ["planet", 60, 19, 3, "Y"],
+  ["ellipse", "I", 64, 7, 68, 11, {when = "comete_ok"}],
+  ["line", "W", 69, 9, 73, 7, {when = "comete_ok"}],
+  ["planet", 50, 21, 2, "G", {when = "champi_vu"}],
+  ["rect", "K", 4, 10, 30, 22],
+  ["dot", "G", 8, 14], ["dot", "R", 14, 18], ["dot", "Y", 22, 13], ["dot", "S", 26, 19],
+  ["sprite", "kid", 8, 28],
+  ["sprite", "robot", 22, 28, {tint = {A = "S"}}],
+]
+[[rooms.fusee.texts]]
+when = "champi_vu"
+text = "La fusée rouge ronronne. Bonbon, le marché, la comète, la planète Champi : tout est sur la carte !"
+[[rooms.fusee.texts]]
+when = "comete_ok"
+text = "La fusée rouge ronronne. Sur l'écran : Bonbon, le marché des Zigs, et une comète de glace !"
+[[rooms.fusee.actions]]
+label = "Déplier la carte"
+when = "has:carte"
+do = ["take carte", "set comete_ok"]
+say = "Tu déplies la carte de Glorp. Bip ! L'écran affiche le chemin de la comète de glace !"
+[[rooms.fusee.actions]]
+label = "Longue-vue"
+when = "has:longue_vue"
+do = ["take longue_vue", "set champi_vu"]
+say = "Tu regardes dans la longue-vue... Là ! Une planète couverte de champignons géants !"
+[[rooms.fusee.actions]]
+label = "Planète Bonbon"
+go = "bonbon"
+[[rooms.fusee.actions]]
+label = "Marché des Zigs"
+go = "marche"
+[[rooms.fusee.actions]]
+label = "La comète"
+when = "comete_ok"
+go = "comete"
+[[rooms.fusee.actions]]
+label = "Planète Champi"
+when = "champi_vu"
+go = "champi"
+[[rooms.fusee.actions]]
+label = "Le phare"
+go = "phare"
+[[rooms.fusee.actions]]
+label = "Parler à Tic"
+do = ["hint"]
+
+[rooms.bonbon]
+title = "Planète Bonbon"
+text = "Ici, les collines sont en guimauve et les cailloux en caramel. Des sucres d'orge poussent comme des fleurs !"
+art = [
+  ["sky", "day", 32],
+  ["clouds", 7],
+  ["hill", "W", -10, 30, 22],
+  ["hill", "F", 46, 90, 20],
+  ["ground", "sand", 34],
+  ["sprite", "canne", 26, 14, {scale = 2}],
+  ["sprite", "canne", 40, 12, {scale = 2, tint = {R = "G"}}],
+  ["sprite", "canne", 54, 14, {scale = 2}],
+  ["dot", "o", 12, 42], ["dot", "o", 62, 45], ["dot", "o", 36, 46],
+  ["sprite", "rocket", 68, 22],
+  ["sprite", "kid", 10, 29],
+]
+[[rooms.bonbon.actions]]
+label = "Cueillir un bonbon"
+when = "!has:sucre_orge !glorp_ok"
+do = ["give sucre_orge"]
+say = "Tu cueilles un beau sucre d'orge rayé. Miam... mais garde-le, il pourrait servir !"
+[[rooms.bonbon.actions]]
+label = "Croquer un caillou"
+say = "Crac ! Le caillou au caramel colle aux dents. Tic : « Bip ! Pas de caramel pour les robots ! »"
+[[rooms.bonbon.actions]]
+label = "Forêt de sucettes"
+go = "sucettes"
+[[rooms.bonbon.actions]]
+label = "Fusée"
+go = "fusee"
+
+[rooms.sucettes]
+title = "Forêt de sucettes"
+text = "Des sucettes géantes, hautes comme des arbres. Nougat, un gros ours en gomme, dort sur quelque chose qui brille."
+art = [
+  ["sky", "day", 38],
+  ["ground", "grass", 38],
+  ["sprite", "sucette", 2, 4, {scale = 2}],
+  ["sprite", "sucette", 62, 6, {scale = 2, tint = {R = "B"}}],
+  ["sprite", "sucette", 20, 14, {tint = {R = "F"}}],
+  ["sprite", "pile", 40, 31, {when = "!ours_ok"}],
+  ["sprite", "bear", 30, 15, {scale = 2, tint = {O = "R", P = "F"}, when = "!ours_reveille"}],
+  ["dot", "W", 52, 12, {when = "!ours_reveille"}],
+  ["dot", "W", 55, 9, {when = "!ours_reveille"}],
+  ["dot", "W", 58, 6, {when = "!ours_reveille"}],
+  ["sprite", "bear", 50, 26, {tint = {O = "R", P = "F"}, when = "ours_reveille"}],
+]
+[[rooms.sucettes.texts]]
+when = "ours_ok"
+text = "Des sucettes géantes, hautes comme des arbres. Nougat l'ours en gomme te fait un câlin tout mou."
+[[rooms.sucettes.texts]]
+when = "ours_reveille"
+text = "Nougat s'est réveillé et s'est poussé. Sous lui, une pile-étoile brille de mille feux !"
+[[rooms.sucettes.actions]]
+label = "Réveiller Nougat"
+when = "!ours_reveille !has:clochette"
+say = "Tu le chatouilles... « Rrron... pchhh... » Nougat dort trop fort. Il faudrait un joli son."
+[[rooms.sucettes.actions]]
+label = "Sonner la cloche"
+when = "!ours_reveille has:clochette"
+do = ["take clochette", "set ours_reveille"]
+say = "Dring, dring ! Nougat ouvre les yeux, bâille et se pousse : « Oh, pardon, je dormais dessus ! »"
+[[rooms.sucettes.actions]]
+label = "Prendre la pile"
+when = "ours_reveille !ours_ok"
+do = ["set ours_ok", "found"]
+say = "Tu prends la pile-étoile. Elle est toute chaude ! Nougat te dit au revoir."
+[[rooms.sucettes.actions]]
+label = "Vers la plaine"
+go = "bonbon"
+
+[rooms.marche]
+title = "Marché des Zigs"
+text = "Des étals de toutes les couleurs ! Glorp le marchand vend des cartes. Mamie Zou vend des légumes."
+art = [
+  ["sky", "space", 34],
+  ["planet", 70, 8, 6, "I", true],
+  ["ground", "rock", 34],
+  ["rect", "O", 2, 30, 30, 38],
+  ["rect", "R", 2, 24, 30, 27], ["rect", "W", 8, 24, 13, 27], ["rect", "W", 19, 24, 24, 27],
+  ["rect", "O", 46, 30, 76, 38],
+  ["rect", "G", 46, 24, 76, 27], ["rect", "W", 52, 24, 57, 27], ["rect", "W", 64, 24, 69, 27],
+  ["rect", "Y", 6, 31, 12, 34], ["rect", "W", 16, 31, 24, 34],
+  ["poly", "F", [52, 31, 56, 31, 54, 36]], ["poly", "F", [60, 31, 64, 31, 62, 36]],
+  ["poly", "F", [68, 31, 72, 31, 70, 36]],
+  ["sprite", "alien", 12, 13, {tint = {G = "F"}}],
+  ["sprite", "alien", 58, 13, {tint = {G = "S"}}],
+  ["sprite", "kid", 34, 37],
+]
+[[rooms.marche.actions]]
+label = "Parler à Glorp"
+when = "!glorp_ok"
+say = "Glorp : « Zig zig ! J'ai une carte des comètes. Je l'échange contre une douceur bien sucrée ! »"
+[[rooms.marche.actions]]
+label = "Donner le bonbon"
+when = "has:sucre_orge !glorp_ok"
+do = ["take sucre_orge", "set glorp_ok", "give carte"]
+say = "Glorp croque le sucre d'orge : « Miam, zig ! Voilà ma carte des comètes ! »"
+[[rooms.marche.actions]]
+label = "Parler à Glorp"
+when = "glorp_ok"
+say = "Glorp : « Zig ! Ton sucre d'orge était délicieux. Reviens quand tu veux ! »"
+[[rooms.marche.actions]]
+label = "Parler à Mamie Zou"
+when = "!visited:comete"
+say = "Mamie Zou : « Bonjour, mon petit ! Mes carottes sont les plus pointues de l'espace ! »"
+[[rooms.marche.actions]]
+label = "Parler à Mamie Zou"
+when = "visited:comete !has:carotte !frimas_ok"
+do = ["give carotte"]
+say = "Mamie Zou : « Un nez pour un bonhomme de neige ? Prends cette carotte, c'est cadeau ! »"
+[[rooms.marche.actions]]
+label = "Parler à Mamie Zou"
+when = "visited:comete has:carotte"
+say = "Mamie Zou : « Ma carotte fera un nez magnifique ! »"
+[[rooms.marche.actions]]
+label = "Parler à Mamie Zou"
+when = "frimas_ok"
+say = "Mamie Zou : « Alors, ce bonhomme de neige a un joli nez ? Hi hi ! »"
+[[rooms.marche.actions]]
+label = "Tente de Pilou"
+go = "tente"
+[[rooms.marche.actions]]
+label = "Fusée"
+go = "fusee"
+
+[rooms.tente]
+title = "Tente de Pilou"
+text = "Une tente pleine de grelots et de clochettes. Pilou, une Zig à trois antennes, adore les devinettes."
+art = [
+  ["fill", "N"],
+  ["poly", "R", [0, 49, 40, 0, 80, 49]],
+  ["poly", "W", [16, 49, 40, 0, 30, 49]],
+  ["poly", "W", [50, 49, 40, 0, 64, 49]],
+  ["rect", "O", 0, 42, 79, 49],
+  ["line", "o", 8, 8, 30, 8], ["dot", "Y", 12, 10], ["dot", "Y", 20, 10], ["dot", "Y", 27, 10],
+  ["sprite", "alien", 30, 20, {scale = 2, tint = {G = "Y"}}],
+  ["line", "Y", 38, 20, 38, 14],
+  ["dot", "R", 38, 13],
+  ["sprite", "kid", 6, 32],
+]
+[[rooms.tente.texts]]
+when = "riddle_open"
+text = "Pilou : « Devinette ! Plus je sèche, plus je suis mouillée. Qui suis-je ? »"
+[[rooms.tente.texts]]
+when = "pilou_ok"
+text = "Une tente pleine de grelots. Pilou chantonne : « Dring, dring ! Bravo encore ! »"
+[[rooms.tente.actions]]
+label = "Écouter Pilou"
+when = "!pilou_ok !riddle_open"
+do = ["set riddle_open"]
+say = "Pilou : « Devinette ! Plus je sèche, plus je suis mouillée. Qui suis-je ? »"
+[[rooms.tente.actions]]
+label = "Un poisson"
+when = "riddle_open"
+say = "Pilou rit : « Un poisson ne sèche jamais, il nage ! Pense à la salle de bain... Encore ! »"
+[[rooms.tente.actions]]
+label = "Une serviette"
+when = "riddle_open"
+do = ["clear riddle_open", "set pilou_ok", "give clochette"]
+say = "« Oui ! Elle sèche ta peau et devient mouillée ! » Pilou te donne une clochette dorée."
+[[rooms.tente.actions]]
+label = "Un nuage"
+when = "riddle_open"
+say = "Pilou : « Hmm, presque, mais non ! Après le bain, avec quoi tu te sèches ? Encore ! »"
+[[rooms.tente.actions]]
+label = "Sortir"
+when = "!riddle_open"
+go = "marche"
+
+[rooms.comete]
+title = "La comète de glace"
+text = "Brrr ! Tout est blanc et glacé. Frimas, un bonhomme de neige, pleure : il a perdu son nez !"
+art = [
+  ["sky", "space", 34],
+  ["poly", "I", [0, 4, 40, 0, 0, 14]],
+  ["poly", "W", [0, 6, 20, 3, 0, 10]],
+  ["ground", "snow", 34],
+  ["sprite", "snowman", 44, 10, {scale = 2, tint = {F = "W"}, when = "!frimas_ok"}],
+  ["sprite", "snowman", 44, 10, {scale = 2, when = "frimas_ok"}],
+  ["sprite", "kid", 14, 30],
+  ["sprite", "robot", 26, 30, {tint = {A = "S"}}],
+]
+[[rooms.comete.texts]]
+when = "frimas_ok"
+text = "Brrr ! Tout est blanc et glacé. Frimas, avec son nez tout neuf, sourit jusqu'aux oreilles."
+[[rooms.comete.actions]]
+label = "Parler à Frimas"
+when = "!frimas_ok"
+say = "Frimas : « Snif ! Mon nez est tombé dans l'espace. Sans nez, je ne peux même pas éternuer ! »"
+[[rooms.comete.actions]]
+label = "Donner la carotte"
+when = "has:carotte !frimas_ok"
+do = ["take carotte", "set frimas_ok", "give longue_vue"]
+say = "Frimas a un nez ! « Atchoum ! Merci ! Prends ma longue-vue, elle montre des planètes cachées. »"
+[[rooms.comete.actions]]
+label = "Parler à Frimas"
+when = "frimas_ok"
+say = "Frimas : « Atchoum ! Hi hi, j'adore éternuer avec mon nouveau nez ! »"
+[[rooms.comete.actions]]
+label = "Glacier"
+go = "glacier"
+[[rooms.comete.actions]]
+label = "Fusée"
+go = "fusee"
+
+[rooms.glacier]
+title = "Le glacier"
+text = "Un grand mur de glace bleue. Au milieu, la lentille du phare est prise dans un bloc gelé !"
+art = [
+  ["sky", "space", 30],
+  ["ground", "ice", 30],
+  ["poly", "I", [0, 30, 16, 8, 34, 30]],
+  ["poly", "W", [46, 30, 64, 6, 80, 30]],
+  ["rect", "S", 28, 26, 46, 42, {when = "!glace_ok !fonte"}],
+  ["box", "I", 28, 26, 46, 42, {when = "!glace_ok !fonte"}],
+  ["ellipse", "B", 26, 40, 48, 46, {when = "fonte"}],
+  ["sprite", "lentille", 34, 31, {when = "!glace_ok"}],
+  ["sprite", "champi_mini", 52, 36, {when = "fonte"}],
+  ["sprite", "kid", 8, 36],
+]
+[[rooms.glacier.texts]]
+when = "glace_ok"
+text = "Un grand mur de glace bleue. Une petite flaque brille là où était la lentille."
+[[rooms.glacier.texts]]
+when = "fonte"
+text = "Le champi-lampe chauffe, la glace fond... Plic, ploc ! La lentille est libre !"
+[[rooms.glacier.actions]]
+label = "Tirer la lentille"
+when = "!fonte !glace_ok"
+say = "Tu tires très fort... Rien à faire, la glace est trop dure. Il faudrait quelque chose de chaud."
+[[rooms.glacier.actions]]
+label = "Poser le champi"
+when = "has:champi_chaud !glace_ok"
+do = ["take champi_chaud", "set fonte"]
+say = "Tu poses le champi-lampe tout chaud contre la glace. Plic... ploc... Elle fond !"
+[[rooms.glacier.actions]]
+label = "Saisir la lentille"
+when = "fonte !glace_ok"
+do = ["set glace_ok", "found"]
+say = "Tu attrapes la lentille. Elle brille comme une goutte d'arc-en-ciel !"
+[[rooms.glacier.actions]]
+label = "Glisser"
+say = "Wiiii ! Tu glisses tout en bas, puis tu remontes en riant."
+[[rooms.glacier.actions]]
+label = "Vers Frimas"
+go = "comete"
+
+[rooms.champi]
+title = "Planète Champi"
+text = "Des champignons géants : un rouge, un bleu, un jaune. Lulu l'escargot fait la sieste dans l'herbe."
+art = [
+  ["sky", "night", 40],
+  ["ground", "grass", 40],
+  ["rect", "W", 10, 22, 16, 40], ["ellipse", "R", 0, 12, 26, 26],
+  ["dot", "W", 6, 16], ["dot", "W", 16, 15], ["dot", "W", 20, 20],
+  ["rect", "W", 36, 26, 42, 40], ["ellipse", "B", 28, 18, 50, 30],
+  ["rect", "W", 62, 16, 68, 40], ["ellipse", "Y", 52, 4, 79, 20],
+  ["dot", "F", 58, 9], ["dot", "F", 68, 7], ["dot", "F", 73, 13],
+  ["sprite", "escargot", 40, 36, {scale = 2, tint = {G = "I"}}],
+  ["sprite", "kid", 18, 38],
+]
+[[rooms.champi.actions]]
+label = "Parler à Lulu"
+say = "Lulu bâille : « Le champignon qui rebondit ? C'est celui qui a la couleur des bananes ! »"
+[[rooms.champi.actions]]
+label = "Champignon rouge"
+say = "Pouf ! Tu t'enfonces dedans comme dans un coussin. Ça ne rebondit pas du tout !"
+[[rooms.champi.actions]]
+label = "Champignon bleu"
+say = "Plof ! Il est tout mou et tout froid, comme une gelée. Pas de rebond ici !"
+[[rooms.champi.actions]]
+label = "Champignon jaune"
+go = "sommet"
+say = "Boing ! Boiiing ! BOIIIING ! Tu rebondis jusqu'en haut du grand champignon jaune !"
+[[rooms.champi.actions]]
+label = "Fusée"
+go = "fusee"
+
+[rooms.sommet]
+title = "Le chapeau jaune"
+text = "Tout en haut du champignon jaune ! Des champi-lampes brillent comme des veilleuses."
+art = [
+  ["sky", "night", 49],
+  ["planet", 64, 10, 4, "R"],
+  ["ellipse", "Y", -10, 30, 90, 70],
+  ["dot", "F", 20, 36], ["dot", "F", 60, 38], ["dot", "F", 44, 44],
+  ["sprite", "champi_mini", 6, 26],
+  ["sprite", "champi_mini", 66, 27],
+  ["sprite", "champi_mini", 14, 28, {when = "!roue_ok"}],
+  ["sprite", "roue", 42, 25, {scale = 2, when = "!roue_ok"}],
+  ["sprite", "kid", 26, 22],
+]
+[[rooms.sommet.extras]]
+when = "!roue_ok"
+text = " Et là, une roue dorée !"
+[[rooms.sommet.actions]]
+label = "Prendre la roue"
+when = "!roue_ok"
+do = ["set roue_ok", "found"]
+say = "Tu ramasses la roue dorée du phare. Clic, clac, elle tourne parfaitement !"
+[[rooms.sommet.actions]]
+label = "Cueillir un champi"
+when = "!has:champi_chaud !glace_ok"
+do = ["give champi_chaud"]
+say = "Tu cueilles un champi-lampe. Il est tout chaud, comme une bouillotte !"
+[[rooms.sommet.actions]]
+label = "Rebondir"
+say = "Boing ! Tu sautes si haut que tu touches presque une étoile. Tic applaudit : « Bip bip ! »"
+[[rooms.sommet.actions]]
+label = "Redescendre"
+go = "champi"
+
+[rooms.fin]
+title = "Le phare brille !"
+final = true
+text = "Clic, la pile ! Clac, la roue ! Hop, la lentille ! Le phare s'allume et les vaisseaux perdus rentrent chez eux. Bravo !"
+art = [
+  ["sky", "space", 38],
+  ["poly", "Y", [37, 9, 0, 0, 0, 18]],
+  ["poly", "Y", [42, 9, 79, 0, 79, 18]],
+  ["ground", "rock", 38],
+  ["sprite", "phare", 30, 6, {scale = 2}],
+  ["rect", "Y", 34, 10, 41, 13],
+  ["sprite", "ufo", 4, 4],
+  ["sprite", "ufo", 64, 12, {flip = true}],
+  ["sprite", "kid", 6, 27],
+  ["sprite", "robot", 17, 27, {tint = {A = "S"}}],
+  ["sprite", "rocket", 60, 25],
+]

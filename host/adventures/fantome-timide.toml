@@ -1,0 +1,489 @@
+# Le fantôme timide: une courte aventure pour les petits (français, 5-8 ans).
+# Flou, un petit fantôme, a peur du noir et des bruits du château. On l'aide :
+# on allume les bougies, on découvre que les « monstres » sont un chat qui ronfle,
+# une porte qui grince et un hibou, puis on fait une fête où Flou se fait des amis.
+
+[meta]
+title = "Le fantôme timide"
+lang = "fr"
+audience = "kids"
+start = "cour"
+cover = "cour"
+intro = "Un vieux château, la nuit. Dedans, quelqu'un pleure tout bas. Lulu la luciole vole près de toi. Elle t'aidera !"
+counter = { label = "Bruits", total = 3 }
+walkthrough = [
+  "Prendre lanterne", "Entrer", "Allumer bougies", "Parler à Flou",
+  "Cuisine", "Regarder le panier", "Prendre la burette", "Prendre le gâteau", "Retour au hall",
+  "Escalier", "Huiler la porte", "Monter à la tour", "Écouter le hibou", "Une horloge", "Descendre",
+  "Chambre de Flou", "Prendre guirlandes", "Retour au couloir", "Descendre au hall",
+  "Salle de bal", "Décorer la salle", "Poser le gâteau", "Lancer la fête",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+luciole = ["I.I", "IKI", ".Y."]
+burette = ["......A", ".....A.", "..YYA..", ".YYYY..", ".YYYY..", ".YYYY.."]
+bocal = [".AAA.", "IRRRI", "IRRRI", "IRRRI", "IIIII"]
+eteinte = [".W.", "WWW", "WWW", "WWW", "OOO"]
+flamme = [".Y.", "YFY", ".W.", "WWW", "WWW", "WWW", "OOO"]
+gateau = [
+  "..Y..Y..Y..",
+  "..W..W..W..",
+  ".RRRRRRRRR.",
+  "PWPWPWPWPWP",
+  "PPPPPPPPPPP",
+  "RRRRRRRRRRR",
+  "PPPPPPPPPPP",
+  ".AAAAAAAAA.",
+]
+panier = [
+  "............",
+  "O..........O",
+  "OOOOOOOOOOOO",
+  "OoOoOoOoOoOo",
+  ".OOOOOOOOOO.",
+  "..oooooooo..",
+]
+puits = [
+  "oooooooooo",
+  ".o......o.",
+  ".o..A...o.",
+  ".o..A...o.",
+  "AAAAAAAAAA",
+  "AWAAWAAWAA",
+  "AAAAAAAAAA",
+  "AAWAAAWAAA",
+  "AAAAAAAAAA",
+]
+lit = [
+  "OOOOOOOOOOOOOOOOOO",
+  "OIIIIIIIIIIIIIIIIO",
+  "OIRRRRRRRRRRRRRRRO",
+  "OIRRRRRRRRRRRRRRRO",
+  "OOOOOOOOOOOOOOOOOO",
+  "O................O",
+]
+horloge = [
+  ".ooooo.",
+  "oWWWWWo",
+  "oWWKWWo",
+  "oWWKKWo",
+  "oWWWWWo",
+  ".ooooo.",
+  "..oOo..",
+  "..oYo..",
+  "..oOo..",
+  ".ooooo.",
+]
+
+[icons]
+burette = [
+  "............",
+  "..........A.",
+  ".........A..",
+  "....YY..A...",
+  "...YYYYA....",
+  "..YYYYYY....",
+  "..YYYYYY....",
+  "..YYYYYY....",
+  "..YYYYYY....",
+  "............",
+]
+gateau = [
+  "...Y..Y..Y..",
+  "...W..W..W..",
+  "..RRRRRRRRR.",
+  ".PWPWPWPWPWP",
+  ".PPPPPPPPPPP",
+  ".RRRRRRRRRRR",
+  ".PPPPPPPPPPP",
+  "..AAAAAAAAA.",
+  "............",
+  "............",
+]
+guirlande = [
+  "............",
+  "AAAAAAAAAAAA",
+  "RR.YY.BB.GG.",
+  ".R..Y..B..G.",
+  "............",
+  "AAAAAAAAAAAA",
+  "FF.SS.RR.YY.",
+  ".F..S..R..Y.",
+  "............",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.lanterne]
+icon = "lantern"
+text = "Une petite lanterne. Sa flamme danse, toute jolie."
+
+[items.burette]
+icon = "burette"
+text = "Une burette d'huile. Glouglou ! Parfait pour ce qui grince."
+
+[items.gateau]
+icon = "gateau"
+text = "Un gros gâteau aux fraises. Miam ! Il est pour la fête."
+
+[items.guirlande]
+icon = "guirlande"
+text = "Des guirlandes de toutes les couleurs. Pour décorer !"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!has:lanterne !lit"
+text = "Lulu : « Il fait tout noir dedans. Prends la lanterne sur le puits ! »"
+[[hints]]
+when = "!lit"
+text = "Lulu : « Entre dans le château et allume les bougies avec ta lanterne. »"
+[[hints]]
+when = "!chat"
+text = "Lulu : « Rrr... zzz... Ce bruit vient de la cuisine. Regarde dans le panier ! »"
+[[hints]]
+when = "!porte_ok !has:burette"
+text = "Lulu : « Une porte qui grince ? Il lui faut de l'huile. Cherche dans la cuisine ! »"
+[[hints]]
+when = "!porte_ok"
+text = "Lulu : « Monte l'escalier et huile la porte qui grince. »"
+[[hints]]
+when = "!hibou_ami"
+text = "Lulu : « Hou-hou ? Monte à la tour. Va voir qui chante là-haut ! »"
+[[hints]]
+when = "!deco !has:guirlande"
+text = "Lulu : « Une fête, il faut des guirlandes ! Regarde dans la chambre de Flou. »"
+[[hints]]
+when = "!deco"
+text = "Lulu : « Va dans la salle de bal et décore-la avec tes guirlandes. »"
+[[hints]]
+when = "!gateau_pose !has:gateau"
+text = "Lulu : « Pas de fête sans gâteau ! Il y en a un dans la cuisine. »"
+[[hints]]
+when = "!gateau_pose"
+text = "Lulu : « Pose le gâteau sur la table de la salle de bal. »"
+[[hints]]
+text = "Lulu : « Tout est prêt ! Va dans la salle de bal et lance la fête ! »"
+
+# ---------------------------------------------------------------- rooms
+[rooms.cour]
+title = "Devant le château"
+text = "La lune brille. Le château est tout noir. Une lanterne est posée sur le vieux puits."
+art = [
+  ["sky", "night", 38],
+  ["moon", 66, 4],
+  ["ground", "grass", 38],
+  ["rect", "A", 30, 12, 58, 40],
+  ["rect", "A", 26, 6, 34, 40], ["rect", "A", 54, 6, 62, 40],
+  ["poly", "R", [24, 6, 30, 0, 36, 6]], ["poly", "R", [52, 6, 58, 0, 64, 6]],
+  ["rect", "K", 38, 26, 50, 40],
+  ["ellipse", "K", 38, 22, 50, 30],
+  ["rect", "K", 28, 14, 31, 18], ["rect", "K", 57, 14, 60, 18],
+  ["sprite", "puits", 4, 32],
+  ["sprite", "lamp", 7, 25, {when = "!has:lanterne !lit"}],
+  ["sprite", "kid", 14, 32],
+  ["sprite", "luciole", 24, 28],
+]
+[[rooms.cour.texts]]
+when = "has:lanterne"
+text = "La lune brille. Ta lanterne fait un petit rond de lumière. La grande porte est ouverte."
+[[rooms.cour.texts]]
+when = "lit"
+text = "La lune brille. Dans le château, les bougies font de jolies fenêtres jaunes."
+[[rooms.cour.actions]]
+label = "Demander à Lulu"
+do = ["hint"]
+[[rooms.cour.actions]]
+label = "Prendre lanterne"
+when = "!has:lanterne !lit"
+do = ["give lanterne"]
+say = "Tu prends la lanterne. Sa flamme danse. Lulu fait une pirouette : « Bravo ! »"
+[[rooms.cour.actions]]
+label = "Entrer"
+go = "hall"
+
+[rooms.hall]
+title = "Le grand hall"
+text = "Tout est noir. Deux petits yeux tremblent dans un coin. Une voix chuchote : « Qui est là ? »"
+art = [
+  ["room", "stone", "stone", 38],
+  ["door", 4, 20, 10, 18, "o"],
+  ["rect", "o", 26, 30, 54, 32],
+  ["line", "o", 28, 32, 28, 38], ["line", "o", 52, 32, 52, 38],
+  ["sprite", "eteinte", 30, 25, {when = "!lit"}],
+  ["sprite", "eteinte", 38, 25, {when = "!lit"}],
+  ["sprite", "eteinte", 46, 25, {when = "!lit"}],
+  ["sprite", "flamme", 30, 23, {when = "lit"}],
+  ["sprite", "flamme", 38, 23, {when = "lit"}],
+  ["sprite", "flamme", 46, 23, {when = "lit"}],
+  ["web", 0, 0], ["web", 70, 0],
+  ["rect", "K", 0, 0, 79, 49, {when = "!lit"}],
+  ["ellipse", "N", 6, 26, 30, 48, {when = "!lit has:lanterne"}],
+  ["sprite", "lamp", 16, 34, {when = "!lit has:lanterne"}],
+  ["dot", "W", 60, 30, {when = "!lit"}], ["dot", "W", 64, 30, {when = "!lit"}],
+  ["sprite", "ghost", 58, 6, {scale = 2, when = "lit"}],
+]
+[[rooms.hall.texts]]
+when = "lit"
+text = "Les bougies brillent. Flou, le petit fantôme, flotte près de toi. Il sourit enfin."
+[[rooms.hall.actions]]
+label = "Demander à Lulu"
+do = ["hint"]
+[[rooms.hall.actions]]
+label = "Allumer bougies"
+when = "has:lanterne !lit"
+do = ["take lanterne", "set lit"]
+say = "Une, deux, trois bougies ! Un petit fantôme apparaît. « Merci ! Je suis Flou. J'ai peur du noir ! »"
+[[rooms.hall.actions]]
+label = "Avancer"
+when = "!lit !has:lanterne"
+say = "Bonk ! Tu te cognes dans une table. Il te faut de la lumière."
+[[rooms.hall.actions]]
+label = "Parler à Flou"
+when = "lit count<3"
+say = "Flou : « Le château fait des bruits de monstre ! Rrr-zzz, criii, hou-hou ! Tu m'aides ? »"
+[[rooms.hall.actions]]
+label = "Parler à Flou"
+when = "lit count>=3"
+say = "Flou : « Plus de monstres ! Juste des amis ! Et si on faisait une fête ? »"
+[[rooms.hall.actions]]
+label = "Cuisine"
+when = "lit"
+go = "cuisine"
+[[rooms.hall.actions]]
+label = "Escalier"
+when = "lit"
+go = "couloir"
+[[rooms.hall.actions]]
+label = "Salle de bal"
+when = "lit"
+go = "bal"
+[[rooms.hall.actions]]
+label = "Sortir"
+go = "cour"
+
+[rooms.cuisine]
+title = "La cuisine"
+text = "Un bon feu crépite. « Rrr... zzz... rrr... zzz... » Flou se cache derrière toi. « Un monstre ! »"
+art = [
+  ["room", "stone", "stone", 38],
+  ["rect", "A", 56, 14, 78, 38],
+  ["rect", "K", 60, 24, 74, 38],
+  ["poly", "F", [62, 38, 65, 28, 68, 38, 71, 30, 73, 38]],
+  ["poly", "Y", [64, 38, 66, 32, 69, 38]],
+  ["rect", "o", 4, 12, 30, 13],
+  ["sprite", "burette", 6, 6, {when = "!has:burette !porte_ok"}],
+  ["sprite", "bocal", 20, 7],
+  ["rect", "O", 20, 30, 46, 32],
+  ["line", "O", 22, 32, 22, 38], ["line", "O", 44, 32, 44, 38],
+  ["sprite", "gateau", 28, 22, {when = "!has:gateau !gateau_pose"}],
+  ["sprite", "panier", 4, 40],
+  ["sprite", "cat", 6, 33, {when = "chat"}],
+  ["sprite", "ghost", 32, 0, {scale = 2}],
+]
+[[rooms.cuisine.texts]]
+when = "chat"
+text = "Un bon feu crépite. Moustache, le chat, ronronne près du feu. Flou le caresse."
+[[rooms.cuisine.actions]]
+label = "Demander à Lulu"
+do = ["hint"]
+[[rooms.cuisine.actions]]
+label = "Regarder le panier"
+when = "!chat"
+do = ["set chat", "found"]
+say = "Dans le panier... un gros chat qui ronfle ! Il s'appelle Moustache. Flou éclate de rire."
+[[rooms.cuisine.actions]]
+label = "Prendre la burette"
+when = "!has:burette !porte_ok"
+do = ["give burette"]
+say = "Tu prends la burette d'huile sur l'étagère. Glouglou !"
+[[rooms.cuisine.actions]]
+label = "Prendre le gâteau"
+when = "!has:gateau !gateau_pose"
+do = ["give gateau"]
+say = "Un gros gâteau aux fraises ! Flou se lèche les babines. « Pour la fête ? »"
+[[rooms.cuisine.actions]]
+label = "Retour au hall"
+go = "hall"
+
+[rooms.couloir]
+title = "Le couloir"
+text = "Un long couloir. Une porte bouge toute seule. « Criii... criii... » Flou tremble comme une gelée."
+art = [
+  ["room", "plaster", "carpet", 40],
+  ["torch", 42, 10], ["torch", 72, 10],
+  ["door", 50, 12, 16, 28, "O"],
+  ["dot", "Y", 52, 26],
+  ["door", 22, 16, 12, 24, "R"],
+  ["sprite", "ghost", 6, 28, {when = "!porte_ok"}],
+  ["sprite", "ghost", 1, 12, {scale = 2, when = "porte_ok"}],
+]
+[[rooms.couloir.texts]]
+when = "porte_ok"
+text = "Un long couloir. La grande porte s'ouvre sans un bruit. Un escalier monte à la tour."
+[[rooms.couloir.actions]]
+label = "Demander à Lulu"
+do = ["hint"]
+[[rooms.couloir.actions]]
+label = "Ouvrir la porte"
+when = "!porte_ok"
+say = "« CRIIIII ! » Flou file sous le tapis. La porte grince trop fort !"
+[[rooms.couloir.actions]]
+label = "Huiler la porte"
+when = "has:burette !porte_ok"
+do = ["take burette", "set porte_ok", "found"]
+say = "Glouglou, un peu d'huile... La porte s'ouvre en silence ! Flou : « Ce n'était qu'une porte ! »"
+[[rooms.couloir.actions]]
+label = "Monter à la tour"
+when = "porte_ok"
+go = "tour"
+[[rooms.couloir.actions]]
+label = "Chambre de Flou"
+go = "chambre"
+[[rooms.couloir.actions]]
+label = "Descendre au hall"
+go = "hall"
+
+[rooms.tour]
+title = "En haut de la tour"
+text = "Le vent souffle. « Hou-hou ! » Sur la fenêtre, un hibou te regarde avec ses grands yeux ronds."
+art = [
+  ["room", "stone", "wood", 40],
+  ["window", 26, 6, 28, 26],
+  ["moon", 42, 10],
+  ["rect", "A", 24, 32, 56, 34],
+  ["sprite", "owl", 30, 13, {scale = 2}],
+  ["sprite", "horloge", 66, 26],
+  ["sprite", "ghost", 4, 26, {when = "!hibou_ami"}],
+  ["sprite", "ghost", 6, 14, {scale = 2, when = "hibou_ami"}],
+]
+[[rooms.tour.texts]]
+when = "riddle_open"
+text = "Hibou : « Devinette ! J'ai des aiguilles, mais je ne couds pas. Je fais tic-tac. Qui suis-je ? »"
+[[rooms.tour.texts]]
+when = "hibou_ami"
+text = "Le vent souffle. Le hibou Pompon et Flou se font des bisous. « Hou-hou ! » veut dire bonjour !"
+[[rooms.tour.actions]]
+label = "Demander à Lulu"
+when = "!riddle_open"
+do = ["hint"]
+[[rooms.tour.actions]]
+label = "Écouter le hibou"
+when = "!hibou_ami !riddle_open"
+do = ["set riddle_open"]
+say = "Hibou : « Hou-hou ! Je dis juste bonjour ! Devinette : j'ai des aiguilles, je fais tic-tac. Qui suis-je ? »"
+[[rooms.tour.actions]]
+label = "Un hérisson"
+when = "riddle_open"
+say = "Hibou : « Hou-hou ! Un hérisson a des piquants, mais il ne fait pas tic-tac ! Essaie encore. »"
+[[rooms.tour.actions]]
+label = "Une horloge"
+when = "riddle_open"
+do = ["clear riddle_open", "set hibou_ami", "found"]
+say = "« Bravo ! » Le hibou s'appelle Pompon. Flou n'a plus peur : « Hou-hou, Pompon ! »"
+[[rooms.tour.actions]]
+label = "Un sapin"
+when = "riddle_open"
+say = "Hibou : « Un sapin a des aiguilles... mais il ne fait pas tic-tac ! Essaie encore. »"
+[[rooms.tour.actions]]
+label = "Descendre"
+when = "!riddle_open"
+go = "couloir"
+
+[rooms.chambre]
+title = "La chambre de Flou"
+text = "Un petit lit avec une couverture rouge. Dans une boîte, des guirlandes de toutes les couleurs !"
+art = [
+  ["room", "wood", "carpet", 38],
+  ["window", 8, 6, 14, 14],
+  ["moon", 12, 9],
+  ["sprite", "lit", 40, 28, {scale = 2}],
+  ["sprite", "chest_open", 10, 34],
+  ["line", "R", 12, 33, 20, 31, {when = "!has:guirlande !deco"}],
+  ["line", "Y", 14, 34, 22, 30, {when = "!has:guirlande !deco"}],
+  ["line", "B", 16, 33, 24, 32, {when = "!has:guirlande !deco"}],
+  ["sprite", "ghost", 54, 2, {scale = 2}],
+]
+[[rooms.chambre.texts]]
+when = "has:guirlande"
+text = "Un petit lit avec une couverture rouge. Flou : « Avant, je dormais avec la tête sous l'oreiller ! »"
+[[rooms.chambre.texts]]
+when = "deco"
+text = "Un petit lit avec une couverture rouge. Flou : « Avant, je dormais avec la tête sous l'oreiller ! »"
+[[rooms.chambre.actions]]
+label = "Demander à Lulu"
+do = ["hint"]
+[[rooms.chambre.actions]]
+label = "Prendre guirlandes"
+when = "!has:guirlande !deco"
+do = ["give guirlande"]
+say = "Tu prends les guirlandes. Flou tape des mains : « Une fête ! Ma première fête ! »"
+[[rooms.chambre.actions]]
+label = "Retour au couloir"
+go = "couloir"
+
+[rooms.bal]
+title = "La salle de bal"
+text = "Une salle immense et vide. Flou soupire : « Je n'ai jamais eu d'amis à inviter... »"
+art = [
+  ["room", "plaster", "wood", 38],
+  ["window", 6, 14, 10, 16],
+  ["line", "A", 0, 4, 40, 10, {when = "deco"}], ["line", "A", 40, 10, 79, 4, {when = "deco"}],
+  ["poly", "R", [6, 5, 10, 6, 8, 9], {when = "deco"}],
+  ["poly", "Y", [16, 6, 20, 7, 18, 10], {when = "deco"}],
+  ["poly", "B", [26, 8, 30, 8, 28, 11], {when = "deco"}],
+  ["poly", "G", [50, 8, 54, 8, 52, 11], {when = "deco"}],
+  ["poly", "F", [60, 7, 64, 6, 62, 10], {when = "deco"}],
+  ["poly", "S", [70, 5, 74, 5, 72, 8], {when = "deco"}],
+  ["rect", "W", 24, 32, 56, 34],
+  ["line", "O", 26, 34, 26, 40], ["line", "O", 54, 34, 54, 40],
+  ["sprite", "gateau", 35, 24, {when = "gateau_pose"}],
+  ["sprite", "ghost", 58, 18, {scale = 2}],
+]
+[[rooms.bal.texts]]
+when = "deco gateau_pose count>=3"
+text = "Les guirlandes, le gâteau... Tout est prêt ! Flou est si content qu'il fait des loopings."
+[[rooms.bal.actions]]
+label = "Demander à Lulu"
+do = ["hint"]
+[[rooms.bal.actions]]
+label = "Décorer la salle"
+when = "has:guirlande !deco"
+do = ["take guirlande", "set deco"]
+say = "Tu accroches les guirlandes. Rouge, jaune, bleu... Flou les tient en volant. C'est joli !"
+[[rooms.bal.actions]]
+label = "Poser le gâteau"
+when = "has:gateau !gateau_pose"
+do = ["take gateau", "set gateau_pose"]
+say = "Tu poses le gâteau sur la table. Flou n'en croit pas ses yeux : « Miam ! »"
+[[rooms.bal.actions]]
+label = "Lancer la fête"
+when = "deco gateau_pose count>=3"
+do = ["end fete"]
+[[rooms.bal.actions]]
+label = "Parler à Flou"
+when = "count<3"
+say = "Flou : « J'ai encore peur de certains bruits... » Demande à Lulu ce qu'il reste à faire."
+[[rooms.bal.actions]]
+label = "Retour au hall"
+go = "hall"
+
+[rooms.fete]
+title = "La fête !"
+final = true
+text = "Moustache danse, Pompon chante, Lulu clignote ! Flou rit aux éclats : « J'ai des amis ! » Fin !"
+art = [
+  ["room", "plaster", "wood", 38],
+  ["line", "A", 0, 4, 40, 10], ["line", "A", 40, 10, 79, 4],
+  ["poly", "R", [6, 5, 10, 6, 8, 9]], ["poly", "Y", [16, 6, 20, 7, 18, 10]],
+  ["poly", "B", [26, 8, 30, 8, 28, 11]], ["poly", "G", [50, 8, 54, 8, 52, 11]],
+  ["poly", "F", [60, 7, 64, 6, 62, 10]], ["poly", "S", [70, 5, 74, 5, 72, 8]],
+  ["rect", "W", 26, 34, 54, 36],
+  ["line", "O", 28, 36, 28, 42], ["line", "O", 52, 36, 52, 42],
+  ["sprite", "gateau", 35, 26],
+  ["sprite", "ghost", 30, 8, {scale = 2}],
+  ["sprite", "owl", 62, 16],
+  ["sprite", "cat", 6, 33],
+  ["sprite", "kid", 58, 33],
+  ["sprite", "luciole", 20, 18], ["sprite", "luciole", 52, 14],
+]

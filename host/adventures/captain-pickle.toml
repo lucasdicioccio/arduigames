@@ -1,0 +1,581 @@
+# Captain Pickle's Pearls: a medium pirate adventure for children (English).
+# The little ship Soggy Biscuit is lost at sea. Climb the mast, row between islands,
+# make friends, find three pearls and open Smile Island's treasure chest.
+
+[meta]
+title = "Captain Pickle"
+lang = "en"
+audience = "kids"
+start = "deck"
+cover = "deck"
+intro = "Ahoy, cabin kid! Captain Pickle's ship, the Soggy Biscuit, is lost at sea. Somewhere is a treasure with 3 pearl locks. Biscuit the parrot can help!"
+counter = { label = "Pearls", total = 3 }
+walkthrough = [
+  "Talk to Biscuit", "Captain's cabin", "Open the sea chest", "Back to deck",
+  "Climb the mast", "Look out", "Climb down",
+  "Galley", "Ask for a cookie", "Take the lantern", "Back to deck",
+  "Row away", "Palm Island", "Into the jungle", "Give the cookie", "Pick up feather",
+  "Back to beach", "Dig out the crab", "Dark cave", "Pick up the comb", "Back to beach",
+  "Back to boat", "Mermaid Rock", "Give the comb", "Back to boat",
+  "Bubbly Lagoon", "Say hello", "Tickle Wobble", "Be his friend", "Back to boat",
+  "Smile Island", "Dig at the X", "Put in the pearls",
+]
+
+[sprites]
+mermaid = [
+  "..FFFF...",
+  ".FFPPPF..",
+  ".FPKPKP..",
+  ".FPPRPP..",
+  ".F.PPP...",
+  "F.RPPPR..",
+  "..PRPRP..",
+  "...GGG...",
+  "...GGG...",
+  "...GgG...",
+  "....GG...",
+  "....Gg...",
+  "...GGGG..",
+  "..GG..GG.",
+]
+wobble = [
+  "....GGGG..........",
+  "...GGGGGG.........",
+  "...GWKGWKG........",
+  "...GGGGGGG........",
+  "...GRGGGRG........",
+  "....GRRRG.........",
+  ".....GGG.....gg...",
+  ".....GGG....gGGg..",
+  "....GGGGG..gG..Gg.",
+  "...GGGGGGG.G....G.",
+]
+mast = [
+  "..AAAAAA..",
+  ".AOOOOOOA.",
+  ".AOOOOOOA.",
+  "..AAAAAA..",
+]
+
+[icons]
+pearl = [
+  "............",
+  "............",
+  "....WWWW....",
+  "...WWWWII...",
+  "...WWWIII...",
+  "...WWIIII...",
+  "....IIII....",
+  "............",
+  "............",
+  "............",
+]
+spyglass = [
+  "............",
+  "..........AA",
+  "........YYAA",
+  "......OOYY..",
+  "....OOOO....",
+  "..YOOO......",
+  ".YYOO.......",
+  "YYY.........",
+  ".Y..........",
+  "............",
+]
+comb = [
+  "............",
+  "............",
+  ".FFFFFFFFFF.",
+  ".FFFFFFFFFF.",
+  ".F.F.F.F.F..",
+  ".F.F.F.F.F..",
+  ".F.F.F.F.F..",
+  "............",
+  "............",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.spyglass]
+icon = "spyglass"
+text = "The captain's brass spyglass. Look through it from somewhere high!"
+
+[items.cookie]
+icon = "cookie"
+text = "A crunchy cookie from Cook Mo. Smells like honey."
+
+[items.lantern]
+icon = "lantern"
+text = "A little ship's lantern. It lights up dark places."
+
+[items.shovel]
+icon = "shovel"
+text = "A sandy shovel from the monkey. Good for digging."
+
+[items.feather]
+icon = "feather"
+text = "A long, soft, tickly feather. Tickle tickle!"
+
+[items.comb]
+icon = "comb"
+text = "A pretty orange comb made of coral. Someone must miss it."
+
+[items.map]
+icon = "map"
+text = "Wobble's treasure map. A big X on Smile Island!"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!land_seen !has:spyglass"
+text = "Biscuit: «Squawk! The captain keeps his spyglass in the sea chest in his cabin!»"
+[[hints]]
+when = "!land_seen"
+text = "Biscuit: «Climb the mast and look out with the spyglass! Squawk!»"
+[[hints]]
+when = "!shovel_given !has:cookie"
+text = "Biscuit: «Monkeys love cookies. Cook Mo bakes them in the galley!»"
+[[hints]]
+when = "!shovel_given"
+text = "Biscuit: «Row to Palm Island. Give your cookie to the monkey in the jungle!»"
+[[hints]]
+when = "!crab_free"
+text = "Biscuit: «A crab is stuck in the sand on Palm Island. Dig him out!»"
+[[hints]]
+when = "!has:comb !comb_given !has:lantern"
+text = "Biscuit: «The beach cave is dark. Cook Mo has a lantern in the galley!»"
+[[hints]]
+when = "!has:comb !comb_given"
+text = "Biscuit: «Take your lantern into the dark cave on Palm Island beach.»"
+[[hints]]
+when = "!comb_given"
+text = "Biscuit: «That comb belongs to the mermaid! Row to Mermaid Rock.»"
+[[hints]]
+when = "!has:feather !giggled"
+text = "Biscuit: «Wobble is ticklish! There's a soft feather in the jungle.»"
+[[hints]]
+when = "!giggled"
+text = "Biscuit: «Row to Bubbly Lagoon and tickle Wobble with the feather!»"
+[[hints]]
+when = "!wobble_friend"
+text = "Biscuit: «Wobble is lonely. Be his friend! Squawk!»"
+[[hints]]
+when = "!chest_dug"
+text = "Biscuit: «Follow the map! Row to Smile Island and dig at the X.»"
+[[hints]]
+text = "Biscuit: «Three pearls for three locks! Put them in the chest!»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.deck]
+title = "The Soggy Biscuit"
+text = "Sea all around, and no land in sight. Captain Pickle scratches his head. Biscuit the parrot flaps by."
+art = [
+  ["sky", "day", 30],
+  ["clouds", 7],
+  ["sea", 30],
+  ["rect", "O", 0, 34, 79, 49],
+  ["line", "o", 0, 38, 79, 38],
+  ["line", "o", 0, 43, 79, 43],
+  ["rect", "o", 0, 32, 79, 34],
+  ["rect", "O", 60, 0, 62, 33],
+  ["poly", "W", [63, 4, 63, 26, 78, 26]],
+  ["sprite", "flag", 61, 0],
+  ["sprite", "pirate", 14, 20, {tint = {R = "G"}}],
+  ["sprite", "kid", 34, 23],
+  ["sprite", "parrot", 46, 8],
+  ["sprite", "boat", 2, 28, {when = "land_seen"}],
+]
+[[rooms.deck.texts]]
+when = "land_seen"
+text = "Captain Pickle points at the islands. «Take the rowboat, cabin kid! I'll steer the ship.»"
+[[rooms.deck.actions]]
+label = "Talk to Biscuit"
+do = ["hint"]
+[[rooms.deck.actions]]
+label = "Talk to captain"
+when = "!land_seen"
+say = "«Pickles and puddles! We're lost! If only I could see far away... Climb the mast, kid!»"
+[[rooms.deck.actions]]
+label = "Talk to captain"
+when = "land_seen"
+say = "«A treasure needs good friends, kid. Make some out there!» says Captain Pickle."
+[[rooms.deck.actions]]
+label = "Row away"
+when = "land_seen"
+go = "rowboat"
+[[rooms.deck.actions]]
+label = "Climb the mast"
+go = "nest"
+[[rooms.deck.actions]]
+label = "Captain's cabin"
+go = "cabin"
+[[rooms.deck.actions]]
+label = "Galley"
+go = "galley"
+
+[rooms.cabin]
+title = "Captain's cabin"
+text = "A small cabin with a round window, a hammock and a big sea chest with a pickle painted on it."
+art = [
+  ["room", "wood", "wood", 36],
+  ["window", 8, 8, 14, 14],
+  ["line", "o", 40, 12, 72, 12],
+  ["poly", "W", [42, 12, 56, 22, 70, 12]],
+  ["sprite", "chest", 50, 30, {scale = 2, when = "!chest_open"}],
+  ["sprite", "chest_open", 50, 30, {scale = 2, when = "chest_open"}],
+  ["ellipse", "G", 59, 34, 63, 40, {when = "!chest_open"}],
+  ["sprite", "kid", 26, 28],
+]
+[[rooms.cabin.actions]]
+label = "Open the sea chest"
+when = "!chest_open"
+do = ["set chest_open", "give spyglass"]
+say = "Creak! Inside: old socks, a rubber duck... and a shiny brass spyglass! You take it."
+[[rooms.cabin.actions]]
+label = "Swing in hammock"
+say = "Swing, swing! Whee! It's very comfy, but there's no time to nap."
+[[rooms.cabin.actions]]
+label = "Back to deck"
+go = "deck"
+
+[rooms.galley]
+title = "The galley"
+text = "The ship's kitchen smells of honey. Cook Mo stirs a big pot and hums a song."
+art = [
+  ["room", "wood", "wood", 34],
+  ["rect", "A", 44, 28, 72, 34],
+  ["rect", "K", 46, 20, 66, 28],
+  ["rect", "A", 44, 20, 72, 21],
+  ["rect", "F", 50, 35, 66, 38],
+  ["sprite", "pirate", 20, 24, {tint = {R = "B"}}],
+  ["sprite", "lamp", 6, 4, {scale = 2, when = "!has:lantern"}],
+  ["sprite", "barrel", 72, 30],
+]
+[[rooms.galley.actions]]
+label = "Talk to Cook Mo"
+say = "«Ahoy! I make the best honey cookies on the seven seas. Monkeys go bananas for them!»"
+[[rooms.galley.actions]]
+label = "Ask for a cookie"
+when = "!has:cookie !shovel_given"
+do = ["give cookie"]
+say = "«Here you go, sweetie!» Cook Mo gives you a crunchy honey cookie."
+[[rooms.galley.actions]]
+label = "Take the lantern"
+when = "!has:lantern"
+do = ["give lantern"]
+say = "«Take my lantern,» says Cook Mo. «Islands have dark corners!»"
+[[rooms.galley.actions]]
+label = "Back to deck"
+go = "deck"
+
+[rooms.nest]
+title = "Crow's nest"
+text = "Way up on top of the mast! The wind whooshes. Everything is blue, blue, blue."
+art = [
+  ["sky", "day", 36],
+  ["sun", 6, 4],
+  ["sea", 36],
+  ["hill", "G", 18, 30, 33, {when = "land_seen"}],
+  ["tree", "palm", 24, 33, 8, {when = "land_seen"}],
+  ["hill", "A", 50, 60, 33, {when = "land_seen"}],
+  ["hill", "Y", 66, 76, 34, {when = "land_seen"}],
+  ["rect", "O", 0, 40, 79, 49],
+  ["rect", "o", 0, 40, 79, 41],
+  ["sprite", "kid", 30, 29],
+]
+[[rooms.nest.texts]]
+when = "land_seen"
+text = "From up here you can see islands: one with palm trees, one rocky, and a bubbly lagoon!"
+[[rooms.nest.actions]]
+label = "Look out"
+when = "!land_seen has:spyglass"
+do = ["set land_seen", "take spyglass"]
+say = "You look through the spyglass... LAND! Islands! «Land ho!» you shout. You give the spyglass back."
+[[rooms.nest.actions]]
+label = "Look out"
+when = "!land_seen !has:spyglass"
+say = "You squint and squint. Just sea. Things are too far away to see."
+[[rooms.nest.actions]]
+label = "Climb down"
+go = "deck"
+
+[rooms.rowboat]
+title = "In the rowboat"
+text = "Splish, splash! You row the little boat. Where to?"
+art = [
+  ["sky", "day", 22],
+  ["clouds", 3],
+  ["sea", 22],
+  ["hill", "G", 2, 18, 18],
+  ["tree", "palm", 10, 20, 7],
+  ["hill", "A", 32, 44, 17],
+  ["sprite", "ship", 60, 12],
+  ["sprite", "boat", 30, 38, {scale = 2}],
+  ["sprite", "kid", 38, 28],
+]
+[[rooms.rowboat.extras]]
+when = "has:map"
+text = " Wobble's map shows Smile Island, just over there!"
+[[rooms.rowboat.actions]]
+label = "Palm Island"
+go = "beach"
+[[rooms.rowboat.actions]]
+label = "Mermaid Rock"
+go = "mermaid"
+[[rooms.rowboat.actions]]
+label = "Bubbly Lagoon"
+go = "lagoon"
+[[rooms.rowboat.actions]]
+label = "Smile Island"
+when = "has:map"
+go = "smile"
+[[rooms.rowboat.actions]]
+label = "Back to ship"
+go = "deck"
+
+[rooms.beach]
+title = "Palm Island"
+text = "Warm sand and tall palms. A cave yawns in the rocks. Two crab eyes poke out of the sand!"
+art = [
+  ["sky", "day", 26],
+  ["sun", 66, 3],
+  ["sea", 26],
+  ["ground", "sand", 32],
+  ["rect", "A", 54, 14, 79, 32],
+  ["cave", 60, 20, 14, 12],
+  ["tree", "palm", 14, 34, 18],
+  ["sprite", "boat", 2, 28],
+  ["dot", "K", 38, 40, {when = "!crab_free"}],
+  ["dot", "K", 42, 40, {when = "!crab_free"}],
+  ["line", "R", 38, 41, 38, 42, {when = "!crab_free"}],
+  ["line", "R", 42, 41, 42, 42, {when = "!crab_free"}],
+  ["sprite", "crab", 34, 38, {when = "crab_free"}],
+]
+[[rooms.beach.texts]]
+when = "crab_free"
+text = "Warm sand and tall palms. A cave yawns in the rocks. Pinch the crab dances in the sun."
+[[rooms.beach.actions]]
+label = "Talk to the crab"
+when = "!crab_free"
+say = "«Help! A wave buried me! Snip snap, I can't get out!» says a little crab."
+[[rooms.beach.actions]]
+label = "Dig out the crab"
+when = "!crab_free has:shovel"
+do = ["set crab_free", "found"]
+say = "Dig, dig! Pop! «Free! Thank you!» says Pinch. «Here, my lucky pearl!» You got a pearl!"
+[[rooms.beach.actions]]
+label = "Dig with hands"
+when = "!crab_free !has:shovel"
+say = "The wet sand is too heavy. You need a shovel!"
+[[rooms.beach.actions]]
+label = "Talk to Pinch"
+when = "crab_free"
+say = "«Snip snap! Wobble the sea monster? He's not scary. He's just very ticklish!»"
+[[rooms.beach.actions]]
+label = "Into the jungle"
+go = "jungle"
+[[rooms.beach.actions]]
+label = "Dark cave"
+go = "cave"
+[[rooms.beach.actions]]
+label = "Back to boat"
+go = "rowboat"
+
+[rooms.jungle]
+title = "Palm jungle"
+text = "Big leaves and loud birds. A monkey sits on a branch, holding a sandy shovel."
+art = [
+  ["sky", "day", 40],
+  ["ground", "grass", 40],
+  ["tree", "round", 8, 42, 30],
+  ["tree", "palm", 40, 42, 34],
+  ["tree", "fern", 66, 42, 14],
+  ["tree", "fern", 22, 44, 10],
+  ["sprite", "monkey", 44, 6, {scale = 2}],
+  ["rect", "A", 62, 10, 63, 20, {when = "!shovel_given"}],
+  ["rect", "A", 60, 20, 65, 23, {when = "!shovel_given"}],
+  ["line", "R", 30, 44, 38, 40, {when = "!feather_taken"}],
+  ["line", "B", 31, 45, 38, 41, {when = "!feather_taken"}],
+]
+[[rooms.jungle.texts]]
+when = "shovel_given"
+text = "Big leaves and loud birds. The monkey munches its cookie and gives you a thumbs up."
+[[rooms.jungle.extras]]
+when = "!feather_taken"
+text = " A long red feather lies in the grass."
+[[rooms.jungle.actions]]
+label = "Ask for shovel"
+when = "!shovel_given"
+say = "«Ook ook!» The monkey hugs the shovel. It rubs its tummy. It looks hungry for a treat."
+[[rooms.jungle.actions]]
+label = "Give the cookie"
+when = "has:cookie !shovel_given"
+do = ["take cookie", "give shovel", "set shovel_given"]
+say = "Crunch crunch! «Ook!» The happy monkey drops the shovel into your hands."
+[[rooms.jungle.actions]]
+label = "Pick up feather"
+when = "!feather_taken"
+do = ["set feather_taken", "give feather"]
+say = "You pick up the soft red feather. It tickles your nose. Ah... ah... CHOO!"
+[[rooms.jungle.actions]]
+label = "Back to beach"
+go = "beach"
+
+[rooms.cave]
+title = "Dark cave"
+text = "It is very dark in here. Drip, drip. You can't see a thing."
+art = [
+  ["fill", "K"],
+  ["ellipse", "A", -20, -10, 100, 70, {when = "has:lantern"}],
+  ["ellipse", "o", -4, 0, 84, 60, {when = "has:lantern"}],
+  ["poly", "A", [10, 0, 14, 12, 18, 0], {when = "has:lantern"}],
+  ["poly", "A", [56, 0, 60, 14, 64, 0], {when = "has:lantern"}],
+  ["sprite", "lamp", 20, 26, {scale = 2, when = "has:lantern"}],
+  ["rect", "F", 46, 40, 56, 41, {when = "has:lantern !comb_taken"}],
+  ["line", "F", 47, 42, 47, 43, {when = "has:lantern !comb_taken"}],
+  ["line", "F", 50, 42, 50, 43, {when = "has:lantern !comb_taken"}],
+  ["line", "F", 53, 42, 53, 43, {when = "has:lantern !comb_taken"}],
+  ["sprite", "bat", 62, 16, {when = "has:lantern"}],
+  ["dot", "W", 40, 20, {when = "!has:lantern"}],
+  ["dot", "W", 44, 20, {when = "!has:lantern"}],
+]
+[[rooms.cave.texts]]
+when = "has:lantern"
+text = "Your lantern lights the cave. A sleepy bat waves a wing at you."
+[[rooms.cave.extras]]
+when = "has:lantern !comb_taken"
+text = " Something orange shines on the floor."
+[[rooms.cave.actions]]
+label = "Pick up the comb"
+when = "has:lantern !comb_taken"
+do = ["set comb_taken", "give comb"]
+say = "It's a pretty coral comb! Who could it belong to?"
+[[rooms.cave.actions]]
+label = "Feel around"
+when = "!has:lantern"
+say = "Squish! Is that seaweed? You can't see. You need a light."
+[[rooms.cave.actions]]
+label = "Back to beach"
+go = "beach"
+
+[rooms.mermaid]
+title = "Mermaid Rock"
+text = "On a big rock sits Marina the mermaid. Her long hair is all in knots, and she looks sad."
+art = [
+  ["sky", "day", 30],
+  ["clouds", 2],
+  ["sea", 30],
+  ["poly", "A", [20, 49, 30, 24, 52, 22, 62, 49]],
+  ["sprite", "mermaid", 34, 8, {scale = 2}],
+  ["sprite", "boat", 2, 34],
+]
+[[rooms.mermaid.texts]]
+when = "comb_given"
+text = "Marina combs her shiny hair and sings a happy song. Little fish dance around her rock."
+[[rooms.mermaid.actions]]
+label = "Talk to Marina"
+when = "!comb_given"
+say = "«Oh dear! I lost my coral comb near Palm Island. Now my hair is a bird's nest!»"
+[[rooms.mermaid.actions]]
+label = "Give the comb"
+when = "has:comb"
+do = ["take comb", "set comb_given", "found"]
+say = "«My comb!» Marina hugs you. «Thank you! Take this pearl from my necklace.» You got a pearl!"
+[[rooms.mermaid.actions]]
+label = "Talk to Marina"
+when = "comb_given"
+say = "«Poor Wobble in the lagoon has no friends. Everyone runs away! But he loves to laugh.»"
+[[rooms.mermaid.actions]]
+label = "Back to boat"
+go = "rowboat"
+
+[rooms.lagoon]
+title = "Bubbly Lagoon"
+text = "Blub, blub! Big bubbles pop in the water. Two green humps rise up... It's Wobble the sea monster!"
+art = [
+  ["sky", "day", 26],
+  ["sea", 26],
+  ["tree", "palm", 6, 28, 14],
+  ["tree", "palm", 74, 28, 12],
+  ["sprite", "wobble", 22, 10, {scale = 2}],
+  ["ellipse", "I", 14, 30, 18, 34],
+  ["ellipse", "I", 64, 34, 69, 39],
+  ["ellipse", "I", 58, 26, 61, 29],
+  ["sprite", "boat", 2, 42],
+]
+[[rooms.lagoon.texts]]
+when = "wobble_friend"
+text = "Wobble splashes about, grinning. «My best friend is here! Hooray!»"
+[[rooms.lagoon.texts]]
+when = "giggled"
+text = "Wobble wipes a happy tear. «Nobody ever played with me before. Will you be my friend?»"
+[[rooms.lagoon.actions]]
+label = "Say hello"
+when = "!giggled"
+say = "«Hello?» Wobble sinks shyly. «Everybody runs away from me... sniff... blub.»"
+[[rooms.lagoon.actions]]
+label = "Tickle Wobble"
+when = "has:feather !giggled"
+do = ["take feather", "set giggled"]
+say = "Tickle tickle! «HEE HEE HOO HOO! Stop! No, more!» Wobble giggles so hard the lagoon shakes."
+[[rooms.lagoon.actions]]
+label = "Be his friend"
+when = "giggled !wobble_friend"
+do = ["set wobble_friend", "give map", "found"]
+say = "«A friend! Take my map and my shiny pearl. I never had anyone to share treasure with!»"
+[[rooms.lagoon.actions]]
+label = "Splash Wobble"
+when = "wobble_friend"
+say = "Splash! Wobble splashes back. You both laugh and laugh."
+[[rooms.lagoon.actions]]
+label = "Back to boat"
+go = "rowboat"
+
+[rooms.smile]
+title = "Smile Island"
+text = "A tiny island shaped like a smile. Just like on the map, a big X is drawn in the sand!"
+art = [
+  ["sky", "day", 26],
+  ["sun", 6, 3],
+  ["sea", 26],
+  ["ellipse", "Y", 6, 28, 74, 50],
+  ["tree", "palm", 64, 36, 16],
+  ["line", "r", 34, 38, 44, 44, {when = "!chest_dug"}],
+  ["line", "r", 44, 38, 34, 44, {when = "!chest_dug"}],
+  ["sprite", "chest", 34, 34, {when = "chest_dug"}],
+  ["sprite", "kid", 18, 30],
+]
+[[rooms.smile.texts]]
+when = "chest_dug"
+text = "A treasure chest! It has three round holes, each just the size of a pearl."
+[[rooms.smile.actions]]
+label = "Dig at the X"
+when = "!chest_dug"
+do = ["set chest_dug"]
+say = "Dig, dig, dig... CLONK! A treasure chest! It has three little pearl-shaped holes."
+[[rooms.smile.actions]]
+label = "Put in the pearls"
+when = "chest_dug count>=3"
+do = ["take shovel", "take map", "end party"]
+[[rooms.smile.actions]]
+label = "Open the chest"
+when = "chest_dug count<3"
+say = "Locked! The chest needs 3 pearls. Make more friends to find them!"
+[[rooms.smile.actions]]
+label = "Back to boat"
+go = "rowboat"
+
+[rooms.party]
+title = "Friends ahoy!"
+final = true
+text = "Click! Inside: a golden spoon and a note: «The best treasure is friends to share supper with.» Cook Mo makes soup for all!"
+art = [
+  ["sky", "night", 30],
+  ["moon", 66, 3],
+  ["sea", 30],
+  ["sprite", "ship", 4, 18, {scale = 2}],
+  ["sprite", "kid", 16, 16],
+  ["sprite", "wobble", 44, 12, {scale = 2}],
+  ["sprite", "mermaid", 70, 26],
+  ["sprite", "chest_open", 20, 38],
+  ["dot", "Y", 10, 6], ["dot", "Y", 30, 4], ["dot", "Y", 60, 8],
+]

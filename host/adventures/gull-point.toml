@@ -1,0 +1,380 @@
+# Gull Point: a short lighthouse adventure for children (English).
+# A port of host/adventure.py to the TOML format: light the lighthouse so the
+# Wren can row home in the dark.
+
+[meta]
+title = "Gull Point"
+lang = "en"
+audience = "kids"
+start = "shore"
+# The original palette: purple dusk, pink horizon, sand, and dark rock.
+palette = { I = [70, 50, 112], P = [168, 92, 128], F = [206, 176, 116], g = [156, 124, 82], r = [52, 48, 64] }
+walkthrough = [
+  "Search boat", "Cottage", "Take lantern", "Open drawer", "Read note", "item:lantern",
+  "Back to shore", "Sea cave", "Reach into pool", "Back to shore",
+  "Lighthouse", "Unlock door", "Go inside", "Tie rope to hook", "Climb up",
+  "Pour in oil", "Light lamp",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+lighthouse = [
+  ".....R.....", "....RRR....", "...RRRRR...", "...YYYYY...", "...YYYYY...",
+  "..WWWWWWW..", "..WWWWWWW..", "..RRRRRRR..", "..RRRRRRR..", "..WWWWWWW..",
+  ".WWWWWWWWW.", ".WWWWWWWWW.", ".RRRRRRRRR.", ".RRRRRRRRR.", ".WWWWWWWWW.",
+  ".WWWWWWWWW.", "WWWWWWWWWWW", "RRRRRRRRRRR", "RRRRRRRRRRR", "WWWWWWWWWWW",
+]
+lighthouse_dark = [
+  ".....R.....", "....RRR....", "...RRRRR...", "...rrrrr...", "...rrrrr...",
+  "..WWWWWWW..", "..WWWWWWW..", "..RRRRRRR..", "..RRRRRRR..", "..WWWWWWW..",
+  ".WWWWWWWWW.", ".WWWWWWWWW.", ".RRRRRRRRR.", ".RRRRRRRRR.", ".WWWWWWWWW.",
+  ".WWWWWWWWW.", "WWWWWWWWWWW", "RRRRRRRRRRR", "RRRRRRRRRRR", "WWWWWWWWWWW",
+]
+
+[icons]
+rope = [
+  "............", "...FFFFFF...", "..F......F..", ".F..gggg..F.", ".F.g....g.F.",
+  ".F.g....g.F.", ".F..gggg..F.", "..F......F..", "...FFFFFF...", "............",
+]
+oil = [
+  "...........R", "..........R.", ".........R..", "..RRRRRRR...", "..RRRRRRR...",
+  "..RWWWWWR...", "..RWWWWWR...", "..RRRRRRR...", "..RRRRRRR...", "..RRRRRRR...",
+]
+lantern = [
+  "......A.....", "......A.....", "...rrrrrrr..", "...rAAAAAr..", "...rAAAAAr..",
+  "...rAAAAAr..", "...rAAAAAr..", "...rAAAAAr..", "...rAAAAAr..", "...rrrrrrr..",
+]
+matches = [
+  "............", "...R........", "....W.......", ".....W......", ".RRRRRWRRRR.",
+  ".RRRRRRRRRR.", ".RRRRRRRRRR.", ".RRRRRRRRRR.", ".RRRRRRRRRR.", "............",
+]
+key = [
+  "............", "............", ".YYYY.......", "Y....Y......", "Y....YYYYYYY",
+  "Y....Y...Y.Y", "Y....Y...Y.Y", ".YYYY....Y..", "............", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.rope]
+icon = "rope"
+text = "A long coil of rope. A bit salty."
+
+[items.oil]
+icon = "oil"
+text = "A can of lamp oil. It sloshes nicely."
+
+[items.lantern]
+icon = "lantern"
+text = "An unlit lantern. You'd need something to light it with."
+[[items.lantern.use]]
+when = "lantern_lit"
+say = "Your lantern, burning steadily."
+[[items.lantern.use]]
+when = "has:matches"
+do = ["set lantern_lit"]
+say = "You strike a match. The lantern glows warm and yellow."
+
+[items.matches]
+icon = "matches"
+text = "A box of matches. Mostly dry."
+[[items.matches.use]]
+when = "has:lantern !lantern_lit"
+do = ["set lantern_lit"]
+say = "You strike a match. The lantern glows warm and yellow."
+
+[items.key]
+icon = "key"
+text = "A heavy iron key, crusted with salt."
+
+# ---------------------------------------------------------------- rooms
+[rooms.shore]
+title = "Gull Point"
+text = "Dusk. Somewhere out there the Wren is rowing home in the dark, and the lighthouse on the hill is unlit. A rowboat lies on the sand."
+art = [
+  ["rect", "N", 0, 0, 79, 10], ["rect", "I", 0, 11, 79, 21], ["rect", "P", 0, 22, 79, 27],
+  ["dot", "W", 5, 2], ["dot", "W", 14, 7], ["dot", "W", 23, 3], ["dot", "W", 31, 9],
+  ["dot", "W", 40, 1], ["dot", "W", 47, 6], ["dot", "W", 55, 3], ["dot", "W", 9, 9],
+  ["dot", "W", 36, 5], ["dot", "W", 19, 1],
+  ["sea", 28],
+  ["poly", "r", [46, 38, 58, 24, 70, 20, 79, 21, 79, 38]],
+  ["poly", "G", [52, 38, 60, 28, 70, 25, 79, 26, 79, 38]],
+  ["poly", "Y", [70, 10, 79, 2, 79, 17], {when = "lit"}],
+  ["poly", "Y", [66, 10, 0, 4, 0, 15], {when = "lit"}],
+  ["sprite", "lighthouse_dark", 63, 6, {when = "!lit"}],
+  ["sprite", "lighthouse", 63, 6, {when = "lit"}],
+  ["rect", "F", 0, 38, 79, 49],
+  ["dot", "g", 3, 43], ["dot", "g", 38, 40], ["dot", "g", 45, 46], ["dot", "g", 52, 42],
+  ["dot", "g", 60, 48], ["dot", "g", 67, 41], ["dot", "g", 74, 45], ["dot", "g", 35, 48],
+  ["dot", "g", 56, 39], ["dot", "g", 78, 48], ["dot", "g", 1, 48], ["dot", "g", 42, 43],
+  ["poly", "O", [4, 40, 32, 40, 28, 47, 8, 47]],
+  ["line", "o", 4, 40, 32, 40], ["line", "o", 12, 41, 12, 46],
+  ["ellipse", "g", 14, 37, 20, 41, {when = "!searched"}],
+  ["ellipse", "O", 16, 38, 18, 40, {when = "!searched"}],
+  ["rect", "R", 23, 37, 26, 41, {when = "!searched"}],
+  ["dot", "R", 26, 36, {when = "!searched"}],
+  ["poly", "o", [30, 33, 38, 33, 37, 35, 31, 35], {when = "lit"}],
+  ["line", "o", 34, 27, 34, 33, {when = "lit"}],
+  ["dot", "Y", 34, 26, {when = "lit"}],
+]
+[[rooms.shore.actions]]
+label = "Search boat"
+when = "!searched"
+do = ["set searched", "give rope", "give oil"]
+say = "Under the seat: a coil of rope and a can of lamp oil. You take both."
+[[rooms.shore.actions]]
+label = "Cottage"
+go = "cottage"
+[[rooms.shore.actions]]
+label = "Sea cave"
+go = "cave"
+[[rooms.shore.actions]]
+label = "Lighthouse"
+go = "base"
+
+[rooms.cottage]
+title = "Keeper's Cottage"
+text = "The old keeper's cottage smells of salt and pipe smoke. A lantern hangs on a hook, a note lies on the table, the dresser has a drawer."
+art = [
+  ["room", "wood", "wood", 37],
+  ["rect", "N", 48, 6, 70, 22],
+  ["ellipse", "W", 60, 9, 65, 14],
+  ["box", "o", 48, 6, 70, 22], ["line", "o", 59, 6, 59, 22], ["line", "o", 48, 14, 70, 14],
+  ["rect", "g", 24, 31, 56, 33], ["line", "g", 27, 34, 27, 44], ["line", "g", 53, 34, 53, 44],
+  ["rect", "W", 36, 29, 42, 30],
+  ["rect", "g", 4, 26, 18, 40],
+  ["rect", "O", 6, 29, 16, 33, {when = "!drawer"}],
+  ["rect", "o", 6, 29, 16, 33, {when = "drawer"}],
+  ["dot", "Y", 11, 31],
+  ["line", "A", 10, 6, 10, 10],
+  ["rect", "r", 8, 11, 12, 17, {when = "!lantern_taken"}],
+  ["rect", "A", 9, 12, 11, 16, {when = "!lantern_taken"}],
+]
+[[rooms.cottage.texts]]
+when = "!lantern_taken drawer"
+text = "The old keeper's cottage smells of salt and pipe smoke. A lantern hangs on a hook, a note lies on the table."
+[[rooms.cottage.texts]]
+when = "lantern_taken !drawer"
+text = "The old keeper's cottage smells of salt and pipe smoke. A note lies on the table, the dresser has a drawer."
+[[rooms.cottage.texts]]
+when = "lantern_taken drawer"
+text = "The old keeper's cottage smells of salt and pipe smoke. A note lies on the table."
+[[rooms.cottage.actions]]
+label = "Take lantern"
+when = "!lantern_taken"
+do = ["set lantern_taken", "give lantern"]
+say = "You lift the lantern off its hook. It's cold and unlit."
+[[rooms.cottage.actions]]
+label = "Open drawer"
+when = "!drawer"
+do = ["set drawer", "give matches"]
+say = "Inside the drawer: a box of matches. You pocket them."
+[[rooms.cottage.actions]]
+label = "Read note"
+say = "The note reads: \"Lamp oil's in the boat. Key's where the crabs live. Mind that ladder. - Old Ned\""
+[[rooms.cottage.actions]]
+label = "Back to shore"
+go = "shore"
+
+[rooms.cave]
+title = "Sea Cave"
+text = "Pitch black. Water drips, and waves suck at the rocks. You'd need a light in here."
+art = [
+  # dark: looking back at the cave mouth, a dusk arch
+  ["hill", "I", 22, 58, 10, {when = "!lantern_lit"}],
+  ["rect", "I", 22, 28, 58, 34, {when = "!lantern_lit"}],
+  ["rect", "P", 22, 32, 58, 34, {when = "!lantern_lit"}],
+  ["poly", "K", [14, 49, 24, 34, 34, 36, 46, 33, 56, 34, 66, 49], {when = "!lantern_lit"}],
+  ["line", "r", 24, 34, 34, 36, {when = "!lantern_lit"}],
+  ["line", "r", 46, 33, 56, 34, {when = "!lantern_lit"}],
+  ["dot", "S", 10, 42, {when = "!lantern_lit"}],
+  ["dot", "S", 64, 45, {when = "!lantern_lit"}],
+  ["dot", "S", 38, 46, {when = "!lantern_lit"}],
+  # lit: wet green walls and a rock pool
+  ["fill", "r", {when = "lantern_lit"}],
+  ["ellipse", "A", 4, -4, 76, 54, {when = "lantern_lit"}],
+  ["dot", "G", 14, 14, {when = "lantern_lit"}], ["dot", "G", 20, 22, {when = "lantern_lit"}],
+  ["dot", "G", 28, 12, {when = "lantern_lit"}], ["dot", "G", 36, 18, {when = "lantern_lit"}],
+  ["dot", "G", 45, 13, {when = "lantern_lit"}], ["dot", "G", 52, 21, {when = "lantern_lit"}],
+  ["dot", "G", 60, 15, {when = "lantern_lit"}], ["dot", "G", 66, 24, {when = "lantern_lit"}],
+  ["dot", "G", 11, 28, {when = "lantern_lit"}], ["dot", "G", 42, 26, {when = "lantern_lit"}],
+  ["dot", "G", 30, 28, {when = "lantern_lit"}], ["dot", "G", 57, 29, {when = "lantern_lit"}],
+  ["dot", "r", 24, 17, {when = "lantern_lit"}], ["dot", "r", 49, 25, {when = "lantern_lit"}],
+  ["dot", "r", 63, 19, {when = "lantern_lit"}], ["dot", "r", 17, 25, {when = "lantern_lit"}],
+  ["poly", "r", [7, 0, 13, 0, 10, 11], {when = "lantern_lit"}],
+  ["poly", "r", [19, 0, 25, 0, 22, 8], {when = "lantern_lit"}],
+  ["poly", "r", [30, 0, 36, 0, 33, 13], {when = "lantern_lit"}],
+  ["poly", "r", [49, 0, 55, 0, 52, 9], {when = "lantern_lit"}],
+  ["poly", "r", [63, 0, 69, 0, 66, 12], {when = "lantern_lit"}],
+  ["poly", "r", [0, 49, 0, 34, 14, 36, 22, 44, 58, 44, 68, 35, 79, 33, 79, 49], {when = "lantern_lit"}],
+  ["ellipse", "B", 20, 36, 60, 47, {when = "lantern_lit"}],
+  ["line", "S", 27, 39, 33, 39, {when = "lantern_lit"}],
+  ["line", "S", 46, 44, 50, 44, {when = "lantern_lit"}],
+  ["rect", "Y", 36, 41, 40, 42, {when = "lantern_lit !key_taken"}],
+  ["dot", "Y", 41, 41, {when = "lantern_lit !key_taken"}],
+  ["dot", "Y", 41, 43, {when = "lantern_lit !key_taken"}],
+  ["sprite", "crab", 47, 36, {when = "lantern_lit"}],
+]
+[[rooms.cave.texts]]
+when = "lantern_lit"
+text = "Your lantern lights up wet green walls and a still rock pool."
+[[rooms.cave.extras]]
+when = "lantern_lit !key_taken"
+text = " Something glints at the bottom."
+[[rooms.cave.actions]]
+label = "Feel around"
+when = "!lantern_lit"
+say = "Cold, slimy rock. Something nips your finger. Better come back with a light."
+[[rooms.cave.actions]]
+label = "Reach into pool"
+when = "lantern_lit !key_taken"
+do = ["set key_taken", "give key"]
+say = "You reach past an indignant crab and pull out a heavy iron key."
+[[rooms.cave.actions]]
+label = "Back to shore"
+go = "shore"
+
+[rooms.base]
+title = "The Lighthouse"
+text = "The white tower rises above you. Its iron door is shut tight."
+art = [
+  ["rect", "N", 0, 0, 79, 15], ["rect", "I", 0, 16, 79, 31], ["rect", "P", 0, 32, 79, 39],
+  ["dot", "W", 5, 2], ["dot", "W", 14, 7], ["dot", "W", 23, 3], ["dot", "W", 61, 9],
+  ["dot", "W", 70, 1], ["dot", "W", 57, 6], ["dot", "W", 75, 12], ["dot", "W", 9, 12],
+  ["dot", "W", 66, 5], ["dot", "W", 19, 10],
+  ["poly", "W", [26, 49, 30, 0, 50, 0, 54, 49]],
+  ["poly", "R", [30, 4, 50, 4, 50, 8, 30, 8]],
+  ["poly", "R", [29, 16, 51, 16, 51, 20, 29, 20]],
+  ["poly", "R", [28, 28, 52, 28, 52, 32, 28, 32]],
+  ["rect", "K", 35, 30, 45, 49, {when = "door_open"}],
+  ["rect", "r", 35, 30, 45, 49, {when = "!door_open"}],
+  ["line", "A", 35, 36, 45, 36, {when = "!door_open"}],
+  ["line", "A", 35, 43, 45, 43, {when = "!door_open"}],
+  ["dot", "Y", 43, 40, {when = "!door_open"}],
+  ["poly", "r", [0, 49, 0, 40, 12, 38, 22, 44, 26, 49]],
+  ["poly", "r", [54, 49, 60, 42, 72, 40, 79, 43, 79, 49]],
+]
+[[rooms.base.texts]]
+when = "door_open"
+text = "The white tower rises above you. Its iron door is open. Steps lead up into the dark."
+[[rooms.base.actions]]
+label = "Go inside"
+when = "door_open"
+go = "stairs"
+[[rooms.base.actions]]
+label = "Unlock door"
+when = "!door_open has:key"
+do = ["set door_open", "take key"]
+say = "The key turns with a groan, and the door swings open."
+[[rooms.base.actions]]
+label = "Try door"
+when = "!door_open !has:key"
+say = "Locked. A big old keyhole, rusty around the edges."
+[[rooms.base.actions]]
+label = "Back to shore"
+go = "shore"
+
+[rooms.stairs]
+title = "Tower Stairs"
+text = "Iron steps spiral up to a wooden ladder. Its top rungs have rotted away, but there's a hook beside the hatch."
+art = [
+  ["fill", "r"],
+  ["ellipse", "A", 8, -20, 72, 70],
+  ["rect", "K", 14, 46, 42, 48], ["line", "W", 14, 46, 42, 46],
+  ["rect", "K", 36, 41, 64, 43], ["line", "W", 36, 41, 64, 41],
+  ["rect", "K", 14, 36, 42, 38], ["line", "W", 14, 36, 42, 36],
+  ["rect", "K", 36, 31, 64, 33], ["line", "W", 36, 31, 64, 31],
+  ["rect", "K", 14, 26, 42, 28], ["line", "W", 14, 26, 42, 26],
+  ["rect", "K", 36, 21, 64, 23], ["line", "W", 36, 21, 64, 21],
+  ["rect", "K", 14, 16, 42, 18], ["line", "W", 14, 16, 42, 16],
+  ["line", "O", 36, 2, 36, 12], ["line", "O", 44, 2, 44, 12],
+  ["line", "O", 36, 10, 44, 10], ["line", "O", 36, 12, 44, 12],
+  ["line", "o", 36, 6, 38, 8],
+  ["rect", "o", 34, 0, 46, 1],
+  ["dot", "W", 48, 2],
+  ["line", "F", 48, 2, 48, 16, {when = "rope_tied"}],
+  ["line", "F", 48, 16, 47, 17, {when = "rope_tied"}],
+]
+[[rooms.stairs.texts]]
+when = "rope_tied"
+text = "Your rope hangs from the hook beside the hatch. Up there is the lamp."
+[[rooms.stairs.actions]]
+label = "Climb up"
+when = "rope_tied"
+go = "lamp"
+[[rooms.stairs.actions]]
+label = "Climb ladder"
+when = "!rope_tied"
+say = "Three rungs up, one snaps under your boot. You need something to hold on to."
+[[rooms.stairs.actions]]
+label = "Tie rope to hook"
+when = "!rope_tied has:rope"
+do = ["set rope_tied", "take rope"]
+say = "You loop the rope over the hook and knot it. It should hold you."
+[[rooms.stairs.actions]]
+label = "Go outside"
+go = "base"
+
+[rooms.lamp]
+title = "Lamp Room"
+text = "The great lamp sits behind thick glass. Far out on the black sea, a tiny light bobs: the Wren."
+art = [
+  ["rect", "N", 0, 0, 79, 12], ["rect", "I", 0, 13, 79, 26], ["rect", "P", 0, 27, 79, 33],
+  ["dot", "W", 5, 2], ["dot", "W", 14, 7], ["dot", "W", 23, 3], ["dot", "W", 31, 9],
+  ["dot", "W", 47, 6], ["dot", "W", 55, 3], ["dot", "W", 66, 10], ["dot", "W", 73, 4],
+  ["sea", 34],
+  ["line", "K", 0, 0, 0, 49], ["line", "K", 20, 0, 20, 49], ["line", "K", 40, 0, 40, 49],
+  ["line", "K", 60, 0, 60, 49], ["line", "K", 0, 30, 79, 30],
+  ["dot", "Y", 70, 37],
+  ["poly", "Y", [40, 26, 79, 12, 79, 40], {when = "lit"}],
+  ["poly", "Y", [40, 26, 0, 14, 0, 38], {when = "lit"}],
+  ["rect", "r", 33, 30, 47, 49],
+  ["ellipse", "A", 32, 18, 48, 34, {when = "!lit"}],
+  ["ellipse", "W", 32, 18, 48, 34, {when = "lit"}],
+  ["ellipse", "r", 36, 22, 44, 30, {when = "!lit"}],
+  ["ellipse", "Y", 36, 22, 44, 30, {when = "lit"}],
+  ["dot", "g", 40, 26, {when = "filled !lit"}],
+]
+[[rooms.lamp.extras]]
+when = "filled"
+text = " The wick is soaked in oil."
+[[rooms.lamp.extras]]
+when = "!filled"
+text = " The lamp is dry."
+[[rooms.lamp.actions]]
+label = "Pour in oil"
+when = "has:oil !filled"
+do = ["set filled", "take oil"]
+say = "You pour the oil into the lamp. The wick drinks it up."
+[[rooms.lamp.actions]]
+label = "Light lamp"
+when = "!filled"
+say = "The wick is bone dry. It needs oil first."
+[[rooms.lamp.actions]]
+label = "Light lamp"
+when = "filled !has:matches"
+say = "You have nothing to light it with."
+[[rooms.lamp.actions]]
+label = "Light lamp"
+when = "filled has:matches"
+do = ["set lit", "end win"]
+[[rooms.lamp.actions]]
+label = "Climb down"
+go = "stairs"
+
+[rooms.win]
+title = "Home Safe"
+final = true
+text = "The beam sweeps across the bay. Minutes later the Wren rounds the point and scrapes onto the sand. Someone down there is cheering."
+art = [
+  ["rect", "N", 0, 0, 79, 11], ["rect", "I", 0, 12, 79, 23], ["rect", "P", 0, 24, 79, 29],
+  ["dot", "W", 23, 3], ["dot", "W", 31, 9], ["dot", "W", 40, 1], ["dot", "W", 47, 6],
+  ["dot", "W", 55, 3], ["dot", "W", 62, 8], ["dot", "W", 71, 2], ["dot", "W", 36, 5],
+  ["sea", 30],
+  ["poly", "Y", [12, 8, 79, 0, 79, 15]],
+  ["poly", "Y", [8, 8, 0, 3, 0, 13]],
+  ["poly", "r", [0, 49, 0, 26, 14, 22, 24, 30, 30, 49]],
+  ["sprite", "lighthouse", 5, 4],
+  ["poly", "o", [46, 38, 62, 38, 60, 41, 48, 41]],
+  ["line", "o", 54, 28, 54, 38],
+  ["poly", "W", [55, 29, 61, 36, 55, 36]],
+  ["dot", "Y", 54, 27],
+]

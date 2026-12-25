@@ -1,0 +1,603 @@
+# The Friendly Ghosts: a cosy castle adventure for children (English).
+# Four sad ghosts live in Moonbottom Castle. Help each one and they throw a party.
+
+[meta]
+title = "The Friendly Ghosts"
+lang = "en"
+audience = "kids"
+start = "courtyard"
+cover = "hall"
+intro = "Moonbottom Castle is full of ghosts... sad ones! Each ghost needs a little help. Hoot the owl will show you around."
+counter = { label = "Ghosts", total = 4 }
+counter_messages = false
+palette = { N = [52, 30, 96] }
+walkthrough = [
+  "Ask Hoot", "Take some wood", "Enter the castle", "Take a candle",
+  "Library", "Push the ladder", "Climb the ladder", "Take the glass", "Back to the hall",
+  "Kitchen", "Talk to Cook", "Put in the wood", "Bake cookies", "Back to the hall",
+  "Go upstairs", "Attic", "Light the candle", "Open the trunk", "Give cookies", "Climb down",
+  "Nursery", "Give the teddy", "Back to landing", "Go downstairs",
+  "Gallery", "Play music box", "Back to the hall",
+  "Go upstairs", "Tower door", "Unlock the door", "Climb the tower", "Fix the telescope",
+  "Go down", "Back to landing", "Go downstairs", "Start the party",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+tibby = [
+  "....RR.", ".WWWWR.", "WWWWWWW", "WKWWWKW", "WWWWWWW",
+  "WWWKWWW", "WWWWWWW", "WWWWWWW", "WW.W.WW",
+]
+tibbyhappy = [
+  "....RR.", ".WWWWR.", "WWWWWWW", "WKWWWKW", "WWWWWWW",
+  "WKWWWKW", "WWKKKWW", "WWWWWWW", "WW.W.WW",
+]
+cook = [
+  ".WW.WW.WW.", "WWWWWWWWWW", ".WWWWWWWW.", "..AAAAAA..", "..WWWWWW..",
+  ".WWKWWKWW.", ".WWWWWWWW.", ".WooooooW.", ".WWWWWWWW.", "WWWWWWWWWW",
+  "WWWWWWWWWW", "W.WW.WW.WW",
+]
+lady = [
+  "...YYYY...", "..YWWWWY..", "..WKWWKW..", "..WWWWWW..", "..WWRRWW..",
+  "...WWWW...", "..IIIIII..", ".IIIIIIII.", "IIIIIIIIII", "IIIIIIIIII",
+  "I.II.II.II",
+]
+starby = [
+  ".......Y..", "......BB..", ".....BBB..", "...BBBBB..", "..WWWWWW..",
+  ".WWKWWKWW.", ".WWWWWWWW.", ".WIIIIIIW.", ".WWIIIIWW.", "WWWWIIWWWW",
+  "WWWWWWWWWW", "W.WW.WW.WW",
+]
+teddy = [
+  "OO...OO", ".OOOOO.", ".OKOKO.", ".OOPOO.", "OOOOOOO", ".OPPPO.", ".OO.OO.",
+]
+mouse = [".A.A..", "AAAAA.", "KAAAAA", ".A..AA"]
+telescope = [
+  "........AAA", "......AAAAA", "....AAAAA..", "..AAAAA....", ".AAAA......",
+  ".AA.o......", "....o......", "...o.o.....", "..o...o....", ".o.....o...",
+]
+musicbox = ["....Y.", "OOOOOO", "oYYYYo", "OOOOOO", "OYOOYO", "OOOOOO"]
+heart = [".R.R.", "RRRRR", "RRRRR", ".RRR.", "..R.."]
+
+# ---------------------------------------------------------------- icons
+[icons]
+teddy = [
+  "............", "..OO....OO..", "..OOOOOOOO..", "...OKOOKO...", "...OOPPOO...",
+  "....OOOO....", "..OOOOOOOO..", "..OOPPPPOO..", "...OO..OO...", "............",
+]
+log = [
+  "............", "............", "..OOOOOOOYY.", ".OOOOOOOYOOY", ".OoOOoOOYoOY",
+  ".OOOOOOOYOOY", "..OOOOOOOYY.", "............", "............", "............",
+]
+musicbox = [
+  "............", "....Y.......", "...YYY......", "..OOOOOOOO..", "..oYYYYYYo..",
+  "..OOOOOOOO..", "..OYOOOOYO..", "..OOOOOOOO..", "..oooooooo..", "............",
+]
+lens = [
+  "............", "...AAAA.....", "..AIIIIA....", "..AIWIIA....", "..AIIIIA....",
+  "..AIIIIA....", "...AAAAO....", ".......OO...", "........OO..", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.wood]
+icon = "log"
+text = "A dry log from the courtyard. Good for a cosy fire."
+
+[items.candle]
+icon = "candle"
+text = "A little candle from the great hall. Not lit yet."
+
+[items.recipe]
+icon = "card"
+text = "Cook Crumble's recipe: «Moon Cookies. Flour, honey, a pinch of giggles.»"
+
+[items.lens]
+icon = "lens"
+text = "A big round glass. It makes tiny things look huge!"
+
+[items.cookies]
+icon = "cookie"
+text = "Warm Moon Cookies. They smell of honey."
+
+[items.teddy]
+icon = "teddy"
+text = "A soft little teddy bear with one floppy ear. Someone must miss it!"
+
+[items.musicbox]
+icon = "musicbox"
+text = "Tibby's music box. Turn the key and it plays a sweet old song."
+[[items.musicbox.use]]
+say = "Tinkle, tinkle... a sweet old song. Someone in this castle used to sing it!"
+
+[items.key]
+icon = "key"
+text = "Lady Lavender's silver key. «It opens the tower,» she said."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!oven_lit !has:wood"
+text = "Hoot: «Cook Crumble's oven is cold. There is a pile of wood out in the courtyard!»"
+[[hints]]
+when = "!oven_lit"
+text = "Hoot: «Take your wood to the kitchen and put it in Cook's oven.»"
+[[hints]]
+when = "!cookies_baked !has:recipe !ladder_moved"
+text = "Hoot: «Cook lost his recipe. It's on the top shelf of the library. Push the ladder!»"
+[[hints]]
+when = "!cookies_baked !has:recipe"
+text = "Hoot: «Climb the ladder in the library to reach the recipe.»"
+[[hints]]
+when = "!cookies_baked"
+text = "Hoot: «Bring the recipe to the kitchen and bake with Cook!»"
+[[hints]]
+when = "!attic_lit !has:candle"
+text = "Hoot: «Tibby's teddy is in the dark attic, upstairs. Take a candle from the hall first.»"
+[[hints]]
+when = "!attic_lit"
+text = "Hoot: «Go up to the attic and light your candle there.»"
+[[hints]]
+when = "!teddy_found"
+text = "Hoot: «Mice are napping on the teddy in the attic trunk. Mice love cookies!»"
+[[hints]]
+when = "!tibby_happy"
+text = "Hoot: «Give the teddy to little Tibby in the nursery, upstairs.»"
+[[hints]]
+when = "!lavender_happy"
+text = "Hoot: «Lady Lavender forgot her song. Play Tibby's music box in the gallery!»"
+[[hints]]
+when = "!tower_open"
+text = "Hoot: «Open the tower door upstairs with Lady Lavender's key.»"
+[[hints]]
+when = "!stars_seen !has:lens"
+text = "Hoot: «The telescope needs a big round glass. I saw one on the library desk!»"
+[[hints]]
+when = "!stars_seen"
+text = "Hoot: «Climb the tower and fix Sir Starby's telescope with the glass.»"
+[[hints]]
+text = "Hoot: «All four ghosts are happy! Go to the great hall and start the party!»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.courtyard]
+title = "Castle courtyard"
+text = "A big old castle under a purple sky. Its windows glow softly. Hoot the owl sits on a pile of logs."
+art = [
+  ["sky", "night", 38],
+  ["moon", 6, 4],
+  ["rect", "A", 32, 14, 70, 38],
+  ["rect", "A", 26, 6, 36, 38],
+  ["rect", "A", 66, 4, 76, 38],
+  ["rect", "A", 26, 4, 27, 6], ["rect", "A", 30, 4, 31, 6], ["rect", "A", 34, 4, 35, 6],
+  ["rect", "A", 66, 2, 67, 4], ["rect", "A", 70, 2, 71, 4], ["rect", "A", 74, 2, 75, 4],
+  ["rect", "A", 38, 12, 40, 14], ["rect", "A", 44, 12, 46, 14], ["rect", "A", 50, 12, 52, 14],
+  ["rect", "A", 56, 12, 58, 14], ["rect", "A", 62, 12, 64, 14],
+  ["rect", "Y", 29, 12, 32, 16], ["rect", "Y", 69, 10, 72, 14], ["rect", "Y", 40, 20, 43, 24],
+  ["rect", "Y", 58, 20, 61, 24],
+  ["door", 46, 26, 9, 12, "o"],
+  ["ground", "grass", 38],
+  ["ellipse", "O", 2, 40, 12, 45], ["ellipse", "O", 10, 40, 20, 45], ["ellipse", "O", 6, 36, 16, 41],
+  ["ellipse", "Y", 9, 41, 11, 43], ["ellipse", "Y", 17, 41, 19, 43],
+  ["sprite", "owl", 4, 17, {scale = 2}],
+]
+[[rooms.courtyard.actions]]
+label = "Ask Hoot"
+do = ["hint"]
+[[rooms.courtyard.actions]]
+label = "Take some wood"
+when = "!has:wood !oven_lit"
+do = ["give wood"]
+say = "You pick up a dry log. Hoot hoots: «Good thinking! A kitchen always needs wood.»"
+[[rooms.courtyard.actions]]
+label = "Enter the castle"
+go = "hall"
+
+[rooms.hall]
+title = "Great hall"
+text = "Candles flicker on a long table. Stairs go up. Doors lead to the gallery, the library and the kitchen."
+art = [
+  ["room", "stone", "carpet", 36],
+  ["window", 6, 6, 10, 14],
+  ["poly", "o", [60, 36, 79, 10, 79, 36]],
+  ["line", "O", 60, 36, 79, 10],
+  ["rect", "O", 18, 30, 52, 32],
+  ["rect", "o", 20, 33, 22, 40], ["rect", "o", 48, 33, 50, 40],
+  ["sprite", "candle", 22, 22], ["sprite", "candle", 33, 22], ["sprite", "candle", 44, 22],
+  ["sprite", "owl", 58, 4, {scale = 2}],
+  ["line", "R", 0, 2, 20, 8, {when = "count>=4"}], ["line", "Y", 20, 8, 40, 2, {when = "count>=4"}],
+  ["line", "B", 40, 2, 60, 8, {when = "count>=4"}],
+  ["sprite", "heart", 30, 12, {when = "count>=4"}],
+]
+[[rooms.hall.texts]]
+when = "count>=4"
+text = "The great hall is ready for a party! All four happy ghosts float in, giggling and glowing."
+[[rooms.hall.actions]]
+label = "Start the party"
+when = "count>=4"
+do = ["end party"]
+[[rooms.hall.actions]]
+label = "Ask Hoot"
+do = ["hint"]
+[[rooms.hall.actions]]
+label = "Take a candle"
+when = "!has:candle !attic_lit"
+do = ["give candle"]
+say = "You take a little candle from the table. Hoot: «Dark places are less dark with a candle!»"
+[[rooms.hall.actions]]
+label = "Gallery"
+go = "gallery"
+[[rooms.hall.actions]]
+label = "Library"
+go = "library"
+[[rooms.hall.actions]]
+label = "Kitchen"
+go = "kitchen"
+[[rooms.hall.actions]]
+label = "Go upstairs"
+go = "landing"
+[[rooms.hall.actions]]
+label = "Go outside"
+go = "courtyard"
+
+[rooms.gallery]
+title = "Portrait gallery"
+text = "Old paintings in gold frames. In the biggest one, a pale lady ghost hums «La la... la?» and sighs."
+art = [
+  ["room", "wood", "carpet", 38],
+  ["rect", "Y", 4, 8, 20, 26], ["rect", "N", 6, 10, 18, 24],
+  ["sprite", "knight", 7, 11],
+  ["rect", "Y", 28, 4, 52, 34], ["rect", "N", 30, 6, 50, 32],
+  ["sprite", "lady", 30, 9, {scale = 2}],
+  ["rect", "Y", 60, 8, 76, 26], ["rect", "S", 62, 10, 74, 24],
+  ["sprite", "cat", 63, 13],
+  ["dot", "W", 31, 8, {when = "lavender_happy"}], ["dot", "Y", 48, 10, {when = "lavender_happy"}],
+  ["dot", "W", 33, 28, {when = "lavender_happy"}], ["dot", "Y", 47, 26, {when = "lavender_happy"}],
+  ["sprite", "heart", 54, 2, {when = "lavender_happy"}],
+]
+[[rooms.gallery.texts]]
+when = "lavender_happy"
+text = "Lady Lavender sings her song again and again. All the paintings seem to smile."
+[[rooms.gallery.actions]]
+label = "Talk to Lavender"
+when = "!lavender_happy"
+say = "«I sang a lovely song to little Tibby long ago... but I forgot it! La la... la? Oh dear.»"
+[[rooms.gallery.actions]]
+label = "Sing a song"
+when = "!lavender_happy"
+say = "You sing «Twinkle, twinkle». Lavender smiles: «Pretty! But that's not my song.»"
+[[rooms.gallery.actions]]
+label = "Play music box"
+when = "has:musicbox !lavender_happy"
+do = ["take musicbox", "set lavender_happy", "found", "give key"]
+say = "Tinkle... «My song! I remember!» Lavender sings with joy. 3 ghosts helped! She gives you a silver key."
+[[rooms.gallery.actions]]
+label = "Talk to Lavender"
+when = "lavender_happy"
+say = "«La la la LA! Thank you, dear. Sir Starby is up in the tower. He is so lonely!»"
+[[rooms.gallery.actions]]
+label = "Look at the cat"
+say = "The painted cat has a painted mouse in its mouth. Wait... it winked at you!"
+[[rooms.gallery.actions]]
+label = "Back to the hall"
+go = "hall"
+
+[rooms.library]
+title = "Dusty library"
+text = "Books up to the ceiling! A sleepy cat lies by the desk. A wooden ladder leans in the corner."
+art = [
+  ["room", "wood", "wood", 38],
+  ["rect", "o", 2, 2, 46, 38],
+  ["rect", "O", 2, 11, 46, 12], ["rect", "O", 2, 23, 46, 24],
+  ["rect", "R", 4, 3, 6, 10], ["rect", "B", 7, 4, 9, 10], ["rect", "G", 10, 3, 12, 10],
+  ["rect", "Y", 13, 5, 15, 10], ["rect", "R", 18, 3, 20, 10], ["rect", "S", 21, 4, 23, 10],
+  ["rect", "F", 34, 3, 36, 10], ["rect", "B", 40, 4, 42, 10],
+  ["rect", "W", 27, 6, 31, 10, {when = "!has:recipe !cookies_baked"}],
+  ["rect", "G", 4, 15, 6, 22], ["rect", "Y", 7, 14, 9, 22], ["rect", "R", 12, 15, 14, 22],
+  ["rect", "B", 18, 14, 20, 22], ["rect", "F", 24, 15, 26, 22], ["rect", "S", 30, 14, 32, 22],
+  ["rect", "R", 38, 15, 40, 22], ["rect", "G", 42, 14, 44, 22],
+  ["rect", "B", 4, 27, 6, 37], ["rect", "R", 10, 28, 12, 37], ["rect", "Y", 16, 27, 18, 37],
+  ["rect", "G", 24, 28, 26, 37], ["rect", "F", 32, 27, 34, 37], ["rect", "S", 40, 28, 42, 37],
+  ["line", "Y", 72, 4, 72, 38, {when = "!ladder_moved"}], ["line", "Y", 77, 4, 77, 38, {when = "!ladder_moved"}],
+  ["line", "Y", 72, 10, 77, 10, {when = "!ladder_moved"}], ["line", "Y", 72, 18, 77, 18, {when = "!ladder_moved"}],
+  ["line", "Y", 72, 26, 77, 26, {when = "!ladder_moved"}], ["line", "Y", 72, 34, 77, 34, {when = "!ladder_moved"}],
+  ["line", "Y", 26, 4, 26, 38, {when = "ladder_moved"}], ["line", "Y", 32, 4, 32, 38, {when = "ladder_moved"}],
+  ["line", "Y", 26, 14, 32, 14, {when = "ladder_moved"}], ["line", "Y", 26, 22, 32, 22, {when = "ladder_moved"}],
+  ["line", "Y", 26, 30, 32, 30, {when = "ladder_moved"}],
+  ["rect", "r", 50, 30, 68, 32], ["rect", "r", 52, 33, 54, 40], ["rect", "r", 64, 33, 66, 40],
+  ["ellipse", "I", 56, 25, 61, 30, {when = "!has:lens !stars_seen"}],
+  ["sprite", "cat", 54, 41],
+]
+[[rooms.library.extras]]
+when = "!has:lens !stars_seen"
+text = " A big round glass lies on the desk."
+[[rooms.library.actions]]
+label = "Look at the shelf"
+when = "!has:recipe !cookies_baked"
+say = "On the very top shelf, a white card sticks out of a book: «RECIPES». It's far too high!"
+[[rooms.library.actions]]
+label = "Push the ladder"
+when = "!ladder_moved"
+do = ["set ladder_moved"]
+say = "Heave-ho! The ladder rolls on squeaky wheels to the tall shelf."
+[[rooms.library.actions]]
+label = "Climb the ladder"
+when = "ladder_moved !has:recipe !cookies_baked"
+do = ["give recipe"]
+say = "Up, up, up! You find a card: «Moon Cookies, by Cook Crumble». You take it."
+[[rooms.library.actions]]
+label = "Take the glass"
+when = "!has:lens !stars_seen"
+do = ["give lens"]
+say = "You pick up the big round glass. Your nose looks HUGE through it!"
+[[rooms.library.actions]]
+label = "Pet the cat"
+say = "Purrrr... The cat stretches, yawns, and goes back to sleep on its rug."
+[[rooms.library.actions]]
+label = "Back to the hall"
+go = "hall"
+
+[rooms.kitchen]
+title = "Old kitchen"
+text = "Pots and pans hang on the wall. The oven is cold. A round ghost in a chef's hat sniffles by it."
+art = [
+  ["room", "stone", "stone", 36],
+  ["rect", "A", 4, 12, 30, 36], ["rect", "K", 9, 22, 25, 34],
+  ["rect", "o", 4, 10, 30, 12],
+  ["ellipse", "F", 11, 26, 23, 35, {when = "oven_lit"}],
+  ["ellipse", "Y", 14, 29, 20, 35, {when = "oven_lit"}],
+  ["ellipse", "A", 36, 4, 42, 10], ["line", "A", 39, 2, 39, 4],
+  ["ellipse", "O", 46, 4, 52, 10], ["line", "O", 49, 2, 49, 4],
+  ["rect", "O", 54, 32, 78, 34], ["rect", "o", 56, 35, 58, 42], ["rect", "o", 74, 35, 76, 42],
+  ["sprite", "cook", 32, 12, {scale = 2}],
+  ["rect", "A", 58, 30, 72, 31, {when = "cookies_baked"}],
+  ["ellipse", "O", 59, 27, 62, 30, {when = "cookies_baked"}],
+  ["ellipse", "O", 64, 27, 67, 30, {when = "cookies_baked"}],
+  ["ellipse", "O", 69, 27, 72, 30, {when = "cookies_baked"}],
+  ["sprite", "heart", 56, 14, {when = "cookies_baked"}],
+]
+[[rooms.kitchen.texts]]
+when = "cookies_baked"
+text = "The kitchen smells of warm honey. Cook Crumble hums and twirls his ladle, as happy as can be."
+[[rooms.kitchen.texts]]
+when = "oven_lit"
+text = "A cosy fire crackles in the oven. Cook Crumble floats by it, rubbing his see-through hands."
+[[rooms.kitchen.actions]]
+label = "Talk to Cook"
+when = "!oven_lit"
+say = "«Boo-hoo! I want to bake my Moon Cookies once more. But my oven is cold, and I lost my recipe!»"
+[[rooms.kitchen.actions]]
+label = "Talk to Cook"
+when = "oven_lit !cookies_baked"
+say = "«A fire! Lovely! Now I just need my recipe. I think I left it in the library...»"
+[[rooms.kitchen.actions]]
+label = "Talk to Cook"
+when = "cookies_baked"
+say = "«Mmm! Ghosts can't eat, but we CAN smell. Best smell in a hundred years!»"
+[[rooms.kitchen.actions]]
+label = "Put in the wood"
+when = "has:wood !oven_lit"
+do = ["take wood", "set oven_lit"]
+say = "You put the log in. Cook blows a spooky «Whooo!» and the fire lights up. Crackle!"
+[[rooms.kitchen.actions]]
+label = "Bake cookies"
+when = "has:recipe oven_lit !cookies_baked"
+do = ["take recipe", "set cookies_baked", "found", "give cookies"]
+say = "You mix, Cook stirs. Ding! Moon Cookies! Cook glows with joy: 1 ghost helped! «Take some, friend!»"
+[[rooms.kitchen.actions]]
+label = "Bake cookies"
+when = "has:recipe !oven_lit"
+say = "Cook sniffles: «Not in a cold oven! We need some wood for a fire first.»"
+[[rooms.kitchen.actions]]
+label = "Back to the hall"
+go = "hall"
+
+[rooms.landing]
+title = "Upstairs landing"
+text = "A creaky landing with three doors: the nursery, a ladder to the attic, and a door to the tower stairs."
+art = [
+  ["room", "plaster", "wood", 38],
+  ["door", 6, 14, 14, 24, "R"],
+  ["rect", "Y", 11, 18, 15, 21],
+  ["line", "O", 34, 0, 34, 38], ["line", "O", 44, 0, 44, 38],
+  ["line", "O", 34, 6, 44, 6], ["line", "O", 34, 14, 44, 14],
+  ["line", "O", 34, 22, 44, 22], ["line", "O", 34, 30, 44, 30],
+  ["door", 58, 12, 16, 26, "o"],
+  ["torch", 52, 12],
+  ["rect", "r", 20, 42, 60, 46],
+]
+[[rooms.landing.actions]]
+label = "Nursery"
+go = "nursery"
+[[rooms.landing.actions]]
+label = "Attic"
+go = "attic"
+[[rooms.landing.actions]]
+label = "Tower door"
+go = "towerdoor"
+[[rooms.landing.actions]]
+label = "Go downstairs"
+go = "hall"
+
+[rooms.nursery]
+title = "The nursery"
+text = "A tiny bed, a rocking horse, toy blocks. A little ghost girl with a red bow sobs: «My teddy is gone!»"
+art = [
+  ["room", "plaster", "carpet", 36],
+  ["window", 54, 6, 14, 14],
+  ["moon", 57, 9],
+  ["rect", "R", 4, 28, 26, 34], ["rect", "W", 4, 26, 10, 29], ["rect", "o", 4, 22, 5, 38], ["rect", "o", 25, 26, 26, 38],
+  ["rect", "R", 50, 40, 54, 44], ["rect", "B", 55, 40, 59, 44], ["rect", "Y", 52, 36, 56, 40],
+  ["poly", "O", [64, 38, 74, 38, 72, 32, 66, 32]], ["rect", "O", 70, 26, 72, 32],
+  ["line", "o", 62, 42, 76, 42],
+  ["sprite", "tibby", 32, 14, {scale = 2, when = "!tibby_happy"}],
+  ["rect", "S", 34, 23, 35, 24, {when = "!tibby_happy"}], ["rect", "S", 34, 26, 35, 27, {when = "!tibby_happy"}],
+  ["sprite", "tibbyhappy", 32, 14, {scale = 2, when = "tibby_happy"}],
+  ["sprite", "teddy", 44, 21, {scale = 2, when = "tibby_happy"}],
+  ["sprite", "heart", 37, 6, {when = "tibby_happy"}],
+]
+[[rooms.nursery.texts]]
+when = "tibby_happy"
+text = "Tibby hugs her teddy and spins around the room. «Wheee! Best day EVER!»"
+[[rooms.nursery.actions]]
+label = "Talk to Tibby"
+when = "!tibby_happy"
+say = "«I hid my teddy in the attic trunk to play hide-and-seek... a hundred years ago! It's too dark up there!»"
+[[rooms.nursery.actions]]
+label = "Give the teddy"
+when = "has:teddy"
+do = ["take teddy", "set tibby_happy", "found", "give musicbox"]
+say = "«TEDDY!» Tibby squeals and glows bright. 2 ghosts helped! «Take my music box. Lady Lavender loved it!»"
+[[rooms.nursery.actions]]
+label = "Play peekaboo"
+say = "You hide your face... Peekaboo! The little ghost giggles and floats through the wall and back."
+[[rooms.nursery.actions]]
+label = "Back to landing"
+go = "landing"
+
+[rooms.attic]
+title = "The attic"
+text = "It's pitch dark up here! You can hear tiny snores. Zzz... You need some light."
+art = [
+  ["fill", "K"],
+  ["dot", "Y", 50, 36, {when = "!attic_lit"}], ["dot", "Y", 52, 36, {when = "!attic_lit"}],
+  ["dot", "Y", 58, 38, {when = "!attic_lit"}], ["dot", "Y", 60, 38, {when = "!attic_lit"}],
+  ["room", "wood", "wood", 38, {when = "attic_lit"}],
+  ["poly", "K", [0, 0, 40, 0, 0, 20], {when = "attic_lit"}],
+  ["poly", "K", [40, 0, 79, 0, 79, 20], {when = "attic_lit"}],
+  ["line", "o", 0, 20, 40, 0, {when = "attic_lit"}], ["line", "o", 40, 0, 79, 20, {when = "attic_lit"}],
+  ["web", 4, 22, {when = "attic_lit"}],
+  ["sprite", "candle", 10, 30, {when = "attic_lit"}],
+  ["rect", "O", 66, 30, 74, 38, {when = "attic_lit"}], ["rect", "A", 64, 28, 76, 30, {when = "attic_lit"}],
+  ["sprite", "chest", 40, 34, {when = "attic_lit !trunk_open"}],
+  ["sprite", "chest_open", 40, 34, {when = "attic_lit trunk_open"}],
+  ["sprite", "teddy", 43, 28, {when = "attic_lit trunk_open !teddy_found"}],
+  ["sprite", "mouse", 36, 30, {when = "attic_lit trunk_open !teddy_found"}],
+  ["sprite", "mouse", 49, 30, "flip", {when = "attic_lit trunk_open !teddy_found"}],
+  ["sprite", "mouse", 24, 42, {when = "teddy_found"}],
+  ["sprite", "mouse", 30, 42, "flip", {when = "teddy_found"}],
+  ["ellipse", "O", 27, 40, 29, 42, {when = "teddy_found"}],
+]
+[[rooms.attic.texts]]
+when = "teddy_found"
+text = "The mice munch cookies on the floor. «Squeak! Thank you!» The old trunk is empty now."
+[[rooms.attic.texts]]
+when = "trunk_open"
+text = "In the trunk, two mice are napping on a teddy bear! One opens an eye: «Squeak... so hungry...»"
+[[rooms.attic.texts]]
+when = "attic_lit"
+text = "Your candle shows dusty boxes, a cobweb and an old trunk. The snores come from the trunk!"
+[[rooms.attic.actions]]
+label = "Light the candle"
+when = "has:candle !attic_lit"
+do = ["take candle", "set attic_lit"]
+say = "You light the candle and set it on a box. The attic glows warm and gold. The snores come from a trunk!"
+[[rooms.attic.actions]]
+label = "Feel around"
+when = "!attic_lit"
+say = "Bump! A box. Bonk! A broom. It's too dark. A candle would help!"
+[[rooms.attic.actions]]
+label = "Open the trunk"
+when = "attic_lit !trunk_open"
+do = ["set trunk_open"]
+say = "Creeak! Two mice are fast asleep on a teddy bear. One opens an eye: «Squeak... so hungry...»"
+[[rooms.attic.actions]]
+label = "Take the teddy"
+when = "trunk_open !teddy_found !has:cookies"
+say = "«Squeak! That's our bed!» the mice cry. They look hungry. Maybe a snack would help?"
+[[rooms.attic.actions]]
+label = "Give cookies"
+when = "trunk_open has:cookies !teddy_found"
+do = ["take cookies", "set teddy_found", "give teddy"]
+say = "The mice hop out for the cookies. «Squeak! Yum!» You lift the soft teddy out of the trunk."
+[[rooms.attic.actions]]
+label = "Climb down"
+go = "landing"
+
+[rooms.towerdoor]
+title = "Tower stairs"
+text = "Twisty stairs end at a thick door with a silver lock. From above comes a long, sad «Ooooh...»"
+art = [
+  ["room", "stone", "stone", 44],
+  ["poly", "A", [0, 49, 0, 40, 20, 40, 20, 34, 36, 34, 36, 28, 50, 28, 50, 49]],
+  ["line", "K", 0, 40, 20, 40], ["line", "K", 20, 34, 36, 34], ["line", "K", 36, 28, 50, 28],
+  ["door", 54, 4, 18, 24, "o", {when = "!tower_open"}],
+  ["rect", "A", 61, 14, 64, 18, {when = "!tower_open"}],
+  ["rect", "K", 54, 4, 72, 28, {when = "tower_open"}],
+  ["rect", "N", 56, 6, 70, 26, {when = "tower_open"}],
+  ["dot", "W", 59, 9, {when = "tower_open"}], ["dot", "W", 66, 14, {when = "tower_open"}],
+  ["torch", 30, 10],
+]
+[[rooms.towerdoor.texts]]
+when = "tower_open"
+text = "The tower door stands open. Cold night air and a soft «Ooooh...» float down the stairs."
+[[rooms.towerdoor.actions]]
+label = "Knock"
+when = "!tower_open"
+say = "Knock knock! A sleepy voice: «Ooooh, I can't open it. Lady Lavender keeps the key!»"
+[[rooms.towerdoor.actions]]
+label = "Unlock the door"
+when = "has:key !tower_open"
+do = ["take key", "set tower_open"]
+say = "The silver key turns. Click! The heavy door swings open."
+[[rooms.towerdoor.actions]]
+label = "Climb the tower"
+when = "tower_open"
+go = "tower"
+[[rooms.towerdoor.actions]]
+label = "Back to landing"
+go = "landing"
+
+[rooms.tower]
+title = "Top of the tower"
+text = "A round room open to the purple sky. An old ghost in a nightcap sits by a telescope with no glass."
+art = [
+  ["sky", "night", 49],
+  ["stars", 7, {when = "stars_seen"}], ["stars", 11, {when = "stars_seen"}],
+  ["moon", 66, 4],
+  ["rect", "A", 0, 38, 79, 49],
+  ["rect", "A", 0, 34, 6, 38], ["rect", "A", 14, 34, 20, 38], ["rect", "A", 28, 34, 34, 38],
+  ["rect", "A", 42, 34, 48, 38], ["rect", "A", 56, 34, 62, 38], ["rect", "A", 70, 34, 76, 38],
+  ["sprite", "telescope", 42, 14, {scale = 2}],
+  ["ellipse", "I", 61, 12, 66, 17, {when = "stars_seen"}],
+  ["sprite", "starby", 10, 14, {scale = 2}],
+  ["sprite", "heart", 26, 6, {when = "stars_seen"}],
+  ["poly", "Y", [38, 6, 39, 9, 42, 9, 40, 11, 41, 14, 38, 12, 35, 14, 36, 11, 34, 9, 37, 9], {when = "stars_seen"}],
+]
+[[rooms.tower.texts]]
+when = "stars_seen"
+text = "Sir Starby counts the stars through his telescope. «Four thousand and one... ha! I can see them all!»"
+[[rooms.tower.actions]]
+label = "Talk to Starby"
+when = "!stars_seen"
+say = "«Ooooh! My telescope lost its glass. I can't see my dear stars any more. They're too tiny!»"
+[[rooms.tower.actions]]
+label = "Fix the telescope"
+when = "has:lens !stars_seen"
+do = ["take lens", "set stars_seen", "found"]
+say = "Pop! The glass fits. Starby peeks: «STARS! Thousands!» He glows like a moon. All 4 ghosts helped!"
+[[rooms.tower.actions]]
+label = "Look through it"
+when = "!has:lens !stars_seen"
+say = "You peek in. Everything is blurry, like looking through soup. It needs a big round glass."
+[[rooms.tower.actions]]
+label = "Talk to Starby"
+when = "stars_seen"
+say = "«Thank you! I hear there's a party in the great hall. Hurry down, I'm right behind you!»"
+[[rooms.tower.actions]]
+label = "Go down"
+go = "towerdoor"
+
+[rooms.party]
+title = "Ghost party!"
+final = true
+text = "Cook brings cookies, Lavender sings, Tibby dances with teddy and Starby shows everyone the stars. Hooray! The end!"
+art = [
+  ["room", "stone", "carpet", 38],
+  ["line", "R", 0, 2, 20, 8], ["line", "Y", 20, 8, 40, 2], ["line", "B", 40, 2, 60, 8], ["line", "G", 60, 8, 79, 2],
+  ["sprite", "candle", 4, 30], ["sprite", "candle", 71, 30],
+  ["sprite", "cook", 12, 18],
+  ["sprite", "lady", 26, 16],
+  ["sprite", "tibbyhappy", 41, 22],
+  ["sprite", "teddy", 47, 28],
+  ["sprite", "starby", 56, 18],
+  ["sprite", "owl", 66, 6],
+  ["sprite", "heart", 38, 10],
+  ["dot", "Y", 10, 12], ["dot", "W", 24, 10], ["dot", "Y", 52, 12], ["dot", "W", 70, 22],
+]

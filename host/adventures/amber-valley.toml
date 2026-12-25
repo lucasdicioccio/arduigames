@@ -1,0 +1,384 @@
+# Amber Valley: a short time-slip adventure for grown-ups (English).
+# Dr Hollis Marrow cracks a lump of amber at her dig and the quarry turns into
+# a living Cretaceous valley. Warm the amber in the rift to get home by dark.
+
+[meta]
+title = "Amber Valley"
+lang = "en"
+audience = "adults"
+start = "slip"
+intro = "Dr Hollis Marrow cracked a lump of amber at the dig. The quarry blinked. Now it is a forest, the air is soup, and something large just yawned. Home by dark, ideally."
+walkthrough = [
+  "Gather your kit", "Study the shimmer", "Scrape some resin", "Fern gully",
+  "Take a dead stalk", "Pick fern fronds", "item:stalk", "Cycad meadow",
+  "Offer the ferns", "Back to the gully", "The ford", "Ride across",
+  "Smoking slope", "Scoop an ember", "Back to the bank", "Nest ridge",
+  "Dab the amber", "Back to the bank", "Ride back across", "Back to the gully",
+  "To the slip", "Warm the amber",
+]
+
+# ---------------------------------------------------------------- pictures
+[sprites]
+hollis = [
+  "...oo...", ".OOOOOO.", "OOOOOOOO", "..PPPP..", "..PKPK..", "..PPPP..",
+  ".FFFFFF.", "PFFFFFFP", "P.FFFF.P", ".oooooo.", ".oo..oo.", ".KK..KK.",
+]
+# Gerald, a young duck-billed herbivore
+gerald = [
+  "..........OOO...", ".........OOKOO..", ".........OOOOOFF", "........OOOO.FFF",
+  "...OOOOOOOOO....", "..OOOOOOOOOO....", ".OOOOOWOWOOO....", "OO..OOOOOOO.....",
+  "O....OO..OO.....", ".....oo..oo.....",
+]
+amber = ["..YY..", ".YYFY.", "YFYYFY", "YYoYYY", ".YYYF.", "..YY.."]
+shimmer = ["..W..", ".WIW.", "WIYIW", ".WIW.", "WIYIW", ".WIW.", "WIYIW", ".WIW.", "..W.."]
+
+[icons]
+trowel = [
+  "............", "..AAAA......", "..AWAAA.....", "..AAAAAA....", "...AAAAA....",
+  ".....AAA....", "......oO....", ".......oO...", "........oO..", ".........oo.",
+]
+tin = [
+  "............", "............", "..AAAAAAAA..", ".AWWWWWWWWA.", ".AAAAAAAAAA.",
+  ".AAAAAAAAAA.", ".AAAAAAAAAA.", ".AAAAAAAAAA.", "..AAAAAAAA..", "............",
+]
+ember = [
+  "............", "....Y..F....", "...FYFFYF...", "..AAAAAAAA..", ".AFYFRFYFRA.",
+  ".ARFYFRFYFA.", ".AAAAAAAAAA.", ".AAAAAAAAAA.", "..AAAAAAAA..", "............",
+]
+resin = [
+  "............", "............", ".....YY.....", "....YFFY....", "....YFYY....",
+  "...YYFYYY...", "...YFYYFY...", "....YYYY....", "............", "............",
+]
+stalk = [
+  "...........O", "..........O.", ".........O..", "........O...", ".......O....",
+  "......O.....", ".....O......", "....O.......", "...O........", "..o.........",
+]
+sticky = [
+  "..........YY", "..........YF", ".........O..", "........O...", ".......O....",
+  "......O.....", ".....O......", "....O.......", "...O........", "..o.........",
+]
+amber = [
+  "............", ".....YY.....", "....YYFY....", "...YFYYYY...", "...YYoKYF...",
+  "...YYKoYY...", "...FYYYYY...", "....YYFY....", ".....YY.....", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.trowel]
+icon = "trowel"
+text = "Your trowel. Twenty years old, and it has never once been this far back."
+
+[items.tin]
+icon = "tin"
+text = "Your steel lunch tin, empty. You ate the sandwich 66 million years from now."
+
+[items.notebook]
+icon = "book"
+text = "Your field notebook."
+[[items.notebook.use]]
+do = ["hint"]
+
+[items.resin]
+icon = "resin"
+text = "A sticky blob of fresh resin. Give it 66 million years and it will be worth a fortune."
+[[items.resin.use]]
+when = "has:stalk"
+do = ["take resin", "take stalk", "give sticky"]
+say = "You smear the resin on the tip of the stalk. It is now a very long, very sticky finger."
+
+[items.stalk]
+icon = "stalk"
+text = "A long, dead tree-fern stalk. Light, straight, and very poky."
+[[items.stalk.use]]
+when = "has:resin"
+do = ["take resin", "take stalk", "give sticky"]
+say = "You smear the resin on the tip of the stalk. It is now a very long, very sticky finger."
+
+[items.sticky]
+icon = "sticky"
+text = "A tree-fern stalk with a gob of resin on the end. Science, at arm's length."
+
+[items.ferns]
+icon = "leaf"
+text = "A fat bundle of tender fern fronds. Smells like a salad that has given up."
+
+[items.ember]
+icon = "ember"
+text = "A live ember from the volcano, glowing in your lunch tin. The tin is not thrilled."
+
+[items.amber]
+icon = "amber"
+text = "Your amber, a midge still trapped inside. It looks smug about the whole business."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!studied"
+text = "Notes: «Day 1 (again?). Rule one: look at the thing that brought you here before panicking.»"
+[[hints]]
+when = "!has:resin !has:sticky !has:amber"
+text = "Notes: «The weeping tree by the rift bleeds fresh resin. My trowel could scrape some off.»"
+[[hints]]
+when = "!has:sticky !has:amber"
+text = "Notes: «Resin is glue. A long dead stalk from the gully plus glue = a pole that grabs things.»"
+[[hints]]
+when = "!gerald !has:amber"
+text = "Notes: «River too strong to wade. The big hungry fellow in the meadow wades fine. Ferns?»"
+[[hints]]
+when = "!has:ember"
+text = "Notes: «The rift wants heat. Volcano across the river: heat, in bulk. Carry it in the tin.»"
+[[hints]]
+when = "!has:amber"
+text = "Notes: «My amber went into a nest on the ridge. Do NOT touch the eggs. Use the sticky pole.»"
+[[hints]]
+text = "Notes: «Amber, heat, rift. Go back to the slip and warm the amber in the shimmer. Before dark.»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.slip]
+title = "The Slip"
+text = "Your quarry is gone. In its place: ferns, heat, and a weeping conifer with a faint shimmer in its trunk. Your kit lies scattered."
+art = [
+  ["sky", "day", 32],
+  ["clouds", 4],
+  ["ground", "dirt", 34],
+  ["tree", "fern", 8, 36, 12],
+  ["tree", "palm", 72, 36, 22],
+  ["rect", "o", 54, 10, 62, 40],
+  ["poly", "g", [46, 18, 58, 2, 70, 18]],
+  ["poly", "g", [44, 26, 58, 8, 72, 26]],
+  ["dot", "Y", 55, 30], ["dot", "Y", 61, 34], ["dot", "Y", 56, 37],
+  ["sprite", "shimmer", 56, 20],
+  ["sprite", "hollis", 24, 24],
+  ["rect", "A", 34, 36, 38, 38, {when = "!kit"}],
+  ["rect", "O", 14, 40, 20, 42, {when = "!kit"}],
+  ["rect", "W", 40, 41, 44, 44, {when = "!kit"}],
+]
+[[rooms.slip.texts]]
+when = "kit"
+text = "Ferns, heat, and the weeping conifer, its trunk shimmering like a heat haze that has somewhere to be. Home is in there. Somewhere."
+[[rooms.slip.actions]]
+label = "Gather your kit"
+when = "!kit"
+do = ["set kit", "give trowel", "give tin", "give notebook"]
+say = "Trowel, lunch tin, notebook. Tap the notebook when stuck: past-you wrote good notes, future-you will too."
+[[rooms.slip.actions]]
+label = "Study the shimmer"
+when = "!studied"
+do = ["set studied"]
+say = "The shimmer hums at your amber-dusty fingers. Theory: put the amber back, warm it, and the door reopens. Lacking: amber, warmth."
+[[rooms.slip.actions]]
+label = "Step into it"
+when = "studied !has:amber"
+say = "You step into the shimmer and out of the other side of a tree. The rift needs its amber."
+[[rooms.slip.actions]]
+label = "Scrape some resin"
+when = "kit !has:resin !has:sticky !has:amber"
+do = ["give resin"]
+say = "You scrape a gob of fresh resin off the bark. The tree weeps more, out of spite."
+[[rooms.slip.actions]]
+label = "Warm the amber"
+when = "has:amber !has:ember"
+say = "You press the amber into the shimmer. It flickers, then sulks. Cold amber. You need heat."
+[[rooms.slip.actions]]
+label = "Warm the amber"
+when = "has:amber has:ember"
+do = ["take amber", "take ember", "set amber_home", "end home"]
+[[rooms.slip.actions]]
+label = "Fern gully"
+go = "gully"
+
+[rooms.gully]
+title = "Fern Gully"
+text = "Tree ferns taller than houses, and dead stalks lying about like dropped spears. Paths lead to a meadow and down to a river."
+art = [
+  ["sky", "day", 30],
+  ["ground", "grass", 30],
+  ["tree", "palm", 10, 40, 26],
+  ["tree", "palm", 62, 40, 30],
+  ["tree", "fern", 24, 40, 12],
+  ["tree", "fern", 40, 42, 14],
+  ["tree", "fern", 74, 44, 12],
+  ["tree", "fern", 52, 46, 10],
+  ["line", "o", 22, 46, 46, 42, {when = "!stalk_taken"}], ["line", "O", 22, 45, 46, 41, {when = "!stalk_taken"}],
+  ["line", "o", 30, 48, 52, 46], ["line", "O", 30, 47, 52, 45],
+]
+[[rooms.gully.actions]]
+label = "Take a dead stalk"
+when = "!stalk_taken"
+do = ["set stalk_taken", "give stalk"]
+say = "You pick the longest, straightest stalk. It is light, dry, and taller than you."
+[[rooms.gully.actions]]
+label = "Pick fern fronds"
+when = "!has:ferns !gerald"
+do = ["give ferns"]
+say = "You gather an armful of the tenderest fronds. Somebody around here must eat these."
+[[rooms.gully.actions]]
+label = "Cycad meadow"
+go = "meadow"
+[[rooms.gully.actions]]
+label = "The ford"
+go = "ford"
+[[rooms.gully.actions]]
+label = "To the slip"
+go = "slip"
+
+[rooms.meadow]
+title = "Cycad Meadow"
+text = "A young duck-billed herbivore chews a cycad, grimaces, and spits it out. He looks at you with enormous, hopeful, stupid eyes."
+art = [
+  ["sky", "day", 30],
+  ["sun", 66, 3],
+  ["ground", "grass", 30],
+  ["tree", "round", 8, 30, 14],
+  ["tree", "palm", 70, 34, 12],
+  ["tree", "fern", 60, 44, 8],
+  ["tree", "fern", 14, 46, 8],
+  ["sprite", "gerald", 22, 18, {scale = 2, when = "!gerald"}],
+]
+[[rooms.meadow.texts]]
+when = "gerald"
+text = "The meadow, minus Gerald. He is waiting at the ford, practising looking innocent. The cycads breathe a sigh of relief."
+[[rooms.meadow.actions]]
+label = "Offer the ferns"
+when = "has:ferns !gerald"
+do = ["take ferns", "set gerald"]
+say = "He hoovers the fronds and leans on you, adoringly, with roughly a tonne. You name him Gerald. He follows you to the ford."
+[[rooms.meadow.actions]]
+label = "Pat him"
+when = "!gerald"
+say = "He sniffs your empty hands, honks in disappointment and goes back to hating cycads. Perhaps something tastier."
+[[rooms.meadow.actions]]
+label = "Back to the gully"
+go = "gully"
+
+[rooms.ford]
+title = "The Ford"
+text = "A brown river, fast and waist-deep, with things in it that have opinions. Across it: a smoking hill and a rocky ridge."
+art = [
+  ["sky", "day", 18],
+  ["volcano", 62, 18, 12],
+  ["ground", "grass", 18],
+  ["rect", "B", 0, 26, 79, 40],
+  ["line", "S", 6, 30, 12, 30], ["line", "S", 30, 34, 37, 34], ["line", "S", 58, 29, 64, 29],
+  ["line", "S", 20, 38, 25, 38], ["line", "S", 66, 37, 72, 37],
+  ["sprite", "gerald", 40, 22, {scale = 2, when = "gerald"}],
+  ["sprite", "hollis", 8, 36],
+]
+[[rooms.ford.texts]]
+when = "gerald"
+text = "The fast brown river. Gerald stands in it up to his knees, chewing the last frond and offering you his back."
+[[rooms.ford.actions]]
+label = "Wade in"
+when = "!gerald"
+say = "Two steps in, the current takes your boots and something takes an interest in your ankles. You retreat with dignity."
+[[rooms.ford.actions]]
+label = "Ride across"
+when = "gerald"
+go = "bank"
+say = "You clamber onto Gerald. He wades across, honking like a ferry. You arrive damp but uneaten."
+[[rooms.ford.actions]]
+label = "Back to the gully"
+go = "gully"
+
+[rooms.bank]
+title = "The Far Bank"
+text = "Horsetails, warm mud and Gerald, grazing. Uphill the volcano grumbles. Along the rocks runs a ridge with a lot of eggshell on it."
+art = [
+  ["sky", "dusk", 22],
+  ["volcano", 56, 24, 16],
+  ["ground", "grass", 24],
+  ["line", "g", 4, 46, 4, 32], ["line", "g", 8, 46, 8, 34], ["line", "g", 12, 46, 12, 30],
+  ["line", "G", 6, 40, 10, 38], ["line", "G", 10, 36, 14, 34],
+  ["line", "g", 72, 46, 72, 32], ["line", "g", 76, 46, 76, 34],
+  ["sprite", "gerald", 30, 26, {scale = 2, flip = true}],
+]
+[[rooms.bank.actions]]
+label = "Smoking slope"
+go = "volcano"
+[[rooms.bank.actions]]
+label = "Nest ridge"
+go = "ridge"
+[[rooms.bank.actions]]
+label = "Pat Gerald"
+say = "Gerald closes his eyes and leans. You both nearly fall over. It is the best relationship you have had in years."
+[[rooms.bank.actions]]
+label = "Ride back across"
+go = "ford"
+say = "Gerald ferries you back, honking. He would do this all day. He may have to."
+
+[rooms.volcano]
+title = "Smoking Slope"
+text = "Black rock, sulphur, and a lazy trickle of lava with embers spitting off it. The air tastes of struck matches."
+art = [
+  ["sky", "dusk", 30],
+  ["volcano", 40, 30, 24],
+  ["ground", "rock", 30],
+  ["poly", "r", [36, 30, 44, 30, 50, 49, 30, 49]],
+  ["poly", "F", [39, 30, 41, 30, 44, 49, 36, 49]],
+  ["dot", "Y", 34, 40], ["dot", "Y", 47, 36], ["dot", "F", 52, 44], ["dot", "Y", 28, 46],
+  ["dot", "F", 49, 41],
+  ["sprite", "hollis", 62, 36],
+]
+[[rooms.volcano.actions]]
+label = "Grab an ember"
+when = "!has:ember"
+say = "Your palaeontologist's hands are for brushing bones, not this. You need something to carry it in."
+[[rooms.volcano.actions]]
+label = "Scoop an ember"
+when = "has:tin !has:ember"
+do = ["take tin", "give ember"]
+say = "You scoop a fat ember into your lunch tin and snap the lid half-shut. It smells like lunch, done badly."
+[[rooms.volcano.actions]]
+label = "Back to the bank"
+go = "bank"
+
+[rooms.ridge]
+title = "Nest Ridge"
+text = "A nest of eggs the size of melons. Your amber glints right in the middle. In the cycads, something with teeth is pretending to sleep."
+art = [
+  ["sky", "dusk", 30],
+  ["ground", "rock", 30],
+  ["tree", "palm", 70, 30, 14],
+  ["sprite", "bigdino", 54, 6, {flip = true, tint = {G = "r", g = "K", W = "Y"}}],
+  ["tree", "fern", 60, 32, 10],
+  ["tree", "fern", 74, 32, 10],
+  ["sprite", "nest", 14, 30, {scale = 3}],
+  ["sprite", "egg", 17, 25, {scale = 1}],
+  ["sprite", "egg", 24, 24, {scale = 1}],
+  ["sprite", "egg", 31, 25, {scale = 1}],
+  ["sprite", "amber", 22, 30, {when = "!has:amber !amber_home"}],
+]
+[[rooms.ridge.texts]]
+when = "has:amber"
+text = "The nest, every egg exactly where it was. In the cycads, the toothy mother cracks one eye, finds nothing to object to, and closes it."
+[[rooms.ridge.actions]]
+label = "Reach into nest"
+when = "!has:amber"
+say = "Your hand gets as far as the first egg. A yellow eye snaps open in the cycads. You find you have backed away. Not with hands."
+[[rooms.ridge.actions]]
+label = "Poke with stalk"
+when = "has:stalk !has:amber"
+say = "The stalk nudges the amber; it rolls towards an egg. You stop. It needs to lift the amber out, not shove it."
+[[rooms.ridge.actions]]
+label = "Dab the amber"
+when = "has:sticky !has:amber"
+do = ["take sticky", "give amber"]
+say = "Slowly. Slower. The resin kisses the amber, which lifts clean out over the eggs. The mother sighs in her sleep."
+[[rooms.ridge.actions]]
+label = "Back to the bank"
+go = "bank"
+
+[rooms.home]
+title = "Back by Dark"
+final = true
+text = "Warm amber, a hum, and the valley folds like a map. You stumble into the quarry at sunset holding a fern that should not exist. Not one for the paper."
+art = [
+  ["sky", "dusk", 30],
+  ["sun", 36, 23],
+  ["ground", "dirt", 30],
+  ["poly", "O", [0, 30, 0, 20, 16, 24, 26, 30]],
+  ["poly", "O", [56, 30, 70, 22, 79, 20, 79, 30]],
+  ["line", "W", 30, 36, 56, 36],
+  ["line", "o", 30, 34, 30, 40], ["line", "o", 56, 34, 56, 40],
+  ["sprite", "bones", 40, 40, {scale = 2}],
+  ["sprite", "hollis", 16, 30],
+  ["sprite", "amber", 26, 36],
+]

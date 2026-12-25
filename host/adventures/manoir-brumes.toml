@@ -1,0 +1,729 @@
+# Le Manoir des Brumes : une aventure pour grands (français).
+# Un notaire vient inventorier une succession. Les fantômes du manoir ont des
+# affaires en suspens : une lettre jamais postée, un duel jamais tranché, une
+# recette perdue, un nocturne sans fin. Les régler, puis signer l'inventaire.
+
+[meta]
+title = "Le Manoir des Brumes"
+lang = "fr"
+audience = "adults"
+start = "grille"
+cover = "grille"
+intro = "Maître, vous voici au Manoir des Brumes pour inventorier la succession. On dit ses habitants morts, mais pas partis: ils ont des affaires en suspens. Votre spécialité."
+counter = { label = "Fantômes", total = 4 }
+counter_messages = false
+walkthrough = [
+  "Ouvrir la sacoche", "Entrer", "Prendre lanterne", "item:registre",
+  "Cuisine", "Parler au chef", "Au vestibule",
+  "Bibliothèque", "Ouvrir l'herbier", "Au vestibule",
+  "Cuisine", "Potager", "Cueillir la sauge", "Vers la cuisine",
+  "Donner l'herbier", "Ouvrir la cave", "Descendre", "Prendre la burette", "Remonter",
+  "Au vestibule", "Grenier", "Ouvrir le coffre", "Le diapason", "Descendre",
+  "Galerie", "Parler aux jumeaux", "Salle de musique", "Écouter Odile", "Jouer un sol",
+  "Jouer un la", "Ouvrir le piano", "Vers la galerie", "Au vestibule",
+  "Salon", "Parler à la dame", "Ouvrir le tiroir", "Au vestibule",
+  "Sortir", "Graisser la fente", "Poster la lettre",
+  "Vers la chapelle", "Ouvrir la grille", "Prendre registre", "Vers la grille",
+  "Entrer", "Galerie", "Lire le registre", "Au vestibule",
+  "Cabinet du baron", "Parler au baron", "Signer l'acte",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+boite = ["AAAAAA", "AKKKKA", "AAAAAA", "AOAAAA", "AAAAOA", ".AAAA.", "..oo..", "..oo..", "..oo.."]
+secretaire = [
+  "..oooooooooo..", "..oOOOOOOOOo..", "..oOYOOOOYOo..", "..oooooooooo..", "oooooooooooooo",
+  "oOOOOOOOOOOOOo", "oOOOOOYOOOOOOo", "oooooooooooooo", "oO..........Oo", "oO..........Oo",
+  "oO..........Oo", "oo..........oo",
+]
+spectre = [
+  "..IIIIII..", ".IIIIIIII.", "IIIIIIIIII", "IIKIIIIKII", "IIIIIIIIII", "IIIIKKIIII",
+  "IIIIIIIIII", "IIIIIIIIII", "IIIIIIIIII", "II.III.III", "I...I...I.",
+]
+dame = [
+  "...WWWW...", "..WIIIIW..", ".WIIIIIIW.", ".WIKIIKIW.", ".WIIIIIIW.", ".WIIKKIIW.",
+  "..IIIIII..", ".IIIIIIII.", "IIIIIIIIII", "IIIIIIIIII", "IIIIIIIIII", "II.III.III",
+  "I...I...I.",
+]
+odile = [
+  "...YYYY...", "..YIIIIY..", ".YIIIIIIY.", ".YIKIIKIY.", ".YIIIIIIY.", ".YIIKKIIY.",
+  "..IIIIII..", ".IIIIIIII.", "IIIIIIIIII", "IIIIIIIIII", "IIIIIIIIII", "II.III.III",
+  "I...I...I.",
+]
+chef = [
+  "...WWWW...", "..WWWWWW..", "..WWWWWW..", "...WWWW...", "..IIIIII..", ".IIIIIIII.",
+  ".IKIIIIKI.", ".IIIIIIII.", ".IIIKKIII.", "IIIIIIIIII", "IIIIIIIIII", "II.III.III",
+  "I...I...I.",
+]
+baron = [
+  "...KKKK...", "...KKKK...", "...KKKK...", ".KKKKKKKK.", "..IIIIII..", ".IIIIIIII.",
+  ".IKIIIIKI.", ".IIIIIIII.", ".IIIKKIII.", "IIIKKKKIII", "IIIIIIIIII", "II.III.III",
+  "I...I...I.",
+]
+piano = [
+  "KKKKKKKKKK............", "KKKKKKKKKKKKKK........", "KKKKKKKKKKKKKKKKKK....",
+  "KKKKKKKKKKKKKKKKKKKKKK", "WKWKWWKWKWKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKKKKK",
+  ".K..................K.", ".K..................K.", ".K..................K.",
+  ".K..................K.",
+]
+boitemusique = ["OOOOOOOO", "OYYYYYYO", "oooooooo", "oOOOOOOo", "oOOYYOOo", "oooooooo"]
+burette = ["....A", "...A.", "AAAA.", "AYYA.", "AYYA.", "AAAA."]
+tourte = ["..OOOOOO..", ".OYOYOYOO.", "OOOOOOOOOO", ".AAAAAAAA."]
+pot = ["..AAAAAA..", ".AKKKKKKA.", "AAAAAAAAAA", "AAAAAAAAAA", ".AAAAAAAA."]
+mannequin = ["..PP..", "..PP..", "RRRRRR", ".RRRR.", ".RRRR.", "..RR..", "..o...", "..o...", ".ooo.."]
+
+# ---------------------------------------------------------------- icons
+[icons]
+sauge = [
+  "............", ".....AA.....", "....AIIA....", "..AA.AA.AA..", ".AIIA..AIIA.",
+  "..AA.gg.AA..", ".....gg.....", "....AggA....", ".....gg.....", ".....gg.....",
+]
+lettre = [
+  "............", ".WWWWWWWWWW.", ".WIWWWWWWIW.", ".WWIWWWWIWW.", ".WWWIWWIWWW.",
+  ".WWWWRRWWWW.", ".WWWWRRWWWW.", ".WWWWWWWWWW.", ".WWWWWWWWWW.", "............",
+]
+burette = [
+  "........A...", ".......A....", "......A.....", "..AAAAA.....", ".AYYYYYA....",
+  ".AYYYYYA....", ".AYYYYYA....", ".AYYYYYA....", ".AAAAAAA....", "............",
+]
+grossecle = [
+  "............", "............", "..AAA.......", ".A...A......", ".A...AAAAAAA",
+  ".A...A...A.A", "..AAA....A.A", "............", "............", "............",
+]
+petitecle = [
+  "............", "............", "............", "....YY......", "...Y..YYYYY.",
+  "....YY..Y.Y.", "............", "............", "............", "............",
+]
+paroisse = [
+  "............", "..oooooooo..", "..oOOOOOOo..", "..oOYYYYOo..", "..oOOOOOOo..",
+  "..oOOYYOOo..", "..oOOOOOOo..", "..oOOOOOOo..", "..oooooooo..", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.registre]
+icon = "book"
+text = "Votre registre d'inventaire, relié de cuir noir. Touchez-le pour relire vos notes."
+[[items.registre.use]]
+do = ["hint"]
+say = "Vous relisez vos notes."
+
+[items.lanterne]
+icon = "lantern"
+text = "Une lanterne de fer, mèche courte mais vaillante. De quoi y voir clair là où il fait noir."
+
+[items.recette]
+icon = "leaf"
+text = "Une page d'herbier: une feuille grise et veloutée, pressée, et l'étiquette «Salvia: la tourte de Barnabé». Salvia, c'est la sauge."
+
+[items.sauge]
+icon = "sauge"
+text = "Un brin de sauge grise et veloutée. Salvia: celle qui sauve, et qui rend sage."
+
+[items.cle_cave]
+icon = "key"
+text = "La clé de la cave, confiée par Barnabé. La porte est dans la cuisine."
+
+[items.burette]
+icon = "burette"
+text = "Une burette d'huile. Remède souverain contre la rouille et les gonds qui gémissent."
+
+[items.cle_chapelle]
+icon = "grossecle"
+text = "Une grosse clé de fer, étiquetée «Chapelle». La chapelle est dans le parc, près de la grille."
+
+[items.registre_paroisse]
+icon = "paroisse"
+text = "Le registre paroissial. Le curé y notait les naissances, et même l'heure exacte."
+
+[items.petite_cle]
+icon = "petitecle"
+text = "Une petite clé dorée, trouvée dans le piano d'Odile. Elle irait à une serrure de meuble."
+
+[items.lettre]
+icon = "lettre"
+text = "Une lettre jaunie, scellée de cire rouge: «Pour Armand». Elle attend la poste depuis longtemps."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!has:lanterne"
+text = "«Prendre la lanterne du vestibule. Un notaire ne signe rien dans le noir.»"
+[[hints]]
+when = "!tourte_done !visited:cuisine"
+text = "«Commencer par la cuisine: on y apprend toujours tout.»"
+[[hints]]
+when = "!tourte_done !has:recette"
+text = "«La troisième herbe est pressée dans l'herbier de Madame. La bibliothèque.»"
+[[hints]]
+when = "!tourte_done !has:sauge"
+text = "«Salvia, c'est la sauge. Le potager est derrière la cuisine.»"
+[[hints]]
+when = "!tourte_done"
+text = "«Porter la page d'herbier et la sauge à Barnabé, dans la cuisine.»"
+[[hints]]
+when = "!cave_open"
+text = "«Ouvrir la cave avec la clé de Barnabé. La porte est dans la cuisine.»"
+[[hints]]
+when = "!got_cle_ch !odile_done"
+text = "«Le grenier n'est pas inventorié: un coffre, une boîte de luthier.»"
+[[hints]]
+when = "!odile_done !odile_ear"
+text = "«Salle de musique, après la galerie: écouter la pianiste.»"
+[[hints]]
+when = "!odile_done"
+text = "«Le diapason du grenier donne la note où tout l'orchestre s'accorde: le la.»"
+[[hints]]
+when = "!got_petite"
+text = "«Odile est en paix: son piano doit s'ouvrir, maintenant.»"
+[[hints]]
+when = "!drawer_open"
+text = "«La petite clé dorée: le tiroir secret du secrétaire, au salon.»"
+[[hints]]
+when = "!box_oiled !has:burette"
+text = "«La boîte aux lettres de la grille est rouillée. Il y a une burette d'huile à la cave.»"
+[[hints]]
+when = "!box_oiled"
+text = "«Graisser la boîte aux lettres, à la grille.»"
+[[hints]]
+when = "!aurelie_done"
+text = "«Poster la lettre d'Aurélie, à la grille.»"
+[[hints]]
+when = "!duel_done !got_regpar"
+text = "«Le curé notait les naissances. Sa chapelle est dans le parc, près de la grille.»"
+[[hints]]
+when = "!duel_done"
+text = "«Lire le registre paroissial aux jumeaux, dans la galerie.»"
+[[hints]]
+text = "«Quatre affaires réglées. Le baron attend dans son cabinet, au vestibule.»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.grille]
+title = "La grille"
+text = "Le manoir se dresse dans la brume. La grille grince, ouverte. Contre un pilier, une boîte aux lettres rouillée; au fond du parc, une chapelle."
+art = [
+  ["sky", "dusk", 34],
+  ["moon", 64, 4],
+  ["rect", "K", 22, 14, 58, 34],
+  ["rect", "K", 18, 8, 26, 34], ["poly", "K", [17, 8, 22, 1, 27, 8]],
+  ["rect", "K", 54, 8, 62, 34], ["poly", "K", [53, 8, 58, 1, 63, 8]],
+  ["poly", "K", [22, 14, 40, 6, 58, 14]],
+  ["rect", "Y", 30, 19, 32, 22], ["rect", "Y", 21, 14, 23, 17],
+  ["rect", "Y", 47, 19, 49, 22, {when = "!aurelie_done"}],
+  ["ground", "grass", 34],
+  ["rect", "I", 0, 32, 79, 35],
+  ["poly", "O", [34, 49, 46, 49, 42, 35, 38, 35]],
+  ["line", "W", 2, 38, 28, 38], ["line", "W", 50, 41, 78, 41],
+  ["rect", "A", 8, 20, 12, 46], ["rect", "A", 66, 20, 70, 46],
+  ["line", "K", 15, 24, 15, 46], ["line", "K", 18, 25, 18, 46], ["line", "K", 21, 26, 21, 46],
+  ["line", "K", 13, 28, 22, 28],
+  ["line", "K", 57, 26, 57, 46], ["line", "K", 60, 25, 60, 46], ["line", "K", 63, 24, 63, 46],
+  ["line", "K", 56, 28, 65, 28],
+  ["sprite", "boite", 72, 32],
+]
+[[rooms.grille.texts]]
+when = "aurelie_done"
+text = "Le manoir se dresse dans la brume. La boîte aux lettres, graissée, a l'air presque fière. Au fond du parc, la chapelle."
+[[rooms.grille.extras]]
+when = "!got_reg"
+text = " Votre sacoche pèse au bras."
+[[rooms.grille.actions]]
+label = "Ouvrir la sacoche"
+when = "!got_reg"
+do = ["give registre", "set got_reg"]
+say = "Votre registre d'inventaire, relié de cuir noir. Touchez-le dans vos affaires pour relire vos notes en cas de doute."
+[[rooms.grille.actions]]
+label = "Examiner la boîte"
+when = "!box_oiled"
+say = "Une boîte aux lettres de fonte, la fente soudée par la rouille. Quelques gouttes d'huile feraient des miracles."
+[[rooms.grille.actions]]
+label = "Graisser la fente"
+when = "has:burette !box_oiled"
+do = ["take burette", "set box_oiled"]
+say = "Quelques gouttes, un grincement de vieille porte, et la fente bâille enfin. Prête à recevoir le courrier en retard."
+[[rooms.grille.actions]]
+label = "Poster la lettre"
+when = "box_oiled has:lettre"
+do = ["take lettre", "set aurelie_done", "found"]
+say = "La lettre glisse et tombe. Là-haut, la fenêtre du salon s'éclaire d'un sourire, puis s'éteint. Aurélie est partie la porter."
+[[rooms.grille.actions]]
+label = "Entrer"
+go = "vestibule"
+[[rooms.grille.actions]]
+label = "Vers la chapelle"
+go = "chapelle"
+
+[rooms.vestibule]
+title = "Le vestibule"
+text = "Un grand escalier, des tableaux voilés, un lustre qui tinte sans vent. Au fond, la porte close du cabinet du baron."
+art = [
+  ["room", "stone", "stone", 36],
+  ["poly", "o", [48, 37, 79, 8, 79, 37]],
+  ["line", "O", 52, 33, 79, 33], ["line", "O", 57, 28, 79, 28], ["line", "O", 62, 23, 79, 23],
+  ["line", "O", 67, 18, 79, 18], ["line", "O", 72, 13, 79, 13],
+  ["line", "W", 48, 36, 79, 7],
+  ["door", 4, 14, 12, 22, "r"],
+  ["rect", "Y", 9, 10, 11, 12],
+  ["line", "A", 30, 0, 30, 4],
+  ["rect", "Y", 24, 4, 36, 6], ["dot", "F", 24, 3], ["dot", "F", 30, 3], ["dot", "F", 36, 3],
+  ["rect", "o", 22, 28, 40, 30], ["line", "o", 23, 30, 23, 36], ["line", "o", 39, 30, 39, 36],
+  ["sprite", "lamp", 29, 22, {when = "!has:lanterne"}],
+  ["rect", "W", 40, 10, 46, 20], ["box", "Y", 40, 10, 46, 20],
+]
+[[rooms.vestibule.extras]]
+when = "!has:lanterne"
+text = " Sur la console, une lanterne attend."
+[[rooms.vestibule.actions]]
+label = "Prendre lanterne"
+when = "!has:lanterne"
+do = ["give lanterne"]
+say = "Vous prenez la lanterne. La mèche s'allume d'elle-même, ce que vous décidez de trouver pratique plutôt qu'inquiétant."
+[[rooms.vestibule.actions]]
+label = "Salon"
+go = "salon"
+[[rooms.vestibule.actions]]
+label = "Bibliothèque"
+go = "bibliotheque"
+[[rooms.vestibule.actions]]
+label = "Cuisine"
+go = "cuisine"
+[[rooms.vestibule.actions]]
+label = "Galerie"
+go = "galerie"
+[[rooms.vestibule.actions]]
+label = "Grenier"
+go = "grenier"
+[[rooms.vestibule.actions]]
+label = "Cabinet du baron"
+when = "count>=4"
+go = "cabinet"
+[[rooms.vestibule.actions]]
+label = "Cabinet du baron"
+when = "count<4"
+say = "La porte ne bouge pas. Une voix grave, derrière: «Les affaires de la maison d'abord, maître. Vous me trouverez ensuite.»"
+[[rooms.vestibule.actions]]
+label = "Sortir"
+go = "grille"
+
+[rooms.salon]
+title = "Le salon bleu"
+text = "Un salon d'un bleu fané. Près du secrétaire, une dame translucide relit un pli qu'elle n'a jamais posté. Elle soupire comme on respire."
+art = [
+  ["rect", "B", 0, 0, 79, 36],
+  ["line", "N", 0, 6, 79, 6],
+  ["rect", "r", 0, 37, 79, 49],
+  ["line", "R", 0, 40, 79, 40],
+  ["window", 6, 10, 14, 18],
+  ["rect", "Y", 26, 10, 36, 22], ["rect", "N", 28, 12, 34, 20], ["ellipse", "P", 29, 13, 33, 17],
+  ["sprite", "secretaire", 40, 25],
+  ["sprite", "dame", 56, 10, {scale = 2, when = "!aurelie_done"}],
+  ["rect", "W", 44, 23, 48, 24, {when = "!aurelie_done"}],
+  ["dot", "R", 46, 23, {when = "aurelie_done"}], ["dot", "G", 46, 24, {when = "aurelie_done"}],
+  ["rect", "o", 64, 30, 76, 36, {when = "aurelie_done"}],
+]
+[[rooms.salon.texts]]
+when = "aurelie_done"
+text = "Le salon est paisible. Sur le secrétaire, une rose séchée a pris la place de la dame. Elle est partie, sa lettre aussi."
+[[rooms.salon.actions]]
+label = "Parler à la dame"
+when = "!drawer_open"
+say = "«Aurélie. J'ai écrit à Armand, mon lieutenant, sans jamais oser poster. La lettre est sous clé, et la clé, Odile la garde dans son piano.»"
+[[rooms.salon.actions]]
+label = "Parler à la dame"
+when = "drawer_open !aurelie_done"
+say = "«Il est trop tard pour qu'il la lise, je sais. Mais une lettre doit partir. C'est la seule chose que j'aie apprise en mourant.»"
+[[rooms.salon.actions]]
+label = "Ouvrir le tiroir"
+when = "has:petite_cle"
+do = ["take petite_cle", "give lettre", "set drawer_open"]
+say = "La petite clé tourne. Dans le tiroir, une lettre jaunie: «Pour Armand». Aurélie murmure: «La boîte de la grille... je vous en prie.»"
+[[rooms.salon.actions]]
+label = "Ouvrir le tiroir"
+when = "!drawer_open !has:petite_cle"
+say = "Un tiroir secret, si secret qu'il a une serrure dorée minuscule. Fermé à clé, naturellement."
+[[rooms.salon.actions]]
+label = "Au vestibule"
+go = "vestibule"
+
+[rooms.bibliotheque]
+title = "La bibliothèque"
+text = "Des milliers de livres, une odeur de cuir. Sur un pupitre, un gros herbier relié de vert. Plus loin, le droit des successions, qui vous rassure."
+art = [
+  ["room", "wood", "wood", 38],
+  ["rect", "o", 2, 2, 76, 36],
+  ["rect", "K", 3, 3, 75, 11], ["rect", "K", 3, 14, 75, 23], ["rect", "K", 3, 26, 75, 35],
+  ["rect", "B", 4, 6, 4, 11], ["rect", "R", 6, 5, 7, 11], ["rect", "R", 9, 6, 10, 11], ["rect", "g", 11, 4, 12, 11], ["rect", "B", 13, 4, 14, 11], ["rect", "r", 15, 5, 17, 11],
+  ["rect", "Y", 19, 5, 20, 11], ["rect", "A", 21, 6, 23, 11], ["rect", "G", 25, 4, 26, 11], ["rect", "r", 27, 5, 29, 11], ["rect", "B", 31, 4, 33, 11], ["rect", "F", 34, 6, 36, 11],
+  ["rect", "g", 38, 4, 40, 11], ["rect", "R", 41, 5, 42, 11], ["rect", "A", 44, 4, 46, 11], ["rect", "B", 47, 6, 48, 11], ["rect", "r", 50, 5, 52, 11], ["rect", "Y", 53, 4, 54, 11],
+  ["rect", "G", 56, 5, 57, 11], ["rect", "R", 58, 4, 60, 11], ["rect", "g", 62, 6, 63, 11], ["rect", "B", 64, 4, 66, 11], ["rect", "A", 68, 5, 69, 11], ["rect", "r", 71, 4, 73, 11],
+  ["rect", "R", 4, 16, 6, 23], ["rect", "g", 7, 15, 8, 23], ["rect", "B", 10, 17, 12, 23], ["rect", "Y", 13, 15, 14, 23], ["rect", "r", 16, 16, 17, 23], ["rect", "A", 19, 15, 21, 23],
+  ["rect", "G", 22, 17, 23, 23], ["rect", "B", 25, 15, 27, 23], ["rect", "R", 28, 16, 29, 23], ["rect", "F", 31, 15, 32, 23], ["rect", "g", 33, 16, 35, 23], ["rect", "r", 37, 17, 38, 23],
+  ["rect", "B", 40, 15, 41, 23], ["rect", "A", 43, 16, 45, 23], ["rect", "R", 46, 15, 47, 23], ["rect", "Y", 49, 17, 51, 23], ["rect", "g", 52, 15, 53, 23], ["rect", "B", 55, 16, 57, 23],
+  ["rect", "r", 58, 15, 59, 23], ["rect", "G", 61, 17, 63, 23], ["rect", "A", 64, 15, 65, 23], ["rect", "R", 67, 16, 68, 23], ["rect", "B", 70, 15, 72, 23],
+  ["rect", "g", 4, 28, 5, 35], ["rect", "R", 7, 27, 9, 35], ["rect", "B", 10, 29, 11, 35], ["rect", "A", 13, 27, 15, 35], ["rect", "r", 16, 28, 17, 35], ["rect", "Y", 19, 27, 20, 35],
+  ["rect", "G", 22, 29, 24, 35], ["rect", "B", 25, 27, 26, 35], ["rect", "R", 28, 28, 30, 35], ["rect", "g", 31, 27, 32, 35], ["rect", "A", 34, 29, 35, 35], ["rect", "r", 37, 27, 39, 35],
+  ["rect", "B", 40, 28, 41, 35], ["rect", "F", 43, 27, 45, 35], ["rect", "R", 46, 29, 47, 35], ["rect", "g", 49, 27, 51, 35], ["rect", "Y", 52, 28, 53, 35], ["rect", "B", 55, 27, 56, 35],
+  ["rect", "A", 58, 29, 60, 35], ["rect", "r", 61, 27, 62, 35], ["rect", "G", 64, 28, 66, 35], ["rect", "R", 67, 27, 68, 35], ["rect", "B", 70, 29, 72, 35],
+  ["line", "o", 22, 40, 22, 47], ["poly", "o", [16, 40, 28, 40, 26, 37, 18, 37]], ["rect", "g", 17, 35, 27, 38], ["rect", "W", 21, 35, 23, 37, {when = "!got_recette"}],
+  ["line", "O", 60, 2, 66, 49], ["line", "O", 66, 2, 72, 49],
+  ["line", "O", 61, 12, 67, 12], ["line", "O", 63, 24, 69, 24], ["line", "O", 64, 36, 70, 36],
+]
+[[rooms.bibliotheque.actions]]
+label = "Ouvrir l'herbier"
+when = "!got_recette"
+do = ["give recette", "set got_recette"]
+say = "Des fleurs pressées, des étiquettes fines. L'une dit: «Salvia: la tourte de Barnabé.» Une feuille grise, veloutée. Vous détachez la page."
+[[rooms.bibliotheque.actions]]
+label = "Ouvrir l'herbier"
+when = "got_recette"
+say = "Pensées, myosotis, immortelles. Madame avait le goût des fleurs qui ont un sens. Vous refermez doucement."
+[[rooms.bibliotheque.actions]]
+label = "Droit civil"
+say = "«Traité des successions», tome IV. Vous l'avez lu trois fois. Si le manoir a un bibliothécaire fantôme, il vous respecte."
+[[rooms.bibliotheque.actions]]
+label = "Au vestibule"
+go = "vestibule"
+
+[rooms.cuisine]
+title = "La cuisine"
+text = "Une cuisine immense et froide. Devant le fourneau éteint, un spectre en toque pétrit le vide, l'air désespéré. Une porte basse mène à la cave."
+art = [
+  ["room", "stone", "stone", 36],
+  ["rect", "K", 6, 20, 28, 36], ["rect", "A", 5, 18, 29, 20],
+  ["rect", "K", 12, 27, 22, 34], ["rect", "o", 12, 27, 22, 34, {when = "!tourte_done"}],
+  ["rect", "F", 13, 29, 21, 34, {when = "tourte_done"}], ["rect", "Y", 15, 31, 19, 34, {when = "tourte_done"}],
+  ["sprite", "pot", 12, 13],
+  ["line", "A", 34, 2, 58, 2], ["ellipse", "A", 36, 4, 42, 8], ["ellipse", "F", 46, 4, 52, 8],
+  ["line", "A", 39, 2, 39, 4], ["line", "A", 49, 2, 49, 4],
+  ["sprite", "chef", 29, 10, {scale = 2, when = "!tourte_done"}],
+  ["rect", "O", 51, 30, 64, 32], ["line", "o", 52, 32, 52, 36], ["line", "o", 63, 32, 63, 36],
+  ["sprite", "tourte", 53, 26, {when = "tourte_done"}],
+  ["door", 66, 18, 11, 18, "o"],
+  ["rect", "K", 67, 19, 76, 36, {when = "cave_open"}],
+]
+[[rooms.cuisine.texts]]
+when = "tourte_done"
+text = "Le fourneau rougeoie encore. Une odeur de tourte flotte, chaude et dorée: Barnabé s'en est allé content. Une porte basse mène à la cave."
+[[rooms.cuisine.actions]]
+label = "Parler au chef"
+when = "!tourte_done"
+say = "«Barnabé, pour vous servir. Ma tourte aux trois herbes! Thym, laurier... et la troisième? Madame l'avait pressée dans son herbier.»"
+[[rooms.cuisine.actions]]
+label = "Donner l'herbier"
+when = "has:recette has:sauge"
+do = ["take recette", "take sauge", "set tourte_done", "found", "give cle_cave"]
+say = "«Salvia! La sauge, bien sûr!» Il enfourne, la maison embaume. Il vous tend une clé: «La cave. Je n'en aurai plus besoin.» Et il s'efface."
+[[rooms.cuisine.actions]]
+label = "Donner la sauge"
+when = "has:sauge !has:recette"
+say = "«De la sauge? Peut-être... Mais sans la page de Madame, je n'ose pas. On ne rate pas sa dernière tourte.»"
+[[rooms.cuisine.actions]]
+label = "Donner l'herbier"
+when = "has:recette !has:sauge"
+say = "Barnabé lit, et gémit: «Salvia! La sauge! Mais il me la faut fraîche, du potager, et je ne peux pas sortir.»"
+[[rooms.cuisine.actions]]
+label = "Ouvrir la cave"
+when = "has:cle_cave"
+do = ["take cle_cave", "set cave_open"]
+say = "La serrure cède dans un soupir. Un escalier plonge dans un noir d'encre."
+[[rooms.cuisine.actions]]
+label = "Ouvrir la cave"
+when = "!cave_open !has:cle_cave"
+say = "Fermée à clé. Le cuisinier jette un regard coupable vers la porte, puis se remet à pétrir."
+[[rooms.cuisine.actions]]
+label = "Descendre"
+when = "cave_open"
+go = "cave"
+[[rooms.cuisine.actions]]
+label = "Potager"
+go = "potager"
+[[rooms.cuisine.actions]]
+label = "Au vestibule"
+go = "vestibule"
+
+[rooms.potager]
+title = "Le potager"
+text = "Un potager envahi, sous la brume. Thym, menthe, persil et sauge poussent pêle-mêle autour d'un cadran solaire sans soleil."
+art = [
+  ["sky", "day", 22],
+  ["rect", "I", 0, 14, 79, 22],
+  ["house", 4, 8, 22, 14, "A", "K"],
+  ["ground", "dirt", 22],
+  ["line", "o", 0, 30, 79, 30], ["line", "o", 0, 40, 79, 40],
+  ["dot", "G", 4, 27], ["dot", "G", 6, 26], ["dot", "G", 8, 27], ["dot", "G", 10, 26], ["dot", "G", 12, 27],
+  ["ellipse", "g", 52, 24, 58, 29], ["ellipse", "G", 62, 24, 68, 29], ["ellipse", "g", 72, 24, 78, 29],
+  ["ellipse", "A", 4, 34, 10, 39], ["ellipse", "A", 14, 34, 20, 39], ["ellipse", "G", 56, 35, 62, 39],
+  ["ellipse", "g", 66, 34, 72, 39], ["ellipse", "A", 22, 43, 28, 48], ["ellipse", "G", 54, 43, 60, 48],
+  ["rect", "A", 37, 26, 41, 44], ["ellipse", "W", 32, 22, 46, 28], ["line", "K", 39, 25, 44, 23],
+  ["rect", "W", 0, 20, 79, 21],
+]
+[[rooms.potager.actions]]
+label = "Cueillir du thym"
+say = "Barnabé a déjà du thym: des bottes entières pendent dans sa cuisine. Inutile d'en rajouter."
+[[rooms.potager.actions]]
+label = "Cueillir la menthe"
+say = "La menthe sent bon, mais sa feuille est verte et luisante. Rien de gris ni de velouté. Vous la laissez."
+[[rooms.potager.actions]]
+label = "Cueillir le persil"
+say = "Le persil se met partout, c'est sa nature. Pas dans cette tourte."
+[[rooms.potager.actions]]
+label = "Cueillir la sauge"
+when = "!has:sauge !tourte_done"
+do = ["give sauge"]
+say = "Vous cueillez un brin de sauge grise et veloutée. Salvia, «celle qui sauve», disaient les anciens."
+[[rooms.potager.actions]]
+label = "Lire le cadran"
+say = "Gravé dans la pierre: «Toutes blessent, la dernière tue.» Vous décidez que ce n'est pas une remarque sur les notaires."
+[[rooms.potager.actions]]
+label = "Vers la cuisine"
+go = "cuisine"
+
+[rooms.cave]
+title = "La cave"
+text = "Noir complet. Quelque chose goutte, quelque part. Sans lumière, impossible d'inventorier quoi que ce soit."
+art = [
+  ["fill", "K"],
+  ["dot", "Y", 30, 22, {when = "!has:lanterne"}], ["dot", "Y", 34, 22, {when = "!has:lanterne"}],
+  ["room", "stone", "dirt", 38, {when = "has:lanterne"}],
+  ["web", 0, 0, {when = "has:lanterne"}],
+  ["rect", "o", 44, 6, 78, 36, {when = "has:lanterne"}],
+  ["line", "O", 44, 14, 78, 14, {when = "has:lanterne"}], ["line", "O", 44, 24, 78, 24, {when = "has:lanterne"}],
+  ["line", "g", 46, 10, 76, 10, {when = "has:lanterne"}], ["line", "g", 46, 20, 76, 20, {when = "has:lanterne"}],
+  ["line", "r", 46, 30, 76, 30, {when = "has:lanterne"}],
+  ["sprite", "barrel", 6, 31, {when = "has:lanterne"}], ["sprite", "barrel", 13, 31, {when = "has:lanterne"}],
+  ["sprite", "barrel", 9, 24, {when = "has:lanterne"}],
+  ["rect", "O", 24, 26, 38, 28, {when = "has:lanterne"}],
+  ["sprite", "burette", 27, 15, {scale = 2, when = "has:lanterne !has:burette !box_oiled"}],
+  ["sprite", "lamp", 32, 40, {when = "has:lanterne"}],
+]
+[[rooms.cave.texts]]
+when = "has:lanterne"
+text = "Des bouteilles centenaires, des tonneaux, des toiles d'araignée en dentelle. La lanterne fait danser les ombres sur une étagère."
+[[rooms.cave.extras]]
+when = "has:lanterne !has:burette !box_oiled"
+text = " Sur l'étagère, une burette d'huile."
+[[rooms.cave.actions]]
+label = "Prendre la burette"
+when = "has:lanterne !has:burette !box_oiled"
+do = ["give burette"]
+say = "Vous prenez la burette. Elle est pleine: Barnabé huilait tout, sauf manifestement la boîte aux lettres."
+[[rooms.cave.actions]]
+label = "Tâtonner"
+when = "!has:lanterne"
+say = "Vos doigts rencontrent une toile d'araignée, puis quelque chose qui rencontre vos doigts. Il faut une lanterne."
+[[rooms.cave.actions]]
+label = "Compter bouteilles"
+when = "has:lanterne"
+say = "Cent douze bouteilles, dont une de 1789 qui vous regarde de travers. Vous notez: «cave, bon état, un peu révolutionnaire»."
+[[rooms.cave.actions]]
+label = "Remonter"
+go = "cuisine"
+
+[rooms.galerie]
+title = "La galerie"
+text = "Une longue galerie de portraits. Au milieu, deux spectres identiques croisent le fer depuis deux siècles, sans jamais se toucher."
+art = [
+  ["room", "wood", "carpet", 38],
+  ["rect", "Y", 2, 4, 14, 20], ["rect", "N", 4, 6, 12, 18], ["ellipse", "P", 6, 8, 10, 13], ["rect", "r", 5, 14, 11, 18],
+  ["rect", "Y", 64, 4, 76, 20], ["rect", "N", 66, 6, 74, 18], ["ellipse", "P", 68, 8, 72, 13], ["rect", "g", 67, 14, 73, 18],
+  ["rect", "Y", 26, 2, 52, 14], ["rect", "N", 28, 4, 50, 12],
+  ["ellipse", "P", 32, 5, 36, 9], ["ellipse", "P", 42, 5, 46, 9],
+  ["rect", "A", 31, 9, 37, 12], ["rect", "A", 41, 9, 47, 12],
+  ["rect", "A", 37, 7, 41, 9, {when = "duel_done"}],
+  ["sprite", "spectre", 14, 16, {scale = 2, when = "!duel_done"}],
+  ["sprite", "spectre", 46, 16, {scale = 2, flip = true, when = "!duel_done"}],
+  ["line", "W", 33, 30, 47, 18, {when = "!duel_done"}], ["line", "W", 47, 30, 33, 18, {when = "!duel_done"}],
+  ["line", "Y", 32, 29, 34, 31, {when = "!duel_done"}], ["line", "Y", 46, 31, 48, 29, {when = "!duel_done"}],
+  ["line", "W", 24, 26, 54, 26, {when = "duel_done"}], ["rect", "Y", 52, 24, 53, 28, {when = "duel_done"}],
+  ["door", 68, 24, 10, 14, "o"],
+]
+[[rooms.galerie.texts]]
+when = "duel_done"
+text = "Une longue galerie de portraits. Sur celui des jumeaux, ils se tiennent désormais par l'épaule. L'épée de famille repose au mur."
+[[rooms.galerie.actions]]
+label = "Parler aux jumeaux"
+when = "!duel_done"
+say = "«Je suis l'aîné, Gontran!» «Non, moi, Gaspard!» Père léguait l'épée à l'aîné. «Seul le curé savait l'heure. Il l'a écrite quelque part.»"
+[[rooms.galerie.actions]]
+label = "Lire le registre"
+when = "has:registre_paroisse"
+do = ["take registre_paroisse", "set duel_done", "found"]
+say = "«Gontran: minuit moins cinq. Gaspard: minuit cinq.» Silence. «Dix minutes?» Ils éclatent de rire, rengainent, et s'effacent bras dessus."
+[[rooms.galerie.actions]]
+label = "Salle de musique"
+go = "musique"
+[[rooms.galerie.actions]]
+label = "Au vestibule"
+go = "vestibule"
+
+[rooms.musique]
+title = "Salle de musique"
+text = "Un piano à queue, des partitions éparses. Une jeune femme pâle y joue la même phrase, encore et encore, et s'arrête toujours avant la fin."
+art = [
+  ["room", "wood", "wood", 36],
+  ["window", 58, 6, 14, 18],
+  ["moon", 62, 9],
+  ["sprite", "odile", 1, 10, {scale = 2, when = "!odile_done"}],
+  ["sprite", "piano", 22, 26],
+  ["line", "K", 24, 26, 34, 14, {when = "odile_done"}], ["line", "K", 34, 14, 42, 28, {when = "odile_done"}],
+  ["sprite", "candle", 36, 18, {when = "!odile_done"}],
+  ["rect", "W", 50, 28, 56, 29], ["rect", "W", 4, 40, 10, 41], ["rect", "W", 60, 42, 67, 43],
+  ["line", "Y", 48, 8, 48, 14, {when = "odile_done"}], ["rect", "Y", 46, 13, 47, 14, {when = "odile_done"}],
+  ["line", "Y", 52, 4, 52, 10, {when = "odile_done"}], ["rect", "Y", 50, 9, 51, 10, {when = "odile_done"}],
+  ["line", "Y", 30, 6, 30, 12, {when = "odile_ear"}], ["rect", "Y", 28, 11, 29, 12, {when = "odile_ear"}],
+]
+[[rooms.musique.texts]]
+when = "odile_done"
+text = "Le piano se tait, couvercle grand ouvert. La dernière note semble flotter encore dans la pièce, comme un parfum."
+[[rooms.musique.actions]]
+label = "Écouter Odile"
+when = "!odile_done !odile_ear"
+do = ["set odile_ear"]
+say = "«Odile. Mon nocturne n'a pas de fin: il lui manque la dernière note. Je l'ai cherchée toute ma vie. Et un peu après.» Elle attend."
+[[rooms.musique.actions]]
+label = "Jouer un do"
+when = "odile_ear"
+say = "Do. Odile grimace poliment. «Trop sage. On dirait une fin de cantique.»"
+[[rooms.musique.actions]]
+label = "Jouer un mi"
+when = "odile_ear"
+say = "Mi. «Non... c'est triste, et moi je voulais finir en beauté.»"
+[[rooms.musique.actions]]
+label = "Jouer un sol"
+when = "odile_ear"
+say = "Sol. Odile secoue la tête: «Presque, mais non. Celle qu'il me faut, tout l'orchestre s'y accorde.»"
+[[rooms.musique.actions]]
+label = "Jouer un la"
+when = "odile_ear"
+do = ["clear odile_ear", "set odile_done", "found"]
+say = "La. Odile ferme les yeux, rejoue sa phrase, et elle s'achève enfin. «Merci.» Elle s'efface, et le couvercle du piano s'ouvre."
+[[rooms.musique.actions]]
+label = "Ouvrir le piano"
+when = "odile_done !got_petite"
+do = ["give petite_cle", "set got_petite"]
+say = "Coincée entre deux cordes, une petite clé dorée. Celle qu'Odile gardait pour une amie, sans doute."
+[[rooms.musique.actions]]
+label = "Ouvrir le piano"
+when = "!odile_done"
+say = "Le couvercle se rabat d'un coup sec. Odile ne laisse personne toucher à son piano. Pas tant qu'elle n'a pas fini."
+[[rooms.musique.actions]]
+label = "Vers la galerie"
+go = "galerie"
+
+[rooms.grenier]
+title = "Le grenier"
+text = "Malles, mannequins et poussière dorée sous la lucarne. Un vieux coffre et une boîte de luthier attendent d'être inventoriés."
+art = [
+  ["room", "wood", "wood", 38],
+  ["poly", "K", [0, 0, 32, 0, 0, 30]],
+  ["poly", "K", [48, 0, 79, 0, 79, 30]],
+  ["rect", "S", 34, 1, 46, 7], ["line", "o", 40, 1, 40, 7],
+  ["dot", "W", 38, 14], ["dot", "W", 42, 20], ["dot", "W", 36, 26], ["dot", "W", 44, 11],
+  ["web", 0, 0],
+  ["sprite", "chest", 8, 32, {when = "!got_cle_ch"}],
+  ["sprite", "chest_open", 8, 32, {when = "got_cle_ch"}],
+  ["sprite", "mannequin", 24, 20, {scale = 2}],
+  ["sprite", "boitemusique", 54, 34],
+  ["rect", "O", 62, 30, 76, 38], ["line", "o", 62, 33, 76, 33],
+]
+[[rooms.grenier.actions]]
+label = "Ouvrir le coffre"
+when = "!got_cle_ch"
+do = ["give cle_chapelle", "set got_cle_ch"]
+say = "Sous des dentelles et un faire-part jauni, une grosse clé de fer, étiquetée: «Chapelle». Vous l'inscrivez, puis l'emportez."
+[[rooms.grenier.actions]]
+label = "Ouvrir le coffre"
+when = "got_cle_ch"
+say = "Des dentelles, un faire-part de mariage jamais envoyé. Décidément, dans cette maison, le courrier souffre."
+[[rooms.grenier.actions]]
+label = "Le diapason"
+say = "Dans la boîte de luthier, un diapason gravé «La 435». Vous le frappez: une note pure, celle où tout l'orchestre s'accorde."
+[[rooms.grenier.actions]]
+label = "Descendre"
+go = "vestibule"
+
+[rooms.chapelle]
+title = "La chapelle"
+text = "Une petite chapelle au fond du parc, grille close. Entre les barreaux, on devine un lutrin et un gros registre."
+art = [
+  ["sky", "dusk", 36],
+  ["ground", "grass", 36],
+  ["rect", "I", 0, 34, 79, 37],
+  ["rect", "A", 26, 16, 54, 42],
+  ["poly", "r", [23, 16, 40, 4, 57, 16]],
+  ["line", "W", 40, 0, 40, 5], ["line", "W", 38, 2, 42, 2],
+  ["ellipse", "B", 36, 18, 44, 26], ["line", "Y", 40, 18, 40, 26], ["line", "Y", 36, 22, 44, 22],
+  ["rect", "K", 35, 29, 45, 42],
+  ["rect", "Y", 37, 31, 43, 42, {when = "chapelle_open"}],
+  ["line", "A", 37, 29, 37, 42, {when = "!chapelle_open"}], ["line", "A", 40, 29, 40, 42, {when = "!chapelle_open"}],
+  ["line", "A", 43, 29, 43, 42, {when = "!chapelle_open"}],
+  ["tree", "dead", 12, 40, 22], ["tree", "dead", 68, 40, 18],
+  ["rect", "A", 4, 40, 8, 46], ["rect", "A", 60, 42, 64, 48], ["rect", "A", 70, 41, 74, 47],
+]
+[[rooms.chapelle.texts]]
+when = "got_regpar"
+text = "Des bancs de bois, des cierges froids, un lutrin vide. Le silence ici n'a rien d'inquiétant: il est simplement poli."
+[[rooms.chapelle.texts]]
+when = "chapelle_open"
+text = "Des bancs de bois, des cierges froids. Sur le lutrin, le registre paroissial de la famille, ouvert à la page des jumeaux."
+[[rooms.chapelle.actions]]
+label = "Ouvrir la grille"
+when = "has:cle_chapelle"
+do = ["take cle_chapelle", "set chapelle_open"]
+say = "La grosse clé tourne en grinçant. La grille s'ouvre sur une odeur de cire et de pierre mouillée."
+[[rooms.chapelle.actions]]
+label = "Ouvrir la grille"
+when = "!chapelle_open !has:cle_chapelle"
+say = "Fermée. Une grosse serrure de fer, du genre qui attend une grosse clé de fer."
+[[rooms.chapelle.actions]]
+label = "Prendre registre"
+when = "chapelle_open !got_regpar"
+do = ["give registre_paroisse", "set got_regpar"]
+say = "Naissances, mariages, décès: le curé notait tout, jusqu'à l'heure. Vous l'empruntez, avec une petite révérence au lutrin."
+[[rooms.chapelle.actions]]
+label = "Allumer un cierge"
+when = "chapelle_open"
+say = "La flamme vacille, puis se tient droite. Vous ne savez pas pour qui vous l'avez allumé. Pour tous, sans doute."
+[[rooms.chapelle.actions]]
+label = "Vers la grille"
+go = "grille"
+
+[rooms.cabinet]
+title = "Le cabinet du baron"
+text = "Derrière un bureau couvert de dossiers, un spectre en haut-de-forme vous attend, plume tendue. «Enfin, maître. L'inventaire?»"
+art = [
+  ["room", "wood", "carpet", 36],
+  ["window", 60, 4, 14, 16], ["moon", 65, 7],
+  ["rect", "o", 2, 4, 16, 36], ["rect", "R", 4, 6, 6, 14], ["rect", "B", 8, 7, 10, 14], ["rect", "G", 12, 6, 14, 14],
+  ["rect", "Y", 4, 18, 6, 26], ["rect", "r", 8, 19, 10, 26], ["rect", "B", 12, 18, 14, 26],
+  ["sprite", "baron", 30, 2, {scale = 2}],
+  ["rect", "o", 20, 28, 60, 31], ["rect", "o", 22, 31, 26, 40], ["rect", "o", 54, 31, 58, 40],
+  ["rect", "W", 28, 26, 36, 27], ["rect", "W", 42, 25, 50, 27],
+  ["line", "W", 50, 20, 54, 25], ["dot", "K", 54, 25],
+  ["sprite", "candle", 24, 20],
+]
+[[rooms.cabinet.actions]]
+label = "Parler au baron"
+say = "«Mes gens ne voulaient pas partir: trop d'affaires en suspens. Vous les avez réglées une à une. Il ne reste qu'à signer, maître.»"
+[[rooms.cabinet.actions]]
+label = "Signer l'acte"
+do = ["end fin"]
+[[rooms.cabinet.actions]]
+label = "Au vestibule"
+go = "vestibule"
+
+[rooms.fin]
+title = "Inventaire clos"
+final = true
+text = "«Une tourte, un nocturne, une lettre, deux frères. Affaires en suspens: néant.» Le baron salue et s'efface. Dehors, la brume se lève."
+art = [
+  ["sky", "dawn", 34],
+  ["sun", 36, 24],
+  ["rect", "K", 22, 14, 58, 34],
+  ["rect", "K", 18, 8, 26, 34], ["poly", "K", [17, 8, 22, 1, 27, 8]],
+  ["rect", "K", 54, 8, 62, 34], ["poly", "K", [53, 8, 58, 1, 63, 8]],
+  ["poly", "K", [22, 14, 40, 6, 58, 14]],
+  ["ground", "grass", 34],
+  ["poly", "O", [34, 49, 46, 49, 42, 35, 38, 35]],
+  ["sprite", "spectre", 6, 4], ["sprite", "spectre", 66, 10],
+  ["sprite", "spectre", 10, 18, "flip"], ["sprite", "spectre", 70, 22, "flip"],
+  ["sprite", "kid", 44, 37, {tint = {F = "K", B = "K"}}],
+]

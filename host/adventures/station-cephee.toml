@@ -1,0 +1,949 @@
+# Station Céphée: a medium space mystery for grown-ups (French).
+# You wake up alone on a research station orbiting the gas giant Hespéra.
+# The crew is fine: they are under the observatory dome, waiting for you.
+
+[meta]
+title = "Station Céphée"
+lang = "fr"
+audience = "adults"
+start = "cabine"
+cover = "passerelle"
+intro = "Vous ouvrez les yeux. Lumière rouge de secours, silence total. Sur la station Céphée, en orbite autour d'Hespéra, personne ne répond. Pas même la machine à café."
+walkthrough = [
+  "Fouiller le tiroir", "Prendre le badge", "Coursive", "Réfectoire", "Le tableau blanc",
+  "Retour coursive", "Dortoir", "Les couchettes", "Retour coursive", "Infirmerie", "Le registre",
+  "Retour coursive", "Serre", "Les étiquettes", "Retour coursive", "Anneau technique",
+  "Réserve", "Prendre un fusible", "Retour à l'anneau", "Salle des machines", "Le mur",
+  "Changer le fusible", "Brancher commande", "Retour à l'anneau", "Poste de commande",
+  "Réveiller le robot", "Lire le post-it", "Terminal", "Taper 6498", "Interroger Octave",
+  "Retour à l'anneau", "Salle des machines", "Couper commande", "Brancher le labo",
+  "Retour à l'anneau", "Laboratoire", "Prendre cartouche", "Retour à l'anneau",
+  "Salle des machines", "Couper le labo", "Couper la serre", "Brancher le sas",
+  "Retour à l'anneau", "Sas", "Lire les consignes", "Ouvrir le casier", "Enfiler la tenue",
+  "Fermer la porte", "Purger l'air", "Porte extérieure", "Passer le badge",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+console = [
+  "AAAAAAAAAAAA",
+  "AKKKKKKKKKKA",
+  "AKGGKGKKGGKA",
+  "AKKGGKKGKKKA",
+  "AKKKKKKKKKKA",
+  "AAAAAAAAAAAA",
+  ".ARYGRAYGRA.",
+  ".AAAAAAAAAA.",
+  "..AA....AA..",
+  "..AA....AA..",
+]
+console_off = [
+  "AAAAAAAAAAAA",
+  "AKKKKKKKKKKA",
+  "AKKKKKKKKKKA",
+  "AKKKKKKKKKKA",
+  "AKKKKKKKKKKA",
+  "AAAAAAAAAAAA",
+  ".AKKKKAKKKA.",
+  ".AAAAAAAAAA.",
+  "..AA....AA..",
+  "..AA....AA..",
+]
+bunk = [
+  "A..............A",
+  "AWWWWWWWWWWWWWWA",
+  "ABBBBBBBBBBBBBBA",
+  "AAAAAAAAAAAAAAAA",
+  "A..............A",
+  "A..............A",
+  "AWWWWWWWWWWWWWWA",
+  "ABBBBBBBBBBBBBBA",
+  "AAAAAAAAAAAAAAAA",
+  "A..............A",
+]
+strawberry = [
+  "..G.G..",
+  ".GGGGG.",
+  "GGRGRGG",
+  ".GGRGG.",
+  "..RGR..",
+  ".OOOOO.",
+  ".OOOOO.",
+  "..OOO..",
+]
+fusebox = [
+  "AAAAAAAAA",
+  "AKKKKKKKA",
+  "AKYKKKYKA",
+  "AKYKRKYKA",
+  "AKYKKKYKA",
+  "AKKKKKKKA",
+  "AAAAAAAAA",
+]
+reactor = [
+  "...AAAAAA...",
+  "..AIIIIIIA..",
+  ".AIISSSSIIA.",
+  "AIISSWWSSIIA",
+  "AIISSWWSSIIA",
+  ".AIISSSSIIA.",
+  "..AIIIIIIA..",
+  "...AAAAAA...",
+  "..AA....AA..",
+  ".AAA....AAA.",
+]
+reactor_off = [
+  "...AAAAAA...",
+  "..AKKKKKKA..",
+  ".AKKNNNNKKA.",
+  "AKKNNKKNNKKA",
+  "AKKNNKKNNKKA",
+  ".AKKNNNNKKA.",
+  "..AKKKKKKA..",
+  "...AAAAAA...",
+  "..AA....AA..",
+  ".AAA....AAA.",
+]
+cake = [
+  "..Y.Y.Y..",
+  "..W.W.W..",
+  ".WWWWWWW.",
+  ".RWRWRWR.",
+  "WWWWWWWWW",
+  "OOOOOOOOO",
+  ".AAAAAAA.",
+]
+shelf = [
+  "OOOOOOOOOOOOOOOO",
+  "..RR..BB..YY.AA.",
+  "..RR..BB..YY.AA.",
+  "OOOOOOOOOOOOOOOO",
+  ".WW.GG..FF..SS..",
+  ".WW.GG..FF..SS..",
+  "OOOOOOOOOOOOOOOO",
+]
+medbed = [
+  "W..............",
+  "WWWWWWWWWWWWWWW",
+  "WSSSSSSSSSSSSSW",
+  "AAAAAAAAAAAAAAA",
+  ".A...........A.",
+  ".A...........A.",
+]
+cross = ["..RR..", "..RR..", "RRRRRR", "RRRRRR", "..RR..", "..RR.."]
+person = ["..PP..", ".PPPP.", "..PP..", ".BBBB.", "BBBBBB", "B.BB.B", "..BB..", ".B..B."]
+person2 = ["..oo..", ".oPPo.", "..PP..", ".GGGG.", "GGGGGG", "G.GG.G", "..GG..", ".G..G."]
+person3 = ["..YY..", ".YPPY.", "..PP..", ".RRRR.", "RRRRRR", "R.RR.R", "..RR..", ".R..R."]
+person4 = ["..KK..", ".KPPK.", "..PP..", ".FFFF.", "FFFFFF", "F.FF.F", "..FF..", ".F..F."]
+hatch = [
+  "...AAAAAA...",
+  "..AIIIIIIA..",
+  ".AIAAAAAAIA.",
+  "AIAKKKKKKAIA",
+  "AIAKKKKKKAIA",
+  "AIAKKKKKKAIA",
+  "AIAKKKKKKAIA",
+  ".AIAAAAAAIA.",
+  "..AIIIIIIA..",
+  "...AAAAAA...",
+]
+
+# ---------------------------------------------------------------- items
+[items.lampe]
+icon = "torch"
+text = "Une lampe frontale. Le faisceau tremble un peu, comme vous."
+
+[items.badge]
+icon = "card"
+text = "Votre badge d'accès. La photo date d'avant l'orbite : vous aviez encore des couleurs."
+
+[items.fusible]
+icon = "battery"
+text = "Un fusible principal de rechange, calibre 40. Neuf, propre, sans glaçage."
+
+[items.cartouche]
+icon = "bottle"
+text = "Une cartouche d'oxygène pleine. De quoi tenir deux heures dehors, ou une heure en parlant beaucoup."
+
+# ---------------------------------------------------------------- hints (Octave)
+[[hints]]
+when = "!logs !visited:dortoir"
+text = "Octave : « L'ordre des couchettes ? Le dortoir est dans la coursive. Je suis une intelligence, pas un plan. »"
+[[hints]]
+when = "!logs"
+text = "Octave : « Chacun ici compte quelque chose : vaisselle, fraisiers, pansements, réparations. Un nom, un chiffre. »"
+[[hints]]
+when = "!has:cartouche !suit"
+text = "Octave : « L'équipage a pris les cartouches pleines. La dernière charge au labo, qui réclame du courant. »"
+[[hints]]
+when = "!suit"
+text = "Octave : « Le sas exige trois unités. Toutes. Il faudra tout couper, même les fraisiers de Sacha. Courage. »"
+[[hints]]
+when = "!vide"
+text = "Octave : « Tenue, porte fermée, puis le vide, puis dehors. Je vous l'écrirais en alexandrins, mais le temps presse. »"
+[[hints]]
+when = "!has:badge"
+text = "Octave : « L'observatoire ne s'ouvre qu'au badge. Le vôtre est resté dans votre cabine, comme vous jusqu'ici. »"
+[[hints]]
+text = "Octave : « Longez la passerelle jusqu'au dôme et passez votre badge. Je serai là. Hélas. »"
+
+# ---------------------------------------------------------------- rooms
+[rooms.cabine]
+title = "Votre cabine"
+text = "Une couchette, un hublot, une lumière rouge de secours. La station ronronne à peine. Sur le miroir, un post-it."
+art = [
+  ["room", "metal", "metal", 38],
+  ["rect", "R", 0, 0, 79, 1],
+  ["ellipse", "A", 52, 6, 72, 26],
+  ["ellipse", "K", 54, 8, 70, 24],
+  ["planet", 60, 18, 5, "F", true],
+  ["dot", "W", 57, 11], ["dot", "W", 66, 12],
+  ["rect", "A", 4, 30, 34, 37],
+  ["rect", "W", 5, 28, 33, 31],
+  ["rect", "B", 18, 28, 33, 31],
+  ["rect", "I", 6, 26, 12, 28],
+  ["rect", "I", 40, 8, 46, 18],
+  ["rect", "Y", 44, 9, 46, 11],
+  ["rect", "o", 38, 32, 50, 40],
+  ["line", "A", 39, 36, 49, 36],
+  ["rect", "Y", 4, 10, 6, 12, {when = "has:badge"}],
+  ["rect", "W", 22, 8, 30, 12, {when = "!has:badge"}],
+  ["rect", "B", 23, 9, 26, 11, {when = "!has:badge"}],
+]
+[[rooms.cabine.actions]]
+label = "Lire le post-it"
+say = "D'une écriture ronde : « Dors bien, on s'occupe de tout. Ne cherche pas, tu verras. — L. » Rassurant. Ou pas du tout."
+[[rooms.cabine.actions]]
+label = "Fouiller le tiroir"
+when = "!has:lampe !pw"
+do = ["give lampe"]
+say = "Chaussettes, un livre jamais ouvert, et une lampe frontale. Vous la coiffez avec la dignité qui convient."
+[[rooms.cabine.actions]]
+label = "Prendre le badge"
+when = "!has:badge"
+do = ["give badge"]
+say = "Votre badge pend à son crochet. Vous le prenez : on ne sait jamais quelle porte vous jugera."
+[[rooms.cabine.actions]]
+label = "Regarder au hublot"
+say = "Hespéra, géante orangée, tourne sans se presser. Ses lunes passent l'une après l'autre, comme pressées d'aller quelque part."
+[[rooms.cabine.actions]]
+label = "Coursive"
+go = "coursive"
+
+[rooms.coursive]
+title = "Coursive"
+text = "Un long couloir courbe, balisé de veilleuses rouges. Portes ouvertes, couchettes vides, aucun bruit. Au bout, l'anneau technique."
+art = [
+  ["fill", "N"],
+  ["poly", "A", [0, 0, 80, 0, 56, 14, 24, 14]],
+  ["poly", "A", [0, 50, 80, 50, 56, 34, 24, 34]],
+  ["poly", "o", [0, 0, 24, 14, 24, 34, 0, 50]],
+  ["poly", "o", [80, 0, 56, 14, 56, 34, 80, 50]],
+  ["rect", "K", 24, 14, 56, 34],
+  ["rect", "A", 34, 18, 46, 34],
+  ["rect", "K", 36, 20, 44, 34],
+  ["rect", "R", 6, 6, 8, 7, {when = "!pw"}],
+  ["rect", "R", 72, 6, 74, 7, {when = "!pw"}],
+  ["rect", "R", 39, 15, 41, 16, {when = "!pw"}],
+  ["rect", "W", 6, 6, 8, 7, {when = "pw"}],
+  ["rect", "W", 72, 6, 74, 7, {when = "pw"}],
+  ["rect", "W", 39, 15, 41, 16, {when = "pw"}],
+  ["rect", "K", 4, 18, 12, 40],
+  ["rect", "K", 68, 18, 76, 40],
+  ["line", "Y", 24, 34, 56, 34],
+]
+[[rooms.coursive.texts]]
+when = "pw"
+text = "La coursive, éclairée pour de bon. Toujours personne, mais au moins vous voyez où personne n'est."
+[[rooms.coursive.actions]]
+label = "Appeler Octave"
+when = "octave"
+do = ["hint"]
+say = "Vous appuyez sur l'interphone."
+[[rooms.coursive.actions]]
+label = "Votre cabine"
+go = "cabine"
+[[rooms.coursive.actions]]
+label = "Réfectoire"
+go = "refectoire"
+[[rooms.coursive.actions]]
+label = "Dortoir"
+go = "dortoir"
+[[rooms.coursive.actions]]
+label = "Infirmerie"
+go = "infirmerie"
+[[rooms.coursive.actions]]
+label = "Serre"
+go = "serre"
+[[rooms.coursive.actions]]
+label = "Anneau technique"
+go = "anneau"
+
+[rooms.refectoire]
+title = "Réfectoire"
+text = "Six chaises, une table nette, de la farine partout. Le four est encore tiède : quelqu'un a cuisiné, puis tout emporté. Un tableau blanc au mur."
+art = [
+  ["room", "plaster", "metal", 34],
+  ["rect", "W", 6, 6, 34, 22],
+  ["box", "A", 6, 6, 34, 22],
+  ["line", "B", 9, 10, 22, 10], ["line", "B", 9, 14, 28, 14], ["line", "R", 9, 18, 18, 18],
+  ["rect", "A", 54, 14, 74, 34],
+  ["rect", "K", 57, 20, 71, 30],
+  ["rect", "F", 58, 27, 70, 29],
+  ["rect", "o", 20, 32, 52, 35],
+  ["rect", "o", 22, 35, 24, 44], ["rect", "o", 48, 35, 50, 44],
+  ["rect", "W", 26, 30, 34, 32],
+  ["dot", "W", 40, 40], ["dot", "W", 44, 42], ["dot", "W", 12, 44], ["dot", "W", 60, 45],
+  ["rect", "W", 36, 44, 39, 45],
+]
+[[rooms.refectoire.actions]]
+label = "Le tableau blanc"
+say = "« Corvées de vaisselle du mois : LINA, 9. Record absolu. Elle tient à ce que ça se sache. » Les autres noms ont été effacés par pudeur."
+[[rooms.refectoire.actions]]
+label = "Le four"
+say = "Tiède, propre, une odeur de vanille. Sur la porte, une étiquette : « RÉGLAGE MAX = DANGER. Oui, Octave, toi aussi. »"
+[[rooms.refectoire.actions]]
+label = "La machine à café"
+say = "Elle clignote « ERREUR 7 ». Personne ne sait ce que veut dire l'erreur 7. Personne n'a jamais osé demander."
+[[rooms.refectoire.actions]]
+label = "Retour coursive"
+go = "coursive"
+
+[rooms.dortoir]
+title = "Dortoir"
+text = "Quatre couchettes faites au carré, sacs rangés, pyjamas pliés. Si c'est un enlèvement, les ravisseurs avaient beaucoup de savoir-vivre."
+art = [
+  ["room", "metal", "carpet", 40],
+  ["ellipse", "A", 66, 6, 78, 18],
+  ["ellipse", "K", 68, 8, 76, 16],
+  ["dot", "W", 71, 10],
+  ["sprite", "bunk", 4, 18, {scale = 2}],
+  ["sprite", "bunk", 40, 18, {scale = 2}],
+  ["rect", "Y", 16, 14, 24, 16], ["rect", "Y", 52, 14, 60, 16],
+  ["door", 0, 18, 2, 22, "A"],
+]
+[[rooms.dortoir.actions]]
+label = "Les couchettes"
+say = "Une plaque par couchette, de la porte jusqu'au hublot : SACHA, MAREK, LINA, ILYES. Celle d'Ilyes porte aussi : « Ronfleur certifié ». "
+[[rooms.dortoir.actions]]
+label = "Sous les oreillers"
+say = "Rien. Enfin, un chocolat sous celui de Marek. Vous le laissez : il est médecin, il saurait."
+[[rooms.dortoir.actions]]
+label = "Retour coursive"
+go = "coursive"
+
+[rooms.infirmerie]
+title = "Infirmerie"
+text = "Murs blancs, un lit d'examen, une armoire vitrée. Sur le bureau du Dr Marek, un registre ouvert et votre dossier médical."
+art = [
+  ["room", "plaster", "stone", 38],
+  ["sprite", "cross", 37, 4],
+  ["sprite", "medbed", 6, 32],
+  ["rect", "I", 56, 8, 74, 36],
+  ["box", "A", 56, 8, 74, 36],
+  ["line", "A", 56, 18, 74, 18], ["line", "A", 56, 27, 74, 27],
+  ["rect", "R", 59, 13, 61, 17], ["rect", "W", 64, 14, 66, 17], ["rect", "G", 69, 22, 71, 26],
+  ["rect", "O", 28, 30, 48, 33],
+  ["rect", "W", 32, 28, 40, 30],
+]
+[[rooms.infirmerie.actions]]
+label = "Le registre"
+say = "« Pansements ce mois-ci : 4. Tous pour Ilyes. » Signé MAREK, qui a souligné le chiffre deux fois, avec reproche."
+[[rooms.infirmerie.actions]]
+label = "Votre dossier"
+say = "« Prescription : une tisane renforcée, pour dormir jusqu'à 22 h. Ne pas lui dire pourquoi. » Suivi d'un smiley très suspect."
+[[rooms.infirmerie.actions]]
+label = "L'armoire"
+say = "Aspirine, sparadrap, et une boîte étiquetée « MAL DE L'ESPACE ». Elle est vide. Évidemment."
+[[rooms.infirmerie.actions]]
+label = "Retour coursive"
+go = "coursive"
+
+[rooms.serre]
+title = "Serre hydroponique"
+text = "Des rangées de bacs sous des lampes éteintes. Les fraisiers font grise mine. Chaque bac porte une étiquette soignée."
+art = [
+  ["room", "metal", "metal", 40],
+  ["rect", "N", 0, 0, 79, 4, {when = "serre_off"}],
+  ["rect", "N", 0, 0, 79, 4, {when = "!pw"}],
+  ["rect", "F", 0, 0, 79, 4, {when = "pw !serre_off"}],
+  ["line", "Y", 4, 5, 76, 5, {when = "pw !serre_off"}],
+  ["rect", "A", 4, 28, 76, 32],
+  ["sprite", "strawberry", 8, 20],
+  ["sprite", "strawberry", 20, 20],
+  ["sprite", "strawberry", 32, 20],
+  ["sprite", "strawberry", 44, 20],
+  ["sprite", "strawberry", 56, 20],
+  ["sprite", "strawberry", 68, 20],
+  ["tree", "fern", 14, 44, 10],
+  ["tree", "fern", 64, 44, 12],
+  ["rect", "W", 34, 34, 46, 37],
+]
+[[rooms.serre.texts]]
+when = "pw !serre_off"
+text = "Des rangées de bacs sous des lampes orangées. Les fraisiers reprennent des couleurs. Chaque bac porte une étiquette soignée."
+[[rooms.serre.actions]]
+label = "Les étiquettes"
+say = "« Fraisiers de SACHA : 6. Comptés chaque matin. Toute fraise manquante sera vengée. » Le ton est cordial, mais ferme."
+[[rooms.serre.actions]]
+label = "Goûter une fraise"
+say = "Vous tendez la main, puis vous repensez à l'étiquette. Sage décision : la vengeance de Sacha est légendaire."
+[[rooms.serre.actions]]
+label = "Retour coursive"
+go = "coursive"
+
+[rooms.anneau]
+title = "Anneau technique"
+text = "Tuyaux, câbles, panneaux d'avertissement. Seules les portes manuelles s'ouvrent : réserve et machines. Les autres attendent du courant."
+art = [
+  ["room", "metal", "metal", 38],
+  ["line", "F", 0, 4, 79, 4], ["line", "Y", 0, 6, 79, 6], ["line", "B", 0, 8, 79, 8],
+  ["rect", "o", 4, 14, 16, 38],
+  ["rect", "o", 22, 14, 34, 38],
+  ["rect", "A", 42, 14, 54, 38],
+  ["rect", "A", 60, 14, 74, 38],
+  ["ellipse", "I", 61, 16, 73, 28],
+  ["ellipse", "K", 63, 18, 71, 26],
+  ["rect", "R", 47, 11, 49, 12, {when = "!p_labo"}],
+  ["rect", "G", 47, 11, 49, 12, {when = "p_labo"}],
+  ["rect", "R", 66, 11, 68, 12, {when = "!p_sas"}],
+  ["rect", "G", 66, 11, 68, 12, {when = "p_sas"}],
+  ["rect", "G", 9, 11, 11, 12], ["rect", "G", 27, 11, 29, 12],
+  ["dot", "Y", 14, 26], ["dot", "Y", 32, 26],
+]
+[[rooms.anneau.texts]]
+when = "pw"
+text = "Tuyaux, câbles, panneaux d'avertissement. Réserve et machines s'ouvrent à la main ; commande, labo et sas selon le courant."
+[[rooms.anneau.actions]]
+label = "Appeler Octave"
+when = "octave"
+do = ["hint"]
+say = "Vous appuyez sur l'interphone."
+[[rooms.anneau.actions]]
+label = "Salle des machines"
+go = "machines"
+[[rooms.anneau.actions]]
+label = "Réserve"
+go = "reserve"
+[[rooms.anneau.actions]]
+label = "Poste de commande"
+when = "p_cmd"
+go = "commande"
+[[rooms.anneau.actions]]
+label = "Poste de commande"
+when = "!p_cmd"
+say = "La porte du poste de commande reste close, voyant éteint. Elle est motorisée, et le moteur ne fait rien sans courant."
+[[rooms.anneau.actions]]
+label = "Laboratoire"
+when = "p_labo"
+go = "labo"
+[[rooms.anneau.actions]]
+label = "Laboratoire"
+when = "!p_labo"
+say = "La porte du labo ne bronche pas. Voyant rouge : « MODULE NON ALIMENTÉ ». Au moins, c'est clair."
+[[rooms.anneau.actions]]
+label = "Sas"
+when = "p_sas"
+go = "sas"
+[[rooms.anneau.actions]]
+label = "Sas"
+when = "!p_sas"
+say = "Le sas refuse de s'ouvrir. Une plaque précise : « Sas : 3 unités requises ». Il a ses exigences, comme tout le monde ici."
+[[rooms.anneau.actions]]
+label = "Retour coursive"
+go = "coursive"
+
+[rooms.reserve]
+title = "Réserve"
+text = "Des étagères jusqu'au plafond : rations, filtres, pièces détachées. Un tiroir étiqueté « FUSIBLES » attire l'oeil de l'électricien en vous."
+art = [
+  ["room", "metal", "metal", 42],
+  ["sprite", "shelf", 4, 6],
+  ["sprite", "shelf", 4, 20],
+  ["sprite", "shelf", 30, 6],
+  ["sprite", "shelf", 30, 20],
+  ["sprite", "barrel", 60, 34],
+  ["sprite", "barrel", 68, 34],
+  ["rect", "A", 58, 16, 76, 24],
+  ["rect", "Y", 65, 19, 69, 20],
+]
+[[rooms.reserve.texts]]
+when = "fuse_taken"
+text = "Des étagères jusqu'au plafond : rations, filtres, pièces détachées. Le tiroir des fusibles est désormais vide."
+[[rooms.reserve.actions]]
+label = "Prendre un fusible"
+when = "!fuse_taken"
+do = ["give fusible", "set fuse_taken"]
+say = "Un seul fusible principal, calibre 40. Le dernier. Quelqu'un a déjà pris l'autre, et récemment."
+[[rooms.reserve.actions]]
+label = "Les rations"
+say = "Lasagnes lyophilisées, purée lyophilisée, gâteau lyophilisé. Un des cartons a été ouvert, puis refermé avec remords."
+[[rooms.reserve.actions]]
+label = "Retour à l'anneau"
+go = "anneau"
+
+[rooms.machines]
+title = "Salle des machines"
+text = "Le noir complet. Quelque chose bourdonne faiblement. Vous ne voyez pas vos mains, ce qui est sans doute mieux pour elles."
+art = [
+  ["fill", "K"],
+  ["line", "r", 0, 10, 79, 10, {when = "!pw !has:lampe"}],
+  ["line", "r", 0, 38, 79, 38, {when = "!pw !has:lampe"}],
+  ["rect", "R", 38, 2, 41, 3, {when = "!pw !has:lampe"}],
+  ["sprite", "reactor_off", 6, 16, {when = "!pw !has:lampe"}],
+  ["sprite", "reactor", 6, 16, {when = "pw"}],
+  ["rect", "A", 0, 40, 79, 49, {when = "pw"}],
+  ["rect", "A", 0, 40, 79, 49, {when = "has:lampe"}],
+  ["sprite", "fusebox", 28, 6, {when = "has:lampe"}],
+  ["sprite", "fusebox", 28, 6, {when = "pw"}],
+  ["rect", "N", 44, 6, 78, 30, {when = "pw"}],
+  ["box", "A", 44, 6, 78, 30, {when = "pw"}],
+  ["rect", "R", 48, 10, 52, 14, {when = "pw !p_cmd"}],
+  ["rect", "G", 48, 10, 52, 14, {when = "p_cmd"}],
+  ["rect", "R", 56, 10, 60, 14, {when = "pw !p_labo"}],
+  ["rect", "G", 56, 10, 60, 14, {when = "p_labo"}],
+  ["rect", "R", 64, 10, 68, 14, {when = "pw serre_off"}],
+  ["rect", "G", 64, 10, 68, 14, {when = "pw !serre_off"}],
+  ["rect", "R", 72, 10, 76, 14, {when = "pw !p_sas"}],
+  ["rect", "G", 72, 10, 76, 14, {when = "p_sas"}],
+  ["rect", "W", 48, 18, 49, 22, {when = "pw"}], ["rect", "W", 50, 18, 51, 22, {when = "pw"}],
+  ["rect", "W", 57, 18, 58, 22, {when = "pw"}],
+  ["rect", "W", 65, 18, 66, 22, {when = "pw"}],
+  ["rect", "W", 72, 18, 73, 22, {when = "pw"}], ["rect", "W", 74, 18, 75, 22, {when = "pw"}], ["rect", "W", 76, 18, 77, 22, {when = "pw"}],
+  ["poly", "Y", [52, 0, 60, 0, 70, 49, 40, 49], {when = "has:lampe !pw"}],
+  ["sprite", "reactor_off", 6, 16, {when = "!pw has:lampe"}],
+  ["sprite", "fusebox", 28, 6, {when = "has:lampe !pw"}],
+  ["rect", "R", 58, 18, 66, 26, {when = "has:lampe !pw"}],
+  ["rect", "Y", 60, 20, 64, 24, {when = "has:lampe !pw"}],
+]
+[[rooms.machines.texts]]
+when = "pw"
+text = "Réacteur : 3 unités. Besoins : commande 2, labo 1, serre 1, sas 3. Plus de 3 : le disjoncteur saute. En service :"
+[[rooms.machines.texts]]
+when = "has:lampe"
+text = "Le réacteur somnole en veille. Dans le boîtier, le fusible principal a fondu, et il est couvert de glaçage à la vanille."
+[[rooms.machines.extras]]
+when = "p_cmd"
+text = " commande."
+[[rooms.machines.extras]]
+when = "p_labo"
+text = " labo."
+[[rooms.machines.extras]]
+when = "pw !serre_off"
+text = " serre."
+[[rooms.machines.extras]]
+when = "p_sas"
+text = " sas."
+[[rooms.machines.extras]]
+when = "pw serre_off !p_cmd !p_labo !p_sas"
+text = " rien."
+[[rooms.machines.actions]]
+label = "Tâtonner"
+when = "!has:lampe !pw"
+say = "Votre main rencontre un tuyau froid, puis un autre, puis votre propre genou. Une lampe serait utile."
+[[rooms.machines.actions]]
+label = "Le mur"
+when = "has:lampe"
+say = "Au feutre, sur la cloison : « ILYES a réparé ce fichu recycleur 8 fois. Huit. » Dessous, d'une autre main : « Neuf, en comptant la casse. »"
+[[rooms.machines.actions]]
+label = "Le mur"
+when = "pw"
+say = "Au feutre, sur la cloison : « ILYES a réparé ce fichu recycleur 8 fois. Huit. » Dessous, d'une autre main : « Neuf, en comptant la casse. »"
+[[rooms.machines.actions]]
+label = "Changer le fusible"
+when = "has:lampe has:fusible !pw"
+do = ["take fusible", "take lampe", "set pw"]
+say = "Clac. Le réacteur s'ébroue, les néons s'allument. Vous rangez la lampe. Un tableau s'éclaire : seule la serre est alimentée."
+[[rooms.machines.actions]]
+label = "Le fusible fondu"
+when = "has:lampe !has:fusible !pw"
+say = "Fondu, collé, sucré. Quelqu'un a fait chauffer quelque chose de très gourmand en courant. Il en faut un neuf."
+[[rooms.machines.actions]]
+label = "Brancher commande"
+when = "pw !p_cmd !p_sas !p_labo"
+do = ["set p_cmd"]
+say = "Le voyant de la commande passe au vert. Le réacteur grogne, mais tient."
+[[rooms.machines.actions]]
+label = "Brancher commande"
+when = "pw !p_cmd !p_sas p_labo serre_off"
+do = ["set p_cmd"]
+say = "Le voyant de la commande passe au vert. Le réacteur grogne, mais tient."
+[[rooms.machines.actions]]
+label = "Brancher commande"
+when = "pw !p_cmd !p_sas p_labo !serre_off"
+do = ["clear p_labo", "set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Vous voilà prévenu."
+[[rooms.machines.actions]]
+label = "Brancher commande"
+when = "pw !p_cmd p_sas"
+do = ["clear p_sas", "set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Vous voilà prévenu."
+[[rooms.machines.actions]]
+label = "Couper commande"
+when = "p_cmd"
+do = ["clear p_cmd"]
+say = "Le voyant de la commande s'éteint."
+[[rooms.machines.actions]]
+label = "Brancher le labo"
+when = "pw !p_labo !p_sas !p_cmd"
+do = ["set p_labo"]
+say = "Le voyant du labo passe au vert."
+[[rooms.machines.actions]]
+label = "Brancher le labo"
+when = "pw !p_labo !p_sas p_cmd serre_off"
+do = ["set p_labo"]
+say = "Le voyant du labo passe au vert. Le réacteur est à pleine charge."
+[[rooms.machines.actions]]
+label = "Brancher le labo"
+when = "pw !p_labo !p_sas p_cmd !serre_off"
+do = ["clear p_cmd", "set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Comptez mieux."
+[[rooms.machines.actions]]
+label = "Brancher le labo"
+when = "pw !p_labo p_sas"
+do = ["clear p_sas", "set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Comptez mieux."
+[[rooms.machines.actions]]
+label = "Couper le labo"
+when = "p_labo"
+do = ["clear p_labo"]
+say = "Le voyant du labo s'éteint."
+[[rooms.machines.actions]]
+label = "Brancher la serre"
+when = "pw serre_off !p_sas !p_cmd"
+do = ["clear serre_off"]
+say = "Les lampes de la serre se rallument. Quelque part, des fraisiers soupirent d'aise."
+[[rooms.machines.actions]]
+label = "Brancher la serre"
+when = "pw serre_off !p_sas p_cmd !p_labo"
+do = ["clear serre_off"]
+say = "Les lampes de la serre se rallument. Le réacteur est à pleine charge."
+[[rooms.machines.actions]]
+label = "Brancher la serre"
+when = "pw serre_off !p_sas p_cmd p_labo"
+do = ["clear p_cmd", "clear p_labo"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Les fraisiers vous en veulent."
+[[rooms.machines.actions]]
+label = "Brancher la serre"
+when = "pw serre_off p_sas"
+do = ["clear p_sas"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Les fraisiers vous en veulent."
+[[rooms.machines.actions]]
+label = "Couper la serre"
+when = "pw !serre_off"
+do = ["set serre_off"]
+say = "Les lampes de la serre s'éteignent. Vous jurez aux fraisiers que c'est temporaire."
+[[rooms.machines.actions]]
+label = "Brancher le sas"
+when = "pw !p_sas !p_cmd !p_labo serre_off"
+do = ["set p_sas"]
+say = "Le voyant du sas passe au vert. Le réacteur donne tout ce qu'il a, et le fait savoir."
+[[rooms.machines.actions]]
+label = "Brancher le sas"
+when = "pw !p_sas p_cmd"
+do = ["clear p_cmd", "clear p_labo", "set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Le sas veut 3 unités, à lui seul."
+[[rooms.machines.actions]]
+label = "Brancher le sas"
+when = "pw !p_sas !p_cmd p_labo"
+do = ["clear p_labo", "set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Le sas veut 3 unités, à lui seul."
+[[rooms.machines.actions]]
+label = "Brancher le sas"
+when = "pw !p_sas !p_cmd !p_labo !serre_off"
+do = ["set serre_off"]
+say = "CLAC ! Surcharge, le disjoncteur saute. Tout s'éteint, puis le réacteur repart, à vide. Le sas veut 3 unités, à lui seul."
+[[rooms.machines.actions]]
+label = "Couper le sas"
+when = "p_sas"
+do = ["clear p_sas"]
+say = "Le voyant du sas s'éteint."
+[[rooms.machines.actions]]
+label = "Retour à l'anneau"
+go = "anneau"
+
+[rooms.commande]
+title = "Poste de commande"
+text = "Écrans, fauteuils vides, une vue plongeante sur Hespéra. Dans un coin, un robot éteint, debout sur son socle de charge."
+art = [
+  ["room", "metal", "metal", 38],
+  ["rect", "K", 6, 4, 74, 22],
+  ["box", "A", 6, 4, 74, 22],
+  ["stars", 7],
+  ["rect", "A", 0, 0, 79, 3],
+  ["planet", 40, 30, 16, "F", true],
+  ["line", "O", 26, 26, 54, 26],
+  ["line", "r", 25, 32, 55, 32],
+  ["rect", "A", 0, 23, 79, 24],
+  ["rect", "A", 0, 23, 79, 37],
+  ["rect", "A", 0, 38, 79, 49],
+  ["line", "K", 0, 38, 79, 38],
+  ["sprite", "console", 18, 28],
+  ["sprite", "console", 34, 28],
+  ["rect", "A", 58, 44, 70, 46],
+  ["rect", "N", 50, 24, 76, 37],
+  ["sprite", "robot", 54, 26, {scale = 2, tint = {A = "W"}}],
+  ["rect", "K", 60, 32, 61, 33, {when = "!octave"}],
+  ["rect", "K", 66, 32, 67, 33, {when = "!octave"}],
+]
+[[rooms.commande.texts]]
+when = "octave"
+text = "Écrans, fauteuils vides, une vue plongeante sur Hespéra. Octave, le robot de bord, vous observe avec une patience ostensible."
+[[rooms.commande.actions]]
+label = "Réveiller le robot"
+when = "!octave"
+do = ["set octave"]
+say = "Bip. « Octave, intelligence de bord. Vous voilà debout avec quatre heures d'avance. L'équipage ? Absent. Où ? Confidentiel. Et je boude. »"
+[[rooms.commande.actions]]
+label = "Parler à Octave"
+when = "octave !keypad"
+do = ["hint"]
+say = "Octave soupire, ce qui est un exploit sans poumons."
+[[rooms.commande.actions]]
+label = "Interroger Octave"
+when = "logs !confessed !keypad"
+do = ["set confessed"]
+say = "Silence. « Bon. J'ai voulu réchauffer le gâteau. Réglage max. Le fusible a fondu. Je vous ai ouvert le casier du sas. N'en parlons plus. »"
+[[rooms.commande.actions]]
+label = "Lire le post-it"
+when = "!keypad"
+say = "Collé sur la console : « Mon code ? Nos quatre chiffres, un par tête, dans l'ordre des couchettes. Imbattable. — Lina »"
+[[rooms.commande.actions]]
+label = "Terminal"
+when = "!logs !keypad"
+do = ["set keypad"]
+say = "« JOURNAL DE BORD. Accès commandant. Code à quatre chiffres : »"
+[[rooms.commande.actions]]
+label = "Relire le journal"
+when = "logs !keypad"
+say = "« J+365. Tous à l'observatoire pour la conjonction. Couloir scellé : passer par dehors. Octave réveille la recrue à 22 h. Et NE TOUCHE PAS AU FOUR. »"
+[[rooms.commande.actions]]
+label = "Taper 9846"
+when = "keypad"
+say = "Bzzt. « Code refusé. » Octave : « Vous tapez au hasard ? Vous pourriez aussi lancer des dés, c'est plus élégant. »"
+[[rooms.commande.actions]]
+label = "Taper 6489"
+when = "keypad"
+say = "Bzzt. « Code refusé. » Octave : « Presque. Enfin, je n'en sais rien. Mais ça avait l'air de vous faire plaisir. »"
+[[rooms.commande.actions]]
+label = "Taper 6498"
+when = "keypad"
+do = ["clear keypad", "set logs"]
+say = "Bip ! « J+365. Tous à l'observatoire pour la conjonction. Couloir scellé : passer par dehors. Octave réveille la recrue à 22 h. Et NE TOUCHE PAS AU FOUR. »"
+[[rooms.commande.actions]]
+label = "Taper 4698"
+when = "keypad"
+say = "Bzzt. « Code refusé. » Octave : « Fascinant. Recommencez, j'adore ce bruit. »"
+[[rooms.commande.actions]]
+label = "Taper 8964"
+when = "keypad"
+say = "Bzzt. « Code refusé. » Octave : « Lina a écrit « imbattable ». Elle exagère, mais pas tant que ça. »"
+[[rooms.commande.actions]]
+label = "Taper 6948"
+when = "keypad"
+say = "Bzzt. « Code refusé. » Octave : « L'ordre compte. Un peu comme dans une file d'attente, ou un équipage. »"
+[[rooms.commande.actions]]
+label = "Annuler"
+when = "keypad"
+do = ["clear keypad"]
+say = "Vous reculez du clavier. Octave hoche la tête, faussement compatissant."
+[[rooms.commande.actions]]
+label = "Retour à l'anneau"
+when = "!keypad"
+go = "anneau"
+
+[rooms.labo]
+title = "Laboratoire"
+text = "Paillasses, sondes atmosphériques, un tableau couvert d'orbites. Sur un chargeur, une cartouche d'oxygène clignote : pleine."
+art = [
+  ["room", "plaster", "metal", 36],
+  ["rect", "W", 4, 4, 40, 22],
+  ["box", "A", 4, 4, 40, 22],
+  ["ellipse", "F", 18, 10, 26, 18],
+  ["dot", "B", 10, 14], ["dot", "B", 34, 14], ["dot", "B", 22, 6], ["dot", "B", 22, 20], ["dot", "B", 13, 8],
+  ["dot", "R", 31, 9], ["dot", "R", 30, 9], ["dot", "R", 32, 9],
+  ["rect", "A", 0, 30, 79, 34],
+  ["rect", "A", 4, 34, 6, 44], ["rect", "A", 74, 34, 76, 44],
+  ["sprite", "lamp", 50, 23],
+  ["rect", "I", 58, 24, 62, 29], ["rect", "G", 64, 26, 66, 29],
+  ["rect", "K", 46, 6, 72, 22],
+  ["planet", 59, 14, 6, "F", true],
+  ["rect", "A", 18, 26, 30, 29],
+  ["rect", "S", 21, 22, 27, 26, {when = "!has:cartouche !suit"}],
+  ["rect", "G", 23, 21, 25, 22, {when = "!has:cartouche !suit"}],
+]
+[[rooms.labo.texts]]
+when = "has:cartouche"
+text = "Paillasses, sondes atmosphériques, un tableau couvert d'orbites. Le chargeur est vide, et il en semble soulagé."
+[[rooms.labo.texts]]
+when = "suit"
+text = "Paillasses, sondes atmosphériques, un tableau couvert d'orbites. Le chargeur est vide, et il en semble soulagé."
+[[rooms.labo.actions]]
+label = "Prendre cartouche"
+when = "!has:cartouche !suit"
+do = ["give cartouche"]
+say = "Vous décrochez la cartouche. Lourde, froide, pleine d'une chose rare ici : de l'air à emporter."
+[[rooms.labo.actions]]
+label = "Le tableau"
+say = "Cinq lunes, cinq ellipses, et un point où elles s'alignent. Entouré trois fois : « CE SOIR, 22 h. Une fois tous les 70 ans. »"
+[[rooms.labo.actions]]
+label = "Retour à l'anneau"
+go = "anneau"
+
+[rooms.sas]
+title = "Sas"
+text = "Une chambre étroite entre deux portes rondes. Un casier à combinaisons, verrouillé. Au mur, les consignes, à moitié effacées."
+art = [
+  ["room", "metal", "metal", 40],
+  ["sprite", "hatch", 2, 12, {when = "!inner"}],
+  ["ellipse", "A", 2, 12, 13, 21, {when = "inner"}],
+  ["rect", "A", 2, 14, 13, 19, {when = "inner"}],
+  ["sprite", "hatch", 66, 12],
+  ["rect", "R", 0, 0, 79, 2, {when = "vide"}],
+  ["rect", "G", 0, 0, 79, 2, {when = "!vide"}],
+  ["rect", "A", 18, 6, 42, 38],
+  ["box", "K", 18, 6, 42, 38],
+  ["rect", "K", 19, 7, 41, 37, {when = "casier !suit"}],
+  ["sprite", "astronaut", 20, 10, {scale = 2, when = "casier !suit"}],
+  ["rect", "Y", 38, 20, 40, 23, {when = "!casier"}],
+  ["sprite", "astronaut", 46, 24, {scale = 2, when = "suit"}],
+  ["rect", "W", 46, 8, 60, 18],
+  ["line", "K", 48, 11, 58, 11], ["line", "K", 48, 13, 56, 13], ["line", "K", 48, 15, 57, 15],
+]
+[[rooms.sas.texts]]
+when = "vide"
+text = "Le sas est vide d'air. Silence absolu, sauf votre souffle dans le casque. Voyant rouge : la porte extérieure peut s'ouvrir."
+[[rooms.sas.texts]]
+when = "casier"
+text = "Une chambre étroite entre deux portes rondes. Le casier est ouvert. Au mur, les consignes, à moitié effacées."
+[[rooms.sas.extras]]
+when = "inner !vide"
+text = " La porte intérieure est fermée."
+[[rooms.sas.extras]]
+when = "suit"
+text = " Vous portez la tenue."
+[[rooms.sas.actions]]
+label = "Lire les consignes"
+say = "« ...ne s'ouvre que dans le vide... Le vide ne se fait que porte intérieure close... Pas de vide sans tenue complète, voyons... » Le reste a été gratté."
+[[rooms.sas.actions]]
+label = "Ouvrir le casier"
+when = "!casier logs"
+do = ["set casier"]
+say = "Clic : Octave a levé le verrou à distance. Dedans, une combinaison. Sa jauge d'oxygène indique zéro."
+[[rooms.sas.actions]]
+label = "Ouvrir le casier"
+when = "!casier !logs"
+say = "Verrouillé. Une étiquette : « Sorties autorisées par le commandant, via le journal de bord. » Paperasse, même en orbite."
+[[rooms.sas.actions]]
+label = "Enfiler la tenue"
+when = "casier !suit has:cartouche"
+do = ["take cartouche", "set suit"]
+say = "Vous clipsez la cartouche, enfilez la combinaison, verrouillez le casque. Jauge au vert. Vous respirez un air qui sent le neuf."
+[[rooms.sas.actions]]
+label = "Enfiler la tenue"
+when = "casier !suit !has:cartouche"
+say = "La combinaison est prête, mais sa jauge d'oxygène est à zéro. Sortir comme ça serait courageux, et bref."
+[[rooms.sas.actions]]
+label = "Fermer la porte"
+when = "!inner"
+do = ["set inner"]
+say = "La porte intérieure roule sur ses gonds et se verrouille. Clong."
+[[rooms.sas.actions]]
+label = "Rouvrir la porte"
+when = "inner !vide"
+do = ["clear inner"]
+say = "La porte intérieure se rouvre sur l'anneau technique."
+[[rooms.sas.actions]]
+label = "Purger l'air"
+when = "!vide !inner"
+say = "Bip sévère. « PORTE INTÉRIEURE OUVERTE. » Purger l'air de toute la station : idée audacieuse, mais non."
+[[rooms.sas.actions]]
+label = "Purger l'air"
+when = "!vide inner !suit"
+say = "Bip sévère. « TENUE NON DÉTECTÉE. » Octave, à l'interphone : « Sans combinaison ? J'admire. De loin. »"
+[[rooms.sas.actions]]
+label = "Purger l'air"
+when = "!vide inner suit"
+do = ["set vide"]
+say = "Les pompes sifflent, puis plus rien. Le vide. Votre souffle résonne dans le casque. Le voyant passe au rouge."
+[[rooms.sas.actions]]
+label = "Porte extérieure"
+when = "vide"
+go = "passerelle"
+[[rooms.sas.actions]]
+label = "Porte extérieure"
+when = "!vide"
+say = "Elle ne bouge pas. Une porte vers le vide qui s'ouvrirait sur de l'air : c'est ce qu'on appelle une fuite."
+[[rooms.sas.actions]]
+label = "Repressuriser"
+when = "vide"
+do = ["clear vide"]
+say = "L'air revient en sifflant. Voyant vert. Vous pouvez rouvrir la porte intérieure."
+[[rooms.sas.actions]]
+label = "Retour à l'anneau"
+when = "!inner"
+go = "anneau"
+
+[rooms.passerelle]
+title = "Passerelle"
+text = "Dehors. Hespéra emplit le ciel, immense et orangée. Une passerelle grillagée longe la station jusqu'au dôme de l'observatoire, tout illuminé."
+art = [
+  ["sky", "space", 49],
+  ["stars", 11],
+  ["planet", 62, 14, 20, "F", false],
+  ["ellipse", "o", 44, 6, 80, 10],
+  ["line", "Y", 42, 12, 80, 12],
+  ["line", "r", 46, 20, 80, 20],
+  ["ellipse", "o", 50, 26, 80, 30],
+  ["dot", "W", 30, 6], ["dot", "I", 20, 14], ["dot", "W", 10, 4],
+  ["hill", "I", 4, 30, 30],
+  ["hill", "K", 6, 28, 32],
+  ["dot", "Y", 12, 36], ["dot", "Y", 18, 35], ["dot", "Y", 24, 36],
+  ["rect", "Y", 9, 38, 25, 42],
+  ["line", "A", 0, 43, 79, 43],
+  ["line", "A", 0, 47, 79, 47],
+  ["line", "A", 30, 43, 32, 47], ["line", "A", 44, 43, 46, 47], ["line", "A", 58, 43, 60, 47], ["line", "A", 72, 43, 74, 47],
+  ["sprite", "astronaut", 54, 31],
+]
+[[rooms.passerelle.actions]]
+label = "Passer le badge"
+when = "has:badge"
+do = ["end observatoire"]
+[[rooms.passerelle.actions]]
+label = "Le lecteur"
+when = "!has:badge"
+say = "Un lecteur clignote près de l'écoutille : « BADGE REQUIS ». Le vôtre est resté accroché dans votre cabine."
+[[rooms.passerelle.actions]]
+label = "Contempler Hespéra"
+say = "Des tempêtes larges comme des continents. Une lune sort de son ombre, puis une autre. Elles ont l'air de se donner rendez-vous."
+[[rooms.passerelle.actions]]
+label = "Regarder le dôme"
+say = "Derrière la vitre, des silhouettes. Quatre. Elles bougent, rient peut-être. Et l'une d'elles porte un chapeau pointu."
+[[rooms.passerelle.actions]]
+label = "Retour au sas"
+go = "sas"
+
+[rooms.observatoire]
+title = "Surprise !"
+final = true
+text = "Quatre visages, un gâteau un peu cabossé, cinq lunes alignées sous le dôme. « Joyeux premier anniversaire à bord ! » Octave : « Je n'y suis pour rien. »"
+art = [
+  ["fill", "N"],
+  ["stars", 5],
+  ["ellipse", "I", -10, 2, 90, 90],
+  ["ellipse", "N", -8, 4, 88, 88],
+  ["stars", 9],
+  ["dot", "W", 14, 14], ["dot", "W", 26, 10], ["dot", "W", 40, 8], ["dot", "W", 54, 10], ["dot", "W", 66, 14],
+  ["ellipse", "W", 13, 13, 16, 16], ["ellipse", "W", 25, 9, 28, 12], ["ellipse", "Y", 39, 7, 42, 10],
+  ["ellipse", "W", 53, 9, 56, 12], ["ellipse", "W", 65, 13, 68, 16],
+  ["rect", "A", 0, 42, 79, 49],
+  ["rect", "o", 30, 36, 50, 42],
+  ["sprite", "cake", 36, 29],
+  ["sprite", "person", 8, 32],
+  ["sprite", "person2", 18, 33],
+  ["sprite", "person3", 56, 33],
+  ["sprite", "person4", 66, 32],
+  ["poly", "R", [9, 32, 13, 32, 11, 27]],
+  ["sprite", "robot", 70, 20, "flip"],
+  ["dot", "R", 20, 22], ["dot", "Y", 30, 18], ["dot", "G", 50, 20], ["dot", "S", 60, 24],
+]

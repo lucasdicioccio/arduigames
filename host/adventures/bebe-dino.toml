@@ -1,0 +1,368 @@
+# Tilou le bébé dino: une très courte aventure pour les petits (français, 5-7 ans).
+# Tilou s'est perdu dans la jungle. Aide-le à retrouver le nid de sa maman,
+# en traversant la jungle, la rivière et la vallée du volcan.
+
+[meta]
+title = "Tilou le bébé dino"
+lang = "fr"
+audience = "kids"
+start = "clairiere"
+intro = "Dans la jungle, un bébé dino pleure. C'est Tilou! Il a perdu sa maman. Aide-le à rentrer au nid. Kiki le perroquet va t'aider."
+walkthrough = [
+  "Câliner Tilou", "Vers la jungle", "Prendre la feuille", "Grimper la liane",
+  "Dire bonjour", "Faire une grimace", "Descendre", "Vers la clairière", "Donner la banane",
+  "Vers la rivière", "Nager", "Aider la tortue", "Écouter la tortue", "Poser la feuille",
+  "Prendre le bateau", "Pousser Ronron", "Crier fort", "Chanter", "Monter au nid",
+  "Appeler Maman", "Demander à Ronron",
+]
+
+# ---------------------------------------------------------------- pictures
+[sprites]
+# Ronron, the big sleepy dino (orange), asleep and awake
+ronron_dort = [
+  "..................",
+  "..................",
+  "..................",
+  "..........FFFF....",
+  ".........FFFFFF...",
+  "...FFFFFFFFoFFFF..",
+  "..FFFFFFFFFFFFFF..",
+  ".FFFOFFOFFFFFFF...",
+  "FF..FFFFFFFFFF....",
+  "F....FFFFFFFFFF...",
+  ".....oo...oo......",
+  ".....oo...oo......",
+]
+ronron = [
+  "..........FFFF....", ".........FFFFFF...", "........FFKFFFFF..", "........FFFFFFFF..",
+  "........FFFFWWW...", "...FFFFFFFFF......", "..FFFFFFFFFFF.....", ".FFFOFFOFFFFFF....",
+  "FF..FFFFFFFFFFF...", "F....FFFFFFF.FF...", ".....FF...FF......", ".....oo...oo......",
+]
+# Mamie Lune the turtle, on her back and standing
+tortue_dos = [
+  "..PP..PP....", ".ggggggg....", ".gGgGgGgPPPP", "..gGgGgg.PKP", "...gggg..PP.",
+]
+tortue = [
+  "...gggg.....", "..gGgGgg.PP.", ".gGgGgGgPPKP", ".ggggggg.PPP", "..PP..PP....",
+]
+grand_nid = [
+  "..o.O.o.O.o.O.o.o..",
+  "oOoOoOoOoOoOoOoOoOo",
+  ".oOoOoOoOoOoOoOoOo.",
+  "..ooOoOoOoOoOoOoo..",
+]
+tilou = [
+  "......YYYYY.", ".....YYKYYYY", ".....YYYYYYY", ".....YYYWWW.", "Y...YYYY....",
+  "YY.YYYYYY...", ".YYYYYYYYYY.", "..YYYYYYY...", "..YY...YY...", "..OO...OO...",
+]
+maman = [
+  "..........YYYY....", ".........YYYYYY...", "........YYKYYYYY..", "........YYYYYYYY..",
+  "........YYYYWWW...", "...YYYYYYYYY......", "..YYYYYYYYYYY.....", ".YYYOYYOYYYYYY....",
+  "YY..YYYYYYYYYYY...", "Y....YYYYYYY.YY...", ".....YY...YY......", ".....OO...OO......",
+]
+coeur = [".RR.RR.", "RRRRRRR", "RRRRRRR", ".RRRRR.", "..RRR..", "...R..."]
+banane = ["....Y", "...YY", "YYYY.", ".YY.."]
+zz = ["WWW", "..W", ".W.", "WWW"]
+
+# ---------------------------------------------------------------- items
+[items.banane]
+icon = "banana"
+text = "Une belle banane jaune, bien mûre. Miam! Quelqu'un a très faim..."
+
+[items.feuille]
+icon = "leaf"
+text = "Une feuille géante, grande comme un tapis. Sur l'eau, elle flotterait bien!"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!tilou_ok !has:banane"
+text = "Kiki: «Tilou a faim. Zouzou le singe a des bananes, tout en haut du grand arbre!»"
+[[hints]]
+when = "!tilou_ok"
+text = "Kiki: «Vite, donne ta banane à Tilou, dans la clairière!»"
+[[hints]]
+when = "!boat !has:feuille"
+text = "Kiki: «Pour traverser la rivière, il faut un bateau. Une grande feuille flotte bien! Regarde dans la jungle.»"
+[[hints]]
+when = "!boat"
+text = "Kiki: «Pose ta grande feuille sur l'eau de la rivière!»"
+[[hints]]
+when = "!tortue_ok"
+text = "Kiki: «Une tortue est coincée sur le dos, au bord de la rivière. Aide-la!»"
+[[hints]]
+when = "!knows_song"
+text = "Kiki: «Mamie Lune la tortue connaît une jolie chanson. Va l'écouter!»"
+[[hints]]
+when = "!ronron_awake"
+text = "Kiki: «Ronron n'aime pas les cris. Chante-lui la chanson de Mamie Lune!»"
+[[hints]]
+when = "!visited:nid"
+text = "Kiki: «Ronron est réveillé! Montez vite au nid avec lui.»"
+[[hints]]
+text = "Kiki: «Ronron a une très grosse voix. Demande-lui d'appeler Maman!»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.clairiere]
+title = "La clairière"
+text = "Tilou, le bébé dino, pleure sous un palmier. «Bouhou! J'ai faim... et je veux ma maman!»"
+art = [
+  ["sky", "day", 30],
+  ["clouds", 3],
+  ["ground", "grass", 30],
+  ["hill", "g", -10, 30, 22],
+  ["hill", "g", 50, 90, 24],
+  ["tree", "palm", 10, 40, 22],
+  ["tree", "palm", 68, 38, 24],
+  ["tree", "fern", 22, 44, 8],
+  ["tree", "fern", 60, 46, 8],
+  ["sprite", "parrot", 70, 6],
+  ["sprite", "tilou", 34, 32],
+  ["dot", "S", 42, 34, {when = "!tilou_ok"}],
+  ["dot", "S", 42, 36, {when = "!tilou_ok"}],
+  ["sprite", "coeur", 38, 24, {when = "tilou_ok"}],
+]
+[[rooms.clairiere.texts]]
+when = "tilou_ok"
+text = "Tout est calme dans la clairière. Tilou sautille autour de toi. «On va chercher Maman?»"
+[[rooms.clairiere.actions]]
+label = "Demander à Kiki"
+do = ["hint"]
+[[rooms.clairiere.actions]]
+label = "Câliner Tilou"
+when = "!tilou_ok"
+say = "Tu fais un gros câlin à Tilou. Il renifle. «Merci... Mais mon ventre fait grrr!»"
+[[rooms.clairiere.actions]]
+label = "Donner la banane"
+when = "has:banane !tilou_ok"
+do = ["take banane", "set tilou_ok"]
+say = "Miam, miam! Tilou mange toute la banane. Il sourit enfin. «Merci! Je viens avec toi!»"
+[[rooms.clairiere.actions]]
+label = "Vers la jungle"
+go = "jungle"
+[[rooms.clairiere.actions]]
+label = "Vers la rivière"
+go = "riviere"
+
+[rooms.jungle]
+title = "La jungle"
+text = "Des plantes géantes partout! Une liane pend d'un très grand arbre. Tout en haut, quelqu'un rit: «Hi hi hi!»"
+art = [
+  ["fill", "g"],
+  ["ground", "grass", 40],
+  ["tree", "round", 8, 42, 30],
+  ["rect", "o", 54, 0, 60, 41],
+  ["ellipse", "G", 40, -8, 79, 14],
+  ["ellipse", "g", 50, -4, 70, 8],
+  ["line", "G", 48, 10, 48, 36],
+  ["dot", "G", 47, 18], ["dot", "G", 49, 26],
+  ["tree", "fern", 24, 44, 12],
+  ["tree", "fern", 72, 46, 10],
+  ["ellipse", "O", 27, 40, 49, 49],
+  ["ellipse", "G", 30, 41, 46, 47, {when = "!has:feuille !boat"}],
+  ["line", "g", 30, 44, 46, 44, {when = "!has:feuille !boat"}],
+  ["sprite", "tilou", 4, 37, {when = "tilou_ok"}],
+  ["sprite", "parrot", 16, 4],
+]
+[[rooms.jungle.extras]]
+when = "!has:feuille !boat"
+text = " Par terre, il y a une feuille géante."
+[[rooms.jungle.actions]]
+label = "Demander à Kiki"
+do = ["hint"]
+[[rooms.jungle.actions]]
+label = "Prendre la feuille"
+when = "!has:feuille !boat"
+do = ["give feuille"]
+say = "Tu prends la feuille géante. Elle est grande comme un tapis!"
+[[rooms.jungle.actions]]
+label = "Grimper la liane"
+go = "cime"
+[[rooms.jungle.actions]]
+label = "Vers la clairière"
+go = "clairiere"
+
+[rooms.cime]
+title = "En haut de l'arbre"
+text = "Tout en haut! Zouzou le singe se balance. Il a plein de bananes. «Hi hi! Fais-moi rire, et je t'en donne une!»"
+art = [
+  ["sky", "day", 49],
+  ["clouds", 5],
+  ["sun", 6, 4],
+  ["rect", "o", 0, 34, 79, 38],
+  ["ellipse", "G", -10, 36, 30, 60],
+  ["ellipse", "G", 50, 36, 90, 60],
+  ["ellipse", "g", 20, 40, 60, 62],
+  ["line", "G", 50, 0, 50, 16],
+  ["sprite", "monkey", 46, 15],
+  ["sprite", "banane", 60, 30],
+  ["sprite", "banane", 66, 29],
+  ["sprite", "banane", 72, 30],
+  ["sprite", "parrot", 8, 24],
+]
+[[rooms.cime.texts]]
+when = "monkey_laughed"
+text = "Zouzou se balance en riant encore. «Hi hi! Quelle grimace! Reviens quand tu veux!»"
+[[rooms.cime.actions]]
+label = "Demander à Kiki"
+do = ["hint"]
+[[rooms.cime.actions]]
+label = "Dire bonjour"
+when = "!monkey_laughed"
+say = "«Bonjour, bonjour!» dit Zouzou. «C'est gentil... mais ce n'est pas drôle! Essaie encore!»"
+[[rooms.cime.actions]]
+label = "Faire une grimace"
+when = "!monkey_laughed"
+do = ["set monkey_laughed", "give banane"]
+say = "Tu tires la langue et tu louches. «Ha ha ha!» Zouzou rit si fort! Il te lance une banane."
+[[rooms.cime.actions]]
+label = "Descendre"
+go = "jungle"
+
+[rooms.riviere]
+title = "La rivière"
+text = "Une grande rivière coule très vite. Il n'y a pas de pont! De l'autre côté, un volcan fume."
+art = [
+  ["sky", "day", 18],
+  ["volcano", 62, 18, 12],
+  ["ground", "grass", 18],
+  ["sea", 24],
+  ["ground", "grass", 40],
+  ["tree", "palm", 6, 22, 14],
+  ["tree", "palm", 74, 23, 12],
+  ["ellipse", "G", 30, 34, 52, 40, {when = "boat"}],
+  ["line", "g", 32, 37, 50, 37, {when = "boat"}],
+  ["sprite", "tortue_dos", 54, 42, {when = "!tortue_ok"}],
+  ["sprite", "tortue", 54, 43, {when = "tortue_ok"}],
+  ["sprite", "tilou", 16, 38, {when = "tilou_ok"}],
+  ["sprite", "parrot", 4, 38],
+]
+[[rooms.riviere.texts]]
+when = "boat"
+text = "La feuille flotte au bord de l'eau, comme un petit bateau. De l'autre côté, le volcan fume."
+[[rooms.riviere.extras]]
+when = "!tortue_ok"
+text = " Sur la rive, une tortue est coincée sur le dos."
+[[rooms.riviere.actions]]
+label = "Demander à Kiki"
+do = ["hint"]
+[[rooms.riviere.actions]]
+label = "Aider la tortue"
+when = "!tortue_ok"
+do = ["set tortue_ok"]
+say = "Hop! Tu remets la tortue sur ses pattes. «Merci, mon petit! Je suis Mamie Lune.»"
+[[rooms.riviere.actions]]
+label = "Écouter la tortue"
+when = "tortue_ok !knows_song"
+do = ["set knows_song"]
+say = "Mamie Lune chante: «Lala-lou, le soleil est debout!» C'est sa chanson pour réveiller les dormeurs."
+[[rooms.riviere.actions]]
+label = "Poser la feuille"
+when = "has:feuille !boat"
+do = ["take feuille", "set boat"]
+say = "Tu poses la feuille sur l'eau. Elle flotte! Voilà un super bateau."
+[[rooms.riviere.actions]]
+label = "Nager"
+when = "!boat"
+say = "Brrr! L'eau est froide et elle va trop vite. Il te faut un bateau."
+[[rooms.riviere.actions]]
+label = "Prendre le bateau"
+when = "boat tilou_ok"
+say = "Tilou et toi, vous montez sur la feuille. Plouf, plouf... Vous voilà de l'autre côté!"
+go = "vallee"
+[[rooms.riviere.actions]]
+label = "Prendre le bateau"
+when = "boat !tilou_ok"
+say = "Attends! Tu ne vas pas partir sans Tilou. Il est resté dans la clairière."
+[[rooms.riviere.actions]]
+label = "Vers la clairière"
+go = "clairiere"
+
+[rooms.vallee]
+title = "La vallée du volcan"
+text = "Le volcan fait «Boum, boum». Un énorme dino dort en travers du chemin. C'est Ronron! «Ronnn... pschhh...»"
+art = [
+  ["sky", "dusk", 32],
+  ["volcano", 56, 32, 22],
+  ["ellipse", "A", 54, 0, 66, 6],
+  ["ground", "rock", 32],
+  ["line", "F", 56, 32, 50, 49],
+  ["line", "R", 57, 32, 51, 49],
+  ["sprite", "ronron_dort", 22, 30, {when = "!ronron_awake"}],
+  ["sprite", "zz", 40, 26, {when = "!ronron_awake"}],
+  ["sprite", "zz", 46, 20, {when = "!ronron_awake"}],
+  ["sprite", "ronron", 60, 34, {when = "ronron_awake"}],
+  ["sprite", "tilou", 6, 38],
+  ["sprite", "parrot", 4, 18],
+]
+[[rooms.vallee.texts]]
+when = "ronron_awake"
+text = "Le volcan fume tout doucement. Ronron est réveillé. «Le nid de ta maman? Il est en haut. Venez!»"
+[[rooms.vallee.actions]]
+label = "Demander à Kiki"
+do = ["hint"]
+[[rooms.vallee.actions]]
+label = "Pousser Ronron"
+when = "!ronron_awake"
+say = "Tu pousses, tu pousses... Ronron ne bouge pas du tout. Il est bien trop gros!"
+[[rooms.vallee.actions]]
+label = "Crier fort"
+when = "!ronron_awake"
+say = "«Debout!» Ronron grogne et se tourne. «Ronnn...» Il n'aime pas qu'on crie. Essaie autre chose!"
+[[rooms.vallee.actions]]
+label = "Chanter"
+when = "!ronron_awake !knows_song"
+say = "Tu chantes... mais Ronron ronfle encore. Ce n'est pas la bonne chanson. Qui en connaît une?"
+[[rooms.vallee.actions]]
+label = "Chanter"
+when = "!ronron_awake knows_song"
+do = ["set ronron_awake"]
+say = "«Lala-lou, le soleil est debout!» Ronron s'étire et bâille. «Oh, quelle jolie chanson! Bonjour!»"
+[[rooms.vallee.actions]]
+label = "Monter au nid"
+when = "ronron_awake"
+go = "nid"
+[[rooms.vallee.actions]]
+label = "Retour en bateau"
+go = "riviere"
+
+[rooms.nid]
+title = "Le nid"
+text = "Tout en haut de la colline, voici le nid de Tilou! Mais il est vide. Maman n'est pas là..."
+art = [
+  ["sky", "dusk", 49],
+  ["sun", 66, 30],
+  ["hill", "G", -20, 100, 30],
+  ["tree", "palm", 70, 40, 18],
+  ["sprite", "grand_nid", 28, 30],
+  ["sprite", "tilou", 32, 22],
+  ["sprite", "ronron", 4, 26],
+  ["sprite", "parrot", 56, 22],
+]
+[[rooms.nid.actions]]
+label = "Demander à Kiki"
+do = ["hint"]
+[[rooms.nid.actions]]
+label = "Appeler Maman"
+say = "Tilou appelle: «Maman!» Sa petite voix est toute douce. Personne ne répond... Il faut une grosse voix!"
+[[rooms.nid.actions]]
+label = "Demander à Ronron"
+do = ["end fin"]
+[[rooms.nid.actions]]
+label = "Redescendre"
+go = "vallee"
+
+[rooms.fin]
+title = "Tous au nid!"
+final = true
+text = "«ROAAAR!» fait Ronron. Maman dino arrive en courant! Gros câlin pour Tilou. «Merci, petit héros!» Fin!"
+art = [
+  ["sky", "night", 49],
+  ["moon", 66, 4],
+  ["hill", "G", -20, 100, 30],
+  ["sprite", "maman", 22, 24],
+  ["sprite", "grand_nid", 24, 34],
+  ["sprite", "tilou", 42, 28, "flip"],
+  ["sprite", "coeur", 37, 15],
+  ["sprite", "ronron", 60, 30, "flip"],
+  ["sprite", "parrot", 4, 22],
+]

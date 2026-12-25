@@ -1,0 +1,937 @@
+# The Last Shift: a long space comedy-mystery for grown-ups (English).
+# You haul crate 4471 to Grindle-7, a tired asteroid mine on a union go-slow.
+# Nobody can sign for it: the Duty Officer is... complicated.
+
+[meta]
+title = "The Last Shift"
+lang = "en"
+audience = "adults"
+start = "cab"
+cover = "alcove"
+intro = "Crate 4471, consignee: DUTY OFFICER, GRINDLE-7. Signature required. You dock at a rock that smells of drill oil and grievances. How hard can one signature be?"
+walkthrough = [
+  "Take the slip", "Read the logbook", "Climb down", "Concourse", "Vending alcove", "Read the sign", "Talk to VEND-O",
+  "\"You're a machine\"", "Back to concourse", "Ring B", "Zero-g gym", "Give the Gritcola",
+  "Push off the wall", "Back to Ring B", "Greenhouse", "Give the seeds", "Back to Ring B",
+  "Concourse", "Canteen", "Read the minutes", "Give Dot the lemon", "Back to concourse",
+  "Ring B", "Locker room", "Rennick's locker", "Server cupboard", "Ask: office safe",
+  "Ask: Duty Officer", "Back to lockers", "Back to Ring B", "Ore lift", "Go down", "Drill face",
+  "Talk to Rennick", "Back to shaft", "Cold store", "Read the log", "Back to shaft", "Ore lift",
+  "Go up", "Duty office", "Open the safe", "Dial 7042", "Back to Ring B", "Concourse",
+  "Vending alcove", "Swear in VEND-O", "Hand over the slip", "Back to concourse", "Docking bay",
+  "Open the crate",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+vendo = [
+  "AAAAAAAAAAAA",
+  "ARRRRRRRRRRA",
+  "ARKKKKKKKKRA",
+  "ARKYYKKYYKRA",
+  "ARKKKKKKKKRA",
+  "ARKKYYYYKKRA",
+  "ARRRRRRRRRRA",
+  "AIRIGIFIYIIA",
+  "AIIIIIIIIIIA",
+  "AIGIYIRIBIIA",
+  "AIIIIIIIIIIA",
+  "AIFIBIGIRIIA",
+  "AIIIIIIIIIIA",
+  "ARRRRRRRRRRA",
+  "ARKKKKKKWWRA",
+  "ARRRRRRRRRRA",
+  "AAAAAAAAAAAA",
+  "AA........AA",
+]
+crate = [
+  "oooooooooooo",
+  "oOOOOOOOOOOo",
+  "oOoOOOOOOoOo",
+  "oOOoOWWOoOOo",
+  "oOOOoWWoOOOo",
+  "oOOOOooOOOOo",
+  "oOOOoOOoOOOo",
+  "oOOoOOOOoOOo",
+  "oOoOOOOOOoOo",
+  "oOOOOOOOOOOo",
+  "oooooooooooo",
+]
+crate_open = [
+  "oOOOOOOOOOOo",
+  "oooooooooooo",
+  "............",
+  "oooooooooooo",
+  "oKoKoKoKoKoo",
+  "ooOoOoOoOoOo",
+  "oOOOOOOOOOOo",
+  "oOOOWWWWOOOo",
+  "oOOOOOOOOOOo",
+  "oooooooooooo",
+]
+terminal = [
+  "AAAAAAAAAAAA",
+  "AKKKKKKKKKKA",
+  "AKGGGGGKKKKA",
+  "AKKKKKKKKKKA",
+  "AKGGGKGGGGKA",
+  "AKKKKKKKKKKA",
+  "AKGGGGGGKKKA",
+  "AKKKKKKKKKKA",
+  "AAAAAAAAAAAA",
+  "....AAAA....",
+  "...AAAAAA...",
+]
+hauler = [
+  "......AAAAAAAAAAAAAA....",
+  ".....ASSSAAAAAAAAAAAAA..",
+  "....ASSSSAAFFFFFFFFAAAA.",
+  "AAAAAAAAAAAFFFFFFFFAAAAA",
+  "AWWWWWWWWAAFFFFFFFFAAAAA",
+  "AAAAAAAAAAAAAAAAAAAAAAAA",
+  ".AAKKA.........AKKA.AA..",
+  "..KK............KK......",
+]
+drill = [
+  "AAAAAAA.....",
+  "AYYYYYAA....",
+  "AYKKKYAAWW..",
+  "AYYYYYAAWWWW",
+  "AYKKKYAAWWWW",
+  "AYYYYYAAWW..",
+  "AAAAAAA.....",
+  ".oo...oo....",
+]
+lift = [
+  "AAAAAAAAAAAAAAAA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "A.A.A.A.A.A.A.AA",
+  "AAAAAAAAAAAAAAAA",
+]
+safe = [
+  "AAAAAAAAAA",
+  "AKKKKKKKKA",
+  "AKAAAAAAKA",
+  "AKAAYYAAKA",
+  "AKAYKKYAKA",
+  "AKAAYYAAKA",
+  "AKAAAAAAKA",
+  "AKKKKKKKKA",
+  "AAAAAAAAAA",
+]
+safe_open = [
+  "AAAAAAAAAA",
+  "AKKKKKKKKA",
+  "AKKKKKKKKA",
+  "AKKKKKKKKA",
+  "AKKKKKKKKA",
+  "AKKKKKKKKA",
+  "AKKKKKKKKA",
+  "AKKKKKKKKA",
+  "AAAAAAAAAA",
+]
+bunk = [
+  "AAAAAAAAAAAAAAAAAAAA",
+  "AWWWWWWIIIIIIIIIIIIA",
+  "AAAAAAAAAAAAAAAAAAAA",
+  "A..................A",
+  "A..................A",
+  "AAAAAAAAAAAAAAAAAAAA",
+  "AWWWWWWBBBBBBBBBBBBA",
+  "AAAAAAAAAAAAAAAAAAAA",
+]
+locker = [
+  "BBBBBB",
+  "BAAAAB",
+  "BBBBBB",
+  "BAAAAB",
+  "BBBBBB",
+  "BBBBYB",
+  "BBBBBB",
+  "BBBBBB",
+  "BBBBBB",
+  "BBBBBB",
+  "BBBBBB",
+  "BBBBBB",
+]
+mug = ["W.W...", ".W.W..", "WWWWW.", "WFFFWW", "WFFFW.", "WWWWWW", ".WWWW."]
+lemon = ["..g...", ".YYYY.", "YYYYYY", "YYYYYY", ".YYYY."]
+sealmark = [".RRR.", "RRYRR", "RYYYR", "RRYRR", ".RRR."]
+banner = [
+  "RRRRRRRRRRRRRRRRRR",
+  "RRWRRRRRRRRRWWWRRR",
+  "RRWRRRRRRRRRWRWRRR",
+  "RRWRRRRRRRRRWWWRRR",
+  "RRWRRRRRRRRRRRWRRR",
+  "RRWWWRRRRRRRWWWRRR",
+  "RRRRRRRRRRRRRRRRRR",
+]
+
+# ---------------------------------------------------------------- icons
+[icons]
+slip = [
+  "............",
+  "..WWWWWWWW..",
+  "..WAAAAAAW..",
+  "..WWWWWWWW..",
+  "..WAAAAWWW..",
+  "..WWWWWWWW..",
+  "..WAAAWWWW..",
+  "..WWWWWRRW..",
+  "..WWWWWRRW..",
+  "............",
+]
+slip_signed = [
+  "............",
+  "..WWWWWWWW..",
+  "..WAAAAAAW..",
+  "..WWWWWWWW..",
+  "..WAAAAWWW..",
+  "..WWWWWWWW..",
+  "..WAAAWWWW..",
+  "..WWWGGGGW..",
+  "..WWWGGGGW..",
+  "............",
+]
+gritcola = [
+  "............",
+  "....AAAA....",
+  "...RRRRRR...",
+  "...RRRRRR...",
+  "...RWWWWR...",
+  "...RWRRWR...",
+  "...RWWWWR...",
+  "...RRRRRR...",
+  "....AAAA....",
+  "............",
+]
+seeds = [
+  "............",
+  "...YYYYYY...",
+  "..YWWWWWWY..",
+  "..YWRRGGWY..",
+  "..YWRRGGWY..",
+  "..YWWGGWWY..",
+  "..YWWWWWWY..",
+  "..YYYYYYYY..",
+  "............",
+  "............",
+]
+lemon = [
+  "............",
+  "......g.....",
+  ".....gg.....",
+  "...YYYYY....",
+  "..YYYYYWY...",
+  ".YYYYYYYYY..",
+  "..YYYYYYY...",
+  "...YYYYY....",
+  "............",
+  "............",
+]
+unioncard = [
+  "............",
+  "............",
+  "RRRRRRRRRRR.",
+  "RWWWWRRRRRR.",
+  "RWWWWRWWWWR.",
+  "RWWWWRRRRRR.",
+  "RRRRRRWWWWR.",
+  "RRRRRRRRRRR.",
+  "............",
+  "............",
+]
+liftcard = [
+  "............",
+  "............",
+  "YYYYYYYYYYY.",
+  "YKKKKKKKKKY.",
+  "YYYYYYYYYYY.",
+  "YYYYYYYKKKY.",
+  "YYYYYYYKKKY.",
+  "YYYYYYYYYYY.",
+  "............",
+  "............",
+]
+officecard = [
+  "............",
+  "............",
+  "BBBBBBBBBBB.",
+  "BWWWBBBBBBB.",
+  "BWWWBBBBBBB.",
+  "BBBBBBIIIIB.",
+  "BBBBBBIIIIB.",
+  "BBBBBBBBBBB.",
+  "............",
+  "............",
+]
+seal = [
+  "............",
+  "....oooo....",
+  "....oOOo....",
+  "....oOOo....",
+  "...oooooo...",
+  "..RRRRRRRR..",
+  "..RRYYYYRR..",
+  "..RRRRRRRR..",
+  "............",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.slip]
+icon = "slip"
+text = "Delivery slip, crate 4471. CONSIGNEE: DUTY OFFICER. Signature box: empty, and smug about it."
+[[items.slip.use]]
+when = "signed"
+say = "Signed: a green ACCEPTED stamp and a smell of hot plastic. Crate 4471 is officially someone's problem."
+
+[items.gritcola]
+icon = "gritcola"
+text = "A can of Gritcola. Contains real asteroid minerals, says the can, as if that were a selling point."
+
+[items.seeds]
+icon = "seeds"
+text = "Heirloom tomato seeds, confiscated from a gym vent. Someone was farming in there. Ambitious."
+
+[items.lemon]
+icon = "lemon"
+text = "A real lemon, grown on a rock in space. It is the most expensive fruit you will ever hold."
+
+[items.unioncard]
+icon = "unioncard"
+text = "Guest card, Asteroid Miners Local 9. Valid for one shift. On the back: AN INJURY TO ONE IS PAPERWORK FOR ALL."
+
+[items.liftcard]
+icon = "liftcard"
+text = "Yellow ore lift card. Slightly sweaty. Somebody lost it during zero-g spin class."
+
+[items.officecard]
+icon = "officecard"
+text = "Blue card: DUTY OFFICE. The photo on it is Rennick, looking like a man who has read too many forms."
+
+[items.seal]
+icon = "seal"
+text = "The Duty Officer's seal. To swear someone in, press it on them. Rules say 'on them'. Rules are vague."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!has:gritcola !gave_cola"
+text = "MANIFEST: «LINE 1: 1x HAULER, THIRSTY. NOTE: VENDING UNIT VEND-O ACCEPTS HONESTY AS PAYMENT. SEE ITS SIGN.»"
+[[hints]]
+when = "has:gritcola"
+text = "MANIFEST: «LINE 1: 1x GRITCOLA. CONSIGNEE: COACH ILSE, ZERO-G GYM, RING B. STATUS: SHE IS PARCHED.»"
+[[hints]]
+when = "!has:liftcard"
+text = "MANIFEST: «LINE 1: 1x LIFT CARD (YELLOW). LOCATION: GYM CEILING. METHOD: PUSH OFF THE WALL.»"
+[[hints]]
+when = "has:seeds"
+text = "MANIFEST: «LINE 1: 1x SEED PACKET. CONSIGNEE: V. MARLOW, GREENHOUSE. SHE HAS FEELINGS ABOUT TOMATOES.»"
+[[hints]]
+when = "has:lemon"
+text = "MANIFEST: «LINE 1: 1x LEMON. CONSIGNEE: D. OKAFOR, UNION REP, CANTEEN. TEA STATUS: CRITICAL.»"
+[[hints]]
+when = "!has:unioncard !has:officecard"
+text = "MANIFEST: «LINE 1: 1x HAULER, NON-UNION. NOTE: NOBODY TALKS TO YOU DURING THE GO-SLOW. TRY THE GYM.»"
+[[hints]]
+when = "!has:officecard"
+text = "MANIFEST: «LINE 1: 1x FORMER DUTY OFFICER (RENNICK). LOCATION: DRILL FACE, BELOW. HAS: BLUE CARD.»"
+[[hints]]
+when = "!has:seal !read_note"
+text = "MANIFEST: «LINE 1: 1x SAFE COMBINATION. LOCATION: RENNICK'S HEAD, AND HIS LOCKER. LOCKER ROOM, RING B.»"
+[[hints]]
+when = "!has:seal !asked_safe"
+text = "MANIFEST: «LINE 1: 1x QUERY. ASK THE CORE ABOUT THE OFFICE SAFE. SERVER CUPBOARD, VIA THE LOCKER ROOM.»"
+[[hints]]
+when = "!has:seal"
+text = "MANIFEST: «LINE 1: 1x SAFE, DUTY OFFICE. DIAL THE QUANTITIES OF MY SAFE MANIFEST, TOP TO BOTTOM.»"
+[[hints]]
+when = "!sworn"
+text = "MANIFEST: «LINE 1: 1x SEAL. CONSIGNEE: 'V.', SEE MOTION 14. HOURS WORKED: 8,760 A YEAR. NO DAYS OFF.»"
+[[hints]]
+when = "!signed"
+text = "MANIFEST: «LINE 1: 1x SLIP, UNSIGNED. CONSIGNEE: THE NEW DUTY OFFICER. YOU KNOW WHERE IT STANDS.»"
+[[hints]]
+text = "MANIFEST: «LINE 1: 1x CRATE 4471, SIGNED. ACTION: OPEN IT. DOCKING BAY. AT LAST.»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.cab]
+title = "Your cab"
+text = "The cab of your hauler, the Patient Mule. Coffee rings, a logbook, and a slip for crate 4471. The crate waits in the bay below."
+art = [
+  ["room", "metal", "metal", 38],
+  ["rect", "K", 6, 4, 74, 22],
+  ["stars", 7],
+  ["dot", "W", 20, 8], ["dot", "W", 50, 14], ["dot", "W", 66, 6],
+  ["ellipse", "A", 46, 8, 64, 20],
+  ["dot", "K", 52, 12], ["dot", "K", 58, 16],
+  ["rect", "N", 4, 24, 76, 30],
+  ["dot", "R", 12, 27], ["dot", "G", 16, 27], ["dot", "Y", 20, 27], ["dot", "G", 60, 27],
+  ["rect", "o", 28, 26, 42, 29],
+  ["sprite", "mug", 50, 23],
+  ["sprite", "astronaut", 34, 34],
+]
+[[rooms.cab.actions]]
+label = "Take the slip"
+when = "!has:slip"
+do = ["give slip"]
+say = "You pocket the delivery slip. Signature box: empty. It has been empty for a long time, by the look of the coffee rings."
+[[rooms.cab.actions]]
+label = "Read the logbook"
+say = "CRATE 4471, GRINDLE-7. DELIVERY ATTEMPT 7. You don't remember attempts 1 to 6. Long-haul does that to a person."
+[[rooms.cab.actions]]
+label = "Climb down"
+go = "dock"
+[[rooms.cab.actions]]
+label = "Undock and leave"
+when = "!signed"
+do = ["end gone"]
+
+[rooms.dock]
+title = "Docking bay"
+text = "A hangar held together by tape. Crate 4471 sits on a trolley. A terminal blinks: MANIFEST, the station AI, ready for queries."
+art = [
+  ["room", "metal", "metal", 36],
+  ["rect", "K", 0, 4, 34, 22],
+  ["stars", 3],
+  ["sprite", "hauler", 4, 10],
+  ["rect", "F", 0, 23, 34, 24],
+  ["sprite", "crate", 44, 26, {when = "!opened"}],
+  ["sprite", "crate_open", 44, 27, {when = "opened"}],
+  ["rect", "A", 42, 37, 58, 38],
+  ["dot", "K", 44, 39], ["dot", "K", 56, 39],
+  ["sprite", "terminal", 64, 20],
+  ["sprite", "astronaut", 30, 30],
+]
+[[rooms.dock.actions]]
+label = "Ask MANIFEST"
+do = ["hint"]
+say = "You type HELP. The terminal prints:"
+[[rooms.dock.actions]]
+label = "Open the crate"
+when = "!signed"
+say = "A red light: OPENING AN UNSIGNED CONSIGNMENT IS A FINE OF 400 CREDITS. You let go of the crowbar."
+[[rooms.dock.actions]]
+label = "Open the crate"
+when = "signed"
+do = ["set opened", "take slip", "end party"]
+[[rooms.dock.actions]]
+label = "Concourse"
+go = "concourse"
+[[rooms.dock.actions]]
+label = "Back to the cab"
+go = "cab"
+
+[rooms.concourse]
+title = "Concourse"
+text = "The heart of Grindle-7: a corridor with ambitions. Paper signs: GO-SLOW DAY 91. NO COFFEE, NO COOPERATION. A miner yawns at you."
+art = [
+  ["room", "plaster", "metal", 34],
+  ["door", 4, 14, 12, 20, "A"],
+  ["door", 64, 14, 12, 20, "A"],
+  ["rect", "W", 22, 8, 36, 16], ["line", "R", 24, 11, 34, 11], ["line", "K", 24, 13, 32, 13],
+  ["rect", "W", 42, 6, 56, 14], ["line", "K", 44, 9, 54, 9], ["line", "R", 44, 11, 52, 11],
+  ["sprite", "kid", 40, 34, {tint = {F = "F", B = "o", o = "K"}}],
+  ["sprite", "astronaut", 20, 33],
+]
+[[rooms.concourse.actions]]
+label = "Talk to the miner"
+say = "«Ninety-one days without coffee. Management lost the shipment. Or stole it. Either way, we're going slow. Very slow.»"
+[[rooms.concourse.actions]]
+label = "Vending alcove"
+go = "alcove"
+[[rooms.concourse.actions]]
+label = "Canteen"
+go = "canteen"
+[[rooms.concourse.actions]]
+label = "Crew quarters"
+go = "quarters"
+[[rooms.concourse.actions]]
+label = "Ring B"
+go = "ring"
+[[rooms.concourse.actions]]
+label = "Docking bay"
+go = "dock"
+
+[rooms.alcove]
+title = "Vending alcove"
+text = "A tall red vending machine glows in a niche. Its screen-face frowns. «I am VEND-O. Don't touch the glass. I have opinions.»"
+art = [
+  ["room", "metal", "carpet", 40],
+  ["rect", "N", 22, 0, 58, 40],
+  ["sprite", "vendo", 28, 3, {scale = 2}],
+  ["rect", "Y", 22, 0, 58, 1, {when = "sworn"}],
+  ["sprite", "sealmark", 30, 30, {when = "sworn"}],
+  ["sprite", "astronaut", 64, 37],
+]
+[[rooms.alcove.texts]]
+when = "sworn"
+text = "VEND-O stands taller somehow, the red seal pressed on its glass. «Acting Duty Officer. Finally. I'd salute, but, you know. No arms.»"
+[[rooms.alcove.texts]]
+when = "riddle_open"
+text = "VEND-O: «A test, hauler. Everyone lies to me so I'll drop a free can. So tell me, honestly. What am I?»"
+[[rooms.alcove.actions]]
+label = "Read the sign"
+say = "Taped to VEND-O, in neat print: NO FLATTERY. I KNOW WHAT I AM. Underneath, smaller: ALSO NO KICKING."
+[[rooms.alcove.actions]]
+label = "Talk to VEND-O"
+when = "!gave_free !riddle_open"
+do = ["set riddle_open"]
+say = "«Non-members pay in honesty during the go-slow. Everyone lies to me so I'll drop a free can. So tell me. What am I?»"
+[[rooms.alcove.actions]]
+label = "\"A dear friend\""
+when = "riddle_open"
+do = ["clear riddle_open"]
+say = "«Flattery. Dreadful.» The screen shows a frowning face. «Read the sign, hauler. Then try again.»"
+[[rooms.alcove.actions]]
+label = "\"You're a machine\""
+when = "riddle_open"
+do = ["clear riddle_open", "set gave_free", "give gritcola"]
+say = "«Correct. A machine. A good one.» Clunk: a can of Gritcola drops. «Honesty is rare on this rock. Enjoy.»"
+[[rooms.alcove.actions]]
+label = "\"A person, surely\""
+when = "riddle_open"
+do = ["clear riddle_open"]
+say = "«I have a coin slot, hauler. Don't patronise me.» It sulks for a full second. «Try again.»"
+[[rooms.alcove.actions]]
+label = "Talk to VEND-O"
+when = "gave_free !sworn"
+say = "«I was elected, you know. Motion 14. Never sworn in, though: no seal, no signature. Rules. I love rules.»"
+[[rooms.alcove.actions]]
+label = "Swear in VEND-O"
+when = "has:seal !sworn"
+do = ["set sworn", "take seal"]
+say = "You press the seal on its glass. «I, VEND-O, will serve this rock 8,760 hours a year, as always.» The screen beams."
+[[rooms.alcove.actions]]
+label = "Hand over the slip"
+when = "sworn has:slip !signed"
+do = ["set signed"]
+say = "VEND-O swallows the slip through its bill slot. Whirr. It comes back stamped ACCEPTED. «Crate 4471. At last. Open it.»"
+[[rooms.alcove.actions]]
+label = "Hand over the slip"
+when = "!sworn has:slip"
+say = "VEND-O spits the slip back. «Not my job. Not yet. I'd need to be sworn in, and the seal is locked in the office.»"
+[[rooms.alcove.actions]]
+label = "Back to concourse"
+when = "!riddle_open"
+go = "concourse"
+
+[rooms.canteen]
+title = "Canteen"
+text = "Long tables, a dead coffee machine with a black ribbon on it. Dot Okafor, the union rep, sips hot water and glares at the world."
+art = [
+  ["room", "plaster", "stone", 32],
+  ["sprite", "banner", 32, 3],
+  ["rect", "A", 4, 14, 16, 32], ["rect", "K", 6, 16, 14, 22], ["line", "K", 4, 12, 16, 12],
+  ["poly", "K", [8, 10, 12, 10, 10, 13]],
+  ["rect", "o", 24, 34, 70, 37], ["line", "o", 28, 37, 28, 44], ["line", "o", 66, 37, 66, 44],
+  ["sprite", "kid", 50, 22, {tint = {F = "R", o = "K"}, when = "!dot_happy"}],
+  ["sprite", "kid", 50, 22, {tint = {F = "R", o = "K", K = "o"}, when = "dot_happy"}],
+  ["sprite", "mug", 40, 27],
+  ["sprite", "astronaut", 6, 36],
+]
+[[rooms.canteen.texts]]
+when = "dot_happy"
+text = "Dot sips lemon tea with her eyes closed. The dead coffee machine still wears its black ribbon. The minutes are pinned up."
+[[rooms.canteen.actions]]
+label = "Talk to Dot"
+when = "!dot_happy"
+say = "«Not to scabs, not during a go-slow. Unless...» She stares at her hot water. «Ninety days I've wanted a slice of real lemon.»"
+[[rooms.canteen.actions]]
+label = "Talk to Dot"
+when = "dot_happy"
+say = "«The beans were due 91 days ago. Never came. Management says they sent it. The Duty Officer would know, if we had one.»"
+[[rooms.canteen.actions]]
+label = "Give Dot the lemon"
+when = "has:lemon"
+do = ["take lemon", "set dot_happy", "give unioncard"]
+say = "She drops a slice in her mug and sighs like a pressure valve. «Fine. Guest membership. Local 9. Don't make me regret it.»"
+[[rooms.canteen.actions]]
+label = "Read the minutes"
+do = ["set read_minutes"]
+say = "MOTION 14: Rennick has resigned. Elect our most reliable member, 'V.', as acting Duty Officer. CARRIED, 31-0. 'V.' abstained."
+[[rooms.canteen.actions]]
+label = "Back to concourse"
+go = "concourse"
+
+[rooms.quarters]
+title = "Crew quarters"
+text = "Bunks stacked three high. Someone snores the union anthem. An empty bunk is labelled RENNICK, with a note taped to the pillow."
+art = [
+  ["room", "metal", "carpet", 40],
+  ["sprite", "bunk", 4, 6],
+  ["sprite", "bunk", 4, 18],
+  ["sprite", "bunk", 4, 30],
+  ["sprite", "bunk", 50, 6],
+  ["sprite", "bunk", 50, 18],
+  ["rect", "F", 54, 24, 62, 25],
+  ["rect", "W", 14, 32, 18, 34],
+  ["sprite", "astronaut", 34, 36],
+]
+[[rooms.quarters.actions]]
+label = "Read the note"
+say = "«Gone down to the drill face. Rocks don't file complaints. Happier already. Don't come looking. (Bring biscuits.) -- R.»"
+[[rooms.quarters.actions]]
+label = "Look at the photo"
+say = "A photo of the union vote: 31 raised hands, and in the corner a red glow wearing a paper sash. Blurry. Someone sneezed."
+[[rooms.quarters.actions]]
+label = "Back to concourse"
+go = "concourse"
+
+[rooms.ring]
+title = "Ring B"
+text = "A curved corridor round the rock. Doors: gym, greenhouse, locker room, the Duty office (blue lock), and the ore lift (yellow lock)."
+art = [
+  ["room", "metal", "metal", 36],
+  ["poly", "A", [0, 36, 80, 36, 80, 40, 0, 44]],
+  ["door", 2, 18, 10, 18, "G"],
+  ["door", 16, 18, 10, 18, "S"],
+  ["door", 30, 18, 10, 18, "R"],
+  ["door", 44, 18, 10, 18, "B"],
+  ["rect", "K", 60, 22, 75, 36],
+  ["sprite", "lift", 60, 24, {tint = {A = "Y"}}],
+  ["rect", "Y", 60, 20, 75, 22],
+  ["sprite", "astronaut", 34, 38],
+]
+[[rooms.ring.actions]]
+label = "Zero-g gym"
+go = "gym"
+[[rooms.ring.actions]]
+label = "Greenhouse"
+go = "greenhouse"
+[[rooms.ring.actions]]
+label = "Locker room"
+when = "has:unioncard"
+go = "lockers"
+[[rooms.ring.actions]]
+label = "Locker room"
+when = "!has:unioncard"
+say = "The door has a sticker: LOCAL 9 MEMBERS ONLY. It says nothing about guests, but it says it firmly."
+[[rooms.ring.actions]]
+label = "Duty office"
+when = "has:officecard"
+go = "office"
+[[rooms.ring.actions]]
+label = "Duty office"
+when = "!has:officecard"
+say = "A blue card reader. On the door: DUTY OFFICE, and under it in marker: VACANT. ASK THE ROCKS."
+[[rooms.ring.actions]]
+label = "Ore lift"
+when = "has:liftcard"
+go = "lift"
+[[rooms.ring.actions]]
+label = "Ore lift"
+when = "!has:liftcard"
+say = "A yellow card reader blinks NO CARD. A poster: LOST: YELLOW LIFT CARD, LAST SEEN AT SPIN CLASS."
+[[rooms.ring.actions]]
+label = "Concourse"
+go = "concourse"
+
+[rooms.gym]
+title = "Zero-g gym"
+text = "No gravity, lots of sweat. Coach Ilse floats upside down, yelling encouragement at nobody. Something yellow drifts by the ceiling."
+art = [
+  ["room", "metal", "metal", 48],
+  ["rect", "F", 0, 46, 80, 47],
+  ["line", "W", 0, 12, 80, 12],
+  ["rect", "Y", 52, 4, 57, 7, {when = "!has:liftcard"}],
+  ["sprite", "kid", 22, 14, {tint = {F = "Y", o = "F"}, flip = true}],
+  ["rect", "A", 60, 30, 76, 32],
+  ["rect", "K", 60, 26, 62, 36], ["rect", "K", 74, 26, 76, 36],
+  ["sprite", "astronaut", 8, 32, {when = "!coached"}],
+  ["sprite", "astronaut", 44, 14, {when = "coached"}],
+]
+[[rooms.gym.actions]]
+label = "Talk to Ilse"
+when = "!coached"
+say = "«No talking, scab! Only drinking! Which I can't, because VEND-O hates me. Bring me a drink and I'll teach you to fly.»"
+[[rooms.gym.actions]]
+label = "Talk to Ilse"
+when = "coached"
+say = "«Push off, tuck, grab! You're a natural. Well, you're adequate. Adequate is a natural, out here.»"
+[[rooms.gym.actions]]
+label = "Give the Gritcola"
+when = "has:gritcola"
+do = ["take gritcola", "set coached", "set gave_cola", "give seeds"]
+say = "She drinks it in one floating gulp. «Bless. Push off the wall, tuck, grab. And take these seeds: found 'em in a vent.»"
+[[rooms.gym.actions]]
+label = "Push off the wall"
+when = "coached !has:liftcard"
+do = ["give liftcard"]
+say = "Push, tuck, glide... grab! You catch the yellow thing: an ore lift card. You land on the ceiling with dignity. Mostly."
+[[rooms.gym.actions]]
+label = "Push off the wall"
+when = "!coached"
+say = "You push. You spin. You spin some more. Ilse sighs. «Pathetic. Bring me a drink and I'll teach you.»"
+[[rooms.gym.actions]]
+label = "Back to Ring B"
+go = "ring"
+
+[rooms.greenhouse]
+title = "Greenhouse"
+text = "Pipes, grow lamps, and one small lemon tree treated like royalty. Vera Marlow, botanist, glares at an empty planter labelled TOMATO."
+art = [
+  ["room", "plaster", "dirt", 38],
+  ["rect", "I", 6, 2, 74, 4],
+  ["rect", "Y", 12, 5, 20, 6], ["rect", "Y", 36, 5, 44, 6], ["rect", "Y", 60, 5, 68, 6],
+  ["tree", "round", 20, 38, 22],
+  ["dot", "Y", 16, 22, {when = "!has:lemon !dot_happy"}],
+  ["dot", "Y", 24, 26], ["dot", "Y", 18, 28],
+  ["rect", "O", 50, 34, 70, 40],
+  ["tree", "fern", 60, 34, 8, {when = "planted"}],
+  ["sprite", "kid", 38, 28, {tint = {F = "G", o = "Y"}}],
+  ["sprite", "astronaut", 2, 37],
+]
+[[rooms.greenhouse.actions]]
+label = "Talk to Vera"
+when = "!planted"
+say = "«Someone stole my tomato seeds. Heirloom. Irreplaceable. Bring them back and I'll give you anything. Within reason. Not the tree.»"
+[[rooms.greenhouse.actions]]
+label = "Give the seeds"
+when = "has:seeds"
+do = ["take seeds", "set planted", "give lemon"]
+say = "«My babies!» She plants them at once. «Here. A lemon. The tree gives one a month. Don't tell anyone, or there'll be a motion.»"
+[[rooms.greenhouse.actions]]
+label = "Ask about V."
+when = "read_minutes"
+say = "«Me? 'V.'? They asked. I said no: I take Sundays off. They wanted the one who never does. Who never sleeps. Who hums.»"
+[[rooms.greenhouse.actions]]
+label = "Swear in Vera"
+when = "has:seal"
+say = "She steps back from the seal. «Absolutely not. I declined. Motion 14 went to the other V. The red one. The one that hums.»"
+[[rooms.greenhouse.actions]]
+label = "Back to Ring B"
+go = "ring"
+
+[rooms.lockers]
+title = "Locker room"
+text = "Blue lockers, union stickers, and a smell you could lean on. One locker says RENNICK. A humming cupboard at the back says SERVER."
+art = [
+  ["room", "metal", "stone", 38],
+  ["sprite", "locker", 4, 10, {scale = 2}],
+  ["sprite", "locker", 18, 10, {scale = 2}],
+  ["sprite", "locker", 32, 10, {scale = 2, tint = {B = "S"}}],
+  ["rect", "W", 34, 14, 42, 17],
+  ["door", 60, 12, 14, 26, "K"],
+  ["dot", "G", 64, 16], ["dot", "G", 68, 16], ["dot", "R", 66, 20],
+  ["rect", "o", 6, 40, 40, 42],
+  ["sprite", "astronaut", 48, 34],
+]
+[[rooms.lockers.actions]]
+label = "Rennick's locker"
+do = ["set read_note"]
+say = "Inside: socks, one biscuit, a sticky note. «SAFE: ask the core for its safe manifest. Dial the quantities, top to bottom.»"
+[[rooms.lockers.actions]]
+label = "Server cupboard"
+go = "server"
+[[rooms.lockers.actions]]
+label = "Back to Ring B"
+go = "ring"
+
+[rooms.server]
+title = "Server cupboard"
+text = "MANIFEST's core: a fridge-sized box of blinking lights. A keyboard sits on top. It speaks only in shipping manifests."
+art = [
+  ["room", "metal", "metal", 42],
+  ["rect", "K", 18, 2, 62, 42],
+  ["box", "A", 18, 2, 62, 42],
+  ["dot", "G", 22, 6], ["dot", "G", 26, 6], ["dot", "R", 30, 6], ["dot", "G", 34, 6],
+  ["dot", "Y", 22, 12], ["dot", "G", 30, 12], ["dot", "G", 38, 12], ["dot", "R", 46, 12],
+  ["dot", "G", 26, 18], ["dot", "G", 42, 18], ["dot", "Y", 54, 18], ["dot", "G", 58, 6],
+  ["rect", "N", 24, 24, 56, 36],
+  ["line", "G", 26, 27, 50, 27], ["line", "G", 26, 30, 44, 30], ["line", "G", 26, 33, 52, 33],
+  ["sprite", "astronaut", 64, 38],
+]
+[[rooms.server.actions]]
+label = "Ask: office safe"
+do = ["set asked_safe"]
+say = "«SAFE MANIFEST. LINE 1: 7x DRILL BIT. LINE 2: 0x COFFEE (MISSING). LINE 3: 4x FORMS, BLANK. LINE 4: 2x SOCKS.»"
+[[rooms.server.actions]]
+label = "Ask: Duty Officer"
+say = "«CONSIGNEE: DUTY OFFICER. HOLDER: 'V.' PER MOTION 14. HEIGHT: 1.9 M. HOURS WORKED: 8,760 A YEAR. ARMS: 0.»"
+[[rooms.server.actions]]
+label = "Ask: crate 4471"
+say = "«CRATE 4471. ORIGIN: CERES. ATTEMPTS: 6x REFUSED, NO DUTY OFFICER. CONTENTS: CLASSIFIED (UNION). HAULER: YOU.»"
+[[rooms.server.actions]]
+label = "Ask: the coffee"
+say = "«ITEM: COFFEE, 40 KG. DUE: 91 DAYS AGO. STATUS: IN TRANSIT. STILL IN TRANSIT. VERY MUCH IN TRANSIT.»"
+[[rooms.server.actions]]
+label = "Back to lockers"
+go = "lockers"
+
+[rooms.office]
+title = "Duty office"
+text = "A desk buried in forms, a dead plant, and a wall safe with a four-digit dial. A mug reads WORLD'S OKAYEST DUTY OFFICER."
+art = [
+  ["room", "wood", "carpet", 36],
+  ["sprite", "safe", 58, 8, {scale = 2, when = "!safe_open"}],
+  ["sprite", "safe_open", 58, 8, {scale = 2, when = "safe_open"}],
+  ["rect", "R", 64, 18, 70, 20, {when = "safe_open !has:seal !sworn"}],
+  ["rect", "o", 6, 26, 44, 30], ["line", "o", 8, 30, 8, 40], ["line", "o", 42, 30, 42, 40],
+  ["rect", "W", 10, 20, 26, 26], ["rect", "W", 12, 18, 28, 24], ["line", "A", 14, 20, 26, 20],
+  ["sprite", "mug", 32, 19],
+  ["tree", "dead", 4, 26, 8],
+  ["sprite", "astronaut", 46, 36],
+]
+[[rooms.office.texts]]
+when = "safe_open"
+text = "A desk buried in forms, a dead plant, and an open wall safe. A mug reads WORLD'S OKAYEST DUTY OFFICER."
+[[rooms.office.actions]]
+label = "Open the safe"
+when = "!safe_open !dial_open"
+do = ["set dial_open"]
+say = "Four digits. A scratched note on the door: «RULE 1 OF THE DUTY OFFICE: ASK MANIFEST. ALWAYS ASK MANIFEST.»"
+[[rooms.office.actions]]
+label = "Dial 7042"
+when = "dial_open"
+do = ["clear dial_open", "set safe_open", "give seal"]
+say = "Click, clunk. Inside: the Duty Officer's seal, red as a fire alarm. You take it. Nobody else wanted it."
+[[rooms.office.actions]]
+label = "Dial 2407"
+when = "dial_open"
+do = ["clear dial_open"]
+say = "Bzzt. Wrong. Top to bottom, Rennick's note said. A little red light judges you."
+[[rooms.office.actions]]
+label = "Dial 1234"
+when = "dial_open"
+do = ["clear dial_open"]
+say = "Bzzt. The safe is offended. Rennick was tired, not stupid."
+[[rooms.office.actions]]
+label = "Dial 7402"
+when = "dial_open"
+do = ["clear dial_open"]
+say = "Bzzt. Close, but the coffee line comes second. It always does, apparently."
+[[rooms.office.actions]]
+label = "Back to Ring B"
+when = "!dial_open"
+go = "ring"
+
+[rooms.lift]
+title = "Ore lift"
+text = "A rattling cage on a cable, painted yellow once. A sign: MAX LOAD 2 TONNES OR 1 FOREMAN. The shaft drops into the dark."
+art = [
+  ["fill", "K"],
+  ["line", "A", 39, 0, 39, 8],
+  ["rect", "Y", 18, 8, 60, 10],
+  ["sprite", "lift", 18, 10, {scale = 3, tint = {A = "Y"}}],
+  ["rect", "Y", 18, 42, 60, 44],
+  ["sprite", "astronaut", 34, 30],
+  ["rect", "A", 66, 20, 76, 26], ["dot", "G", 69, 23], ["dot", "R", 73, 23],
+]
+[[rooms.lift.actions]]
+label = "Go down"
+go = "shaft"
+[[rooms.lift.actions]]
+label = "Go up"
+go = "ring"
+
+[rooms.shaft]
+title = "Main shaft"
+text = "Rock tunnel, strung with work lights. Somewhere a drill whines. Left: the drill face. Right: a frosted door marked COLD STORE."
+art = [
+  ["fill", "o"],
+  ["ellipse", "O", -10, 4, 90, 60],
+  ["ellipse", "K", 4, 12, 76, 60],
+  ["ground", "dirt", 42],
+  ["line", "A", 4, 12, 76, 12],
+  ["dot", "Y", 14, 13], ["dot", "Y", 40, 13], ["dot", "Y", 66, 13],
+  ["door", 60, 22, 12, 20, "I"],
+  ["sprite", "astronaut", 32, 30],
+  ["poly", "A", [4, 42, 14, 30, 20, 42]],
+]
+[[rooms.shaft.actions]]
+label = "Drill face"
+go = "drillface"
+[[rooms.shaft.actions]]
+label = "Cold store"
+go = "coldstore"
+[[rooms.shaft.actions]]
+label = "Ore lift"
+go = "lift"
+
+[rooms.drillface]
+title = "Drill face"
+text = "A wall of glittering rock and a drill the size of a van. Rennick, in an orange suit, drills with the calm of a man with no inbox."
+art = [
+  ["fill", "o"],
+  ["ground", "dirt", 40],
+  ["poly", "O", [0, 0, 24, 0, 18, 40, 0, 40]],
+  ["sprite", "crystal", 6, 10], ["sprite", "crystal", 10, 26], ["sprite", "gem", 4, 32],
+  ["sprite", "drill", 22, 14, {scale = 2}],
+  ["sprite", "astronaut", 56, 28, {tint = {W = "F"}}],
+  ["sprite", "astronaut", 66, 28],
+]
+[[rooms.drillface.actions]]
+label = "Talk to Rennick"
+when = "!has:unioncard !has:officecard"
+say = "He points at his union badge, then at you, then back at the rock. During a go-slow, he does not talk to non-members."
+[[rooms.drillface.actions]]
+label = "Talk to Rennick"
+when = "has:unioncard !has:officecard !got_card"
+do = ["give officecard", "set got_card"]
+say = "«A guest card. Fine. I quit the office: rocks don't need signatures. Take my blue card. The seal's in the safe.»"
+[[rooms.drillface.actions]]
+label = "Talk to Rennick"
+when = "got_card"
+say = "«The new Duty Officer is better than me. Never sleeps, never leaves. Doesn't even need coffee. Lucky thing.»"
+[[rooms.drillface.actions]]
+label = "Back to shaft"
+go = "shaft"
+
+[rooms.coldstore]
+title = "Cold store"
+text = "Frost on every shelf. One shelf is empty, labelled COFFEE: UNION PROPERTY, DO NOT TOUCH. A clipboard hangs from a frozen nail."
+art = [
+  ["room", "metal", "metal", 40],
+  ["rect", "I", 0, 0, 80, 2],
+  ["rect", "A", 4, 10, 76, 11], ["rect", "A", 4, 22, 76, 23], ["rect", "A", 4, 34, 76, 35],
+  ["sprite", "barrel", 8, 3], ["sprite", "barrel", 16, 3], ["sprite", "bundle", 60, 5],
+  ["rect", "W", 30, 16, 52, 21], ["line", "K", 32, 18, 50, 18],
+  ["sprite", "barrel", 62, 27],
+  ["rect", "O", 6, 26, 14, 33],
+  ["dot", "W", 20, 6], ["dot", "W", 44, 30], ["dot", "W", 70, 16],
+  ["sprite", "astronaut", 36, 38],
+]
+[[rooms.coldstore.actions]]
+label = "Read the log"
+say = "«Crate 4471 (coffee, 40 kg) refused: no Duty Officer to sign. Returned to hauler. x6.» The hauler's name is yours."
+[[rooms.coldstore.actions]]
+label = "Back to shaft"
+go = "shaft"
+
+[rooms.gone]
+title = "Attempt 8"
+final = true
+text = "You undock. Crate 4471 rides along, unsigned. Somewhere, a logbook clears its throat and writes: DELIVERY ATTEMPT 8. Try again."
+art = [
+  ["sky", "space", 49],
+  ["planet", 14, 36, 12, "A"],
+  ["dot", "K", 10, 32], ["dot", "K", 18, 40],
+  ["sprite", "hauler", 44, 12],
+  ["dot", "F", 42, 16], ["dot", "Y", 40, 17],
+]
+
+[rooms.party]
+title = "The last shift"
+final = true
+text = "Crowbar, creak: coffee, 40 kg. Crate 4471 was the missing shipment all along. The go-slow ends. VEND-O dispenses the first cup."
+art = [
+  ["room", "plaster", "stone", 34],
+  ["sprite", "banner", 32, 2],
+  ["sprite", "vendo", 4, 6, {scale = 1}],
+  ["sprite", "sealmark", 6, 14],
+  ["sprite", "crate_open", 60, 30],
+  ["sprite", "kid", 22, 24, {tint = {F = "R", o = "K"}}],
+  ["sprite", "kid", 36, 24, {tint = {F = "G", o = "Y"}}],
+  ["sprite", "kid", 48, 24, {tint = {F = "Y", o = "F"}, flip = true}],
+  ["sprite", "astronaut", 62, 18, {tint = {W = "F"}}],
+  ["sprite", "mug", 30, 38], ["sprite", "mug", 44, 38],
+  ["dot", "Y", 20, 12], ["dot", "R", 60, 10], ["dot", "G", 70, 4],
+]

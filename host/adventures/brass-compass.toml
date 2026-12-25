@@ -1,0 +1,995 @@
+# The Brass Compass: a long pirate adventure for grown-ups (English).
+# Captain Hake choked on a fishbone. Toby, his cabin boy, has the hat, the
+# parrot and a compass that refuses to point north. A ship to unchain, a
+# sulking crew to win over, a hatch to crack, and a treasure nobody expected.
+
+[meta]
+title = "The Brass Compass"
+lang = "en"
+audience = "adults"
+start = "quay"
+cover = "quay"
+intro = "Saltmarrow. Captain Hake died last night, face-down in a chowder. You, Toby, his cabin boy, inherit his hat, his parrot and a compass that won't point north. Pick them up."
+counter = { label = "Crew", total = 3 }
+walkthrough = [
+  "Take Hake's things", "Read the stern", "Drowned Rat", "Talk to Nell", "Ask for a biscuit", "Talk to Mags", "Back to quay",
+  "item:admiral", "Market", "Lodging house", "Talk to the widow", "Go upstairs", "Open the chest",
+  "item:diary", "item:diary", "item:diary", "Downstairs", "Back to market",
+  "Chandler", "Pay Hake's tab", "Back to market",
+  "Undertaker", "Examine Hake", "Soap the finger", "Back to market",
+  "Pawnshop", "Offer the hat", "Back to market",
+  "Jail", "Talk to Pudd", "Give Pudd the map", "Back to market", "Back to quay",
+  "Drowned Rat", "Whisper Primrose", "Back to quay",
+  "Lighthouse", "Give spectacles", "Back to quay",
+  "Harbour office", "Seal the docket", "Back to quay",
+  "Board the Sea Hag", "Go to the hold", "Take the shovel", "Up to the deck",
+  "Captain's cabin", "Study the chart", "Up to the deck", "Set sail", "Go ashore",
+  "Into the jungle", "Follow the needle", "Check the compass", "Dig here",
+  "Turn to 4", "Turn to 1", "Turn to 7", "Turn to 1", "Climb down",
+  "Open the chest", "Read the parchment", "Take the charter",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+toby = [
+  "..KKKKKK..", ".KKKYKKKK.", "KKKKKKKKKK", "..PPPPPP..", "..PKPPKP..", "..PPPPPP..",
+  "...PPPP...", "..WWWWWW..", ".PWBWWBWP.", ".PWWWWWWP.", "..OOOOOO..", "..OO..OO..",
+  "..KK..KK..",
+]
+toby_bare = [
+  "...oooo...", "..oooooo..", "..oooooo..", "..PPPPPP..", "..PKPPKP..", "..PPPPPP..",
+  "...PPPP...", "..WWWWWW..", ".PWBWWBWP.", ".PWWWWWWP.", "..OOOOOO..", "..OO..OO..",
+  "..KK..KK..",
+]
+mags = [
+  "...RRRR...", "..RRRRRRR.", "..oPPPPoR.", "..oPKPKo..", "..oPPPPo..", "..oPRRPo..",
+  ".PPGGGGPP.", "PPPGGGGPPP", "PP.GGGGG.P", "...KKKKK..", "...BB.BB..", "...BB.BB..",
+  "...KK.KK..",
+]
+nell = [
+  "...FFFF...", "..FFFFFF..", ".FFPPPPFF.", ".FFKPPKFF.", "..FPPPPF..", "...PRRP...",
+  "..RRRRRR..", ".PRWWWWRP.", ".PRWWWWRP.", "..RWWWWR..", "..RRRRRR..", "..RRRRRR..",
+  "...K..K...",
+]
+finch = [
+  "...WWWW...", "..WWWWWW..", "..WPPPPW..", "..PAPPAP..", "..PPPPPP..", "..WWWWWW..",
+  "...WWWW...", "..NNNNNN..", ".PNNYNNNP.", ".PNNNNNNP.", "..NNNNNN..", "..AA..AA..",
+  "..KK..KK..",
+]
+finch_specs = [
+  "...WWWW...", "..WWWWWW..", "..WPPPPW..", "..KIKKIK..", "..PPPPPP..", "..WWWWWW..",
+  "...WWWW...", "..NNNNNN..", ".PNNYNNNP.", ".PNNNNNNP.", "..NNNNNN..", "..AA..AA..",
+  "..KK..KK..",
+]
+pudd = [
+  "...KKKK...", "..KKKKKK..", "..PPPPPP..", "..PKPPKP..", "..PPRRPP..", ".BBBBBBBB.",
+  "BBBYBBYBBB", "BBBBBBBBBB", "BBBYBBYBBB", ".BBBBBBBB.", "..KK..KK..",
+]
+cookie = [
+  "..WWWWWW..", "..WWWWWW..", "...WWWW...", "..PPPPPP..", "..PKPPKP..", "..PoooPP..",
+  "..WWWWWW..", ".PWWWWWWP.", ".PWWWWWWP.", "..WWWWWW..", "..AA..AA..", "..KK..KK..",
+]
+crump = [
+  "..........", "...PPPP...", "..PPPPPP..", "..PKPPYK..", "..PPPPPP..", "...PRRP...",
+  "..GGGGGG..", ".PGYGGYGP.", ".PGGGGGGP.", "..GGGGGG..", "..oo..oo..", "..KK..KK..",
+]
+gloam = [
+  "...KKKK...", "...KKKK...", "..KKKKKK..", "...IIII...", "...KIIK...", "...IIII...",
+  "...KKKK...", "..KKKKKK..", ".IKKWKKKI.", ".IKKWKKKI.", "..KKKKKK..", "..KKKKKK..",
+  "..KK..KK..", "..KK..KK..",
+]
+quill = [
+  "..WWWWWW..", ".WWWWWWWW.", ".WPPPPPPW.", ".WPKPPKPW.", "..PPPPPP..", "...PRRP...",
+  "..BBBBBB..", ".PBYBBYBP.", ".PBBBBBBP.", "..BBBBBB..", "..WW..WW..", "..KK..KK..",
+]
+widow = [
+  "...KKKK...", "..KKKKKK..", "..KPPPPK..", "..KKPPKK..", "..KPPPPK..", "...KWWK...",
+  "..KKKKKK..", ".PKKKKKKP.", ".PKKKKKKP.", "..KKKKKK..", ".KKKKKKKK.", ".KKKKKKKK.",
+]
+corpse = [
+  "....................", ".KKK................", "KKKKPPPRRRRRRRRBBBKK", ".PPPPPRRRRRRRRRBBBKK",
+  ".KK.P...............",
+]
+hatch = [
+  "AAAAAAAAAAAAAA", "AKKKKKKKKKKKKA", "AKWKKWKKWKKWKA", "AKKKKKKKKKKKKA", "AAAAAAAAAAAAAA",
+]
+hatch_open = [
+  "KKKKKKKKKKKKKK", "KKKKKKKKKKKKKK", "KAAKKKKKKKKKKK", "KAAAAKKKKKKKKK", "KKKKKKKKKKKKKK",
+]
+cell = [
+  "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.",
+  "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.",
+  "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.", "A.A.A.A.A.A.", "AAAAAAAAAAA.",
+]
+tower = [
+  "....R....", "...RRR...", "..YYYYY..", "..YYYYY..", ".WWWWWWW.", "..WWWWW..",
+  "..RRRRR..", "..RRRRR..", "..WWWWW..", "..WWWWW..", ".RRRRRRR.", ".RRRRRRR.",
+  ".WWWWWWW.", ".WWWWWWW.", "RRRRRRRRR", "RRRRRRRRR", "WWWWWWWWW", "WWWWWWWWW",
+]
+scope = ["......AA", "....AAAA", "..AAAA..", "AAAA....", ".o......", ".o......", "o.o.....", "o..o...."]
+needle = [
+  "...YYY...", ".YY...YY.", "Y.......Y", "Y...R...Y", "Y...R...Y", "Y...A...Y",
+  "Y.......Y", ".YY...YY.", "...YYY...",
+]
+scroll = [
+  "OWWWWWWWWO", "OWAAAAAWWO", "OWWWWWWWWO", "OWAAAAWWWO", "OWWWWWWWWO", "OWAAARRWWO", "OWWWWWWWWO",
+]
+bottle = ["..G..", "..G..", ".GGG.", "GGGGG", "GGGGG", "GGGGG", ".GGG."]
+bottle_ship = ["....oo....", "....II....", "..IIIIII..", ".IIIWIIII.", ".IIWWWIII.", ".IOOOOOOI.", "..IIIIII..", "OOOOOOOOOO"]
+lodestone = [".AAAA.", "AKAAKA", "AAAAAA", ".AAKA."]
+wheel = [
+  "...o...", ".o.o.o.", "..ooo..", "ooo.ooo", "..ooo..", ".o.o.o.", "...o...",
+]
+skeleton = [
+  "WWWW.....", "WKWK.....", "WWWW.....", ".W.......", "WWWWWWWWW", ".W.......", ".W.......",
+  "W.W......", "W.W......",
+]
+
+[icons]
+admiral = [
+  "....RRR.....", "...RRKRY....", "...RRRRYY...", "....RRR.....", "...GRRRG....",
+  "..GGRRRGG...", "....BBB.....", "....BBB.....", ".....BB.....", "..OOOYYOOO..",
+]
+hat = [
+  "............", "............", "....KKKK....", "...KKKKKK...", "..KKKYYKKK..",
+  ".KKKKKKKKKK.", "KKKKKKKKKKKK", ".KK......KK.", "............", "............",
+]
+soap = [
+  "............", "....W..W....", "..W..W...W..", "...IIIIII...", "..IIIIIIII..",
+  "..IWWIIIII..", "..IIIIIIII..", "...IIIIII...", "............", "............",
+]
+specs = [
+  "............", "............", "............", ".AAAA..AAAA.", "AISSIAAISSIA",
+  "AISSIA.ISSIA", ".AAAA..AAAA.", "............", "............", "............",
+]
+doubloon = [
+  "............", "....YYYY....", "...YFFFFY...", "..YFYYYYFY..", "..YFYKKYFY..",
+  "..YFYKKYFY..", "..YFYYYYFY..", "...YFFFFY...", "....YYYY....", "............",
+]
+biscuit = [
+  "............", "............", "..OOOOOOOO..", ".OYOYOYOYOO.", ".OOOOOOOOOO.",
+  ".OYOYOYOYOO.", ".OOOOOOOOOO.", "..OOOOOOOO..", "............", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.compass]
+icon = "compass"
+text = "Hake's brass compass. It ignores north on principle and points out to sea, west-ish, like a dog that smells dinner."
+
+[items.admiral]
+icon = "admiral"
+text = "The Admiral: Hake's parrot, now yours. A small iron key hangs from his leg ring. He has opinions. Tap him to hear one."
+[[items.admiral.use]]
+when = "has:biscuit"
+do = ["take biscuit", "give key", "set got_key"]
+say = "You offer the biscuit. The Admiral drops the key into your palm, as a well-bribed official should."
+[[items.admiral.use]]
+do = ["hint"]
+
+[items.hat]
+icon = "hat"
+text = "Hake's hat. Smells of rum and authority, mostly rum. On you, it covers your eyebrows and your credibility."
+
+[items.biscuit]
+icon = "biscuit"
+text = "A ship's biscuit. Hard enough to shingle a roof. Parrots, inexplicably, adore them."
+
+[items.key]
+icon = "key"
+text = "A small iron key, warm from parrot. Too small for a door. About right for a sea chest."
+
+[items.diary]
+icon = "book"
+text = "Hake's diary. Tap it to read."
+[[items.diary.use]]
+when = "!dp1"
+do = ["set dp1", "set knows_primrose"]
+say = "Diary: «Mags Ironside will follow anyone who knows her middle name is Primrose, if only to shut them up.» (1/3)"
+[[items.diary.use]]
+when = "dp1 !dp2"
+do = ["set dp2"]
+say = "Diary: «My hatch opens to the year my one true love first got wet. Set backwards: no thief thinks backwards.» (2/3)"
+[[items.diary.use]]
+when = "dp2"
+do = ["clear dp1", "clear dp2"]
+say = "Diary: «Finch saw the island first, then hocked his specs for gin. My compass points at the lodestone I left there.» (3/3)"
+
+[items.doubloon]
+icon = "doubloon"
+text = "One gold doubloon, Hake's entire fortune. You suspect he owed it to someone."
+
+[items.soap]
+icon = "soap"
+text = "A cake of lye soap. Mrs Halyard gave it with a pointed look at your neck."
+
+[items.ring]
+icon = "ring"
+text = "Hake's signet ring: a gull over three waves, the seal of the Sea Hag. Slightly soapy."
+
+[items.spectacles]
+icon = "specs"
+text = "Thick spectacles. A tag reads: PAWNED BY FINCH, LIGHTHOUSE. ONE GIN."
+
+[items.map]
+icon = "map"
+text = "A «genuine» treasure map. X marks Skull Isle. Still damp from the printing press."
+
+[items.shovel]
+icon = "shovel"
+text = "A ship's shovel. The handle is carved: PROPERTY OF THE SEA HAG. DO NOT LEND TO COOKIE."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!got_biscuit !got_key"
+text = "Admiral: «Awk! Key's MINE! Unless... biscuit? Nell has biscuits! The Drowned Rat! Awk!»"
+[[hints]]
+when = "!chest_open"
+text = "Admiral: «Awk! Key fits Captain's chest! Widow Pickett's house, upstairs! Awk!»"
+[[hints]]
+when = "!knows_primrose"
+text = "Admiral: «Awk! Read the diary! Tap it! Every page! Captain wrote secrets! Awk!»"
+[[hints]]
+when = "!mags !mags_talk"
+text = "Admiral: «Awk! Mags runs the crew! Talk to Mags! Drowned Rat! Awk!»"
+[[hints]]
+when = "!mags"
+text = "Admiral: «Awk! Mags hates her middle name! Pretty flower! Whisper it! Awk!»"
+[[hints]]
+when = "!released !ring_free !tab_paid"
+text = "Admiral: «Awk! Ship needs Captain's seal! Ring's stuck! Chandler sells soap! Captain owes her! Awk!»"
+[[hints]]
+when = "!released !ring_free"
+text = "Admiral: «Awk! Slippery finger! Soap at the undertaker's! Awk!»"
+[[hints]]
+when = "!released"
+text = "Admiral: «Awk! Ring to the harbourmaster! Seal the docket! Awk!»"
+[[hints]]
+when = "!finch !traded_hat"
+text = "Admiral: «Awk! Finch is blind! Crump has his specs! Crump loves a dead man's hat! Awk!»"
+[[hints]]
+when = "!finch"
+text = "Admiral: «Awk! Specs to the lighthouse! Finch! Awk!»"
+[[hints]]
+when = "!cookie"
+text = "Admiral: «Awk! Cookie's in jail! Pudd dreams of treasure maps! Crump's maps! Ha! Awk!»"
+[[hints]]
+when = "!sailed"
+text = "Admiral: «Awk! Three crew! Board the Sea Hag! Set sail! Awk!»"
+[[hints]]
+when = "!has:shovel !dug"
+text = "Admiral: «Awk! Shovel's in the hold! Row back to the ship! Awk!»"
+[[hints]]
+when = "!needle_down"
+text = "Admiral: «Awk! Follow the needle! Check the compass when you get there! Awk!»"
+[[hints]]
+when = "!dug"
+text = "Admiral: «Awk! Dig! Dig! Awk!»"
+[[hints]]
+when = "!vault_open"
+text = "Admiral: «Awk! Year his true love got wet! Backwards! Who did Captain love? Read the stern! Awk!»"
+[[hints]]
+text = "Admiral: «Awk! Treasure! Open it! Pieces of eight! Pieces of... paper? Awk!»"
+
+# ---------------------------------------------------------------- port
+[rooms.quay]
+title = "Saltmarrow quay"
+text = "Gulls, tar and fish guts. The Sea Hag, Hake's ship, sits chained to the quay with an IMPOUNDED notice. The Admiral sits on your shoulder."
+art = [
+  ["sky", "day", 26],
+  ["clouds", 7],
+  ["sea", 26],
+  ["sprite", "ship", 4, 4, {scale = 2}],
+  ["line", "A", 30, 22, 40, 36, {when = "!released"}],
+  ["line", "A", 31, 22, 41, 36, {when = "!released"}],
+  ["rect", "O", 36, 34, 79, 49],
+  ["line", "o", 36, 38, 79, 38], ["line", "o", 36, 43, 79, 43],
+  ["rect", "o", 40, 30, 43, 35],
+  ["sprite", "sign", 36, 24, {when = "!released"}],
+  ["sprite", "toby", 58, 14, {scale = 2, tint = {O = "N"}, when = "has:hat"}],
+  ["sprite", "toby_bare", 58, 14, {scale = 2, tint = {O = "N"}, when = "!has:hat"}],
+  ["sprite", "parrot", 70, 8, {when = "started"}],
+  ["sprite", "barrel", 46, 27, {when = "!started"}],
+  ["poly", "K", [44, 27, 46, 24, 51, 24, 53, 27], {when = "!started"}],
+  ["dot", "Y", 48, 25, {when = "!started"}],
+  ["sprite", "parrot", 45, 13, {when = "!started"}],
+]
+[[rooms.quay.texts]]
+when = "!started"
+text = "Gulls, tar and fish guts. The Sea Hag sits chained, IMPOUNDED. On a crate: Hake's hat, his brass compass, and his furious parrot."
+[[rooms.quay.texts]]
+when = "released"
+text = "Gulls, tar and fish guts. The Sea Hag rides free at the quay, chain gone, gangplank down. She looks almost pleased to see you."
+[[rooms.quay.actions]]
+label = "Take Hake's things"
+when = "!started"
+do = ["set started", "give compass", "give hat", "give admiral"]
+say = "Hat on, compass in pocket. The Admiral climbs onto your shoulder and bites your ear, which is how he says yes. Tap him for advice."
+[[rooms.quay.actions]]
+label = "Read the stern"
+say = "Gilt letters, lovingly polished: SEA HAG, LAUNCHED SALTMARROW 1714. Hake polished those numbers more often than his boots."
+[[rooms.quay.actions]]
+label = "Board the Sea Hag"
+when = "released"
+go = "deck"
+[[rooms.quay.actions]]
+label = "Try the gangplank"
+when = "!released"
+say = "A harbour chain, a padlock the size of a ham, and a notice: IMPOUNDED. OWNER DECEASED. ENQUIRE AT HARBOUR OFFICE."
+[[rooms.quay.actions]]
+label = "Drowned Rat"
+go = "tavern"
+[[rooms.quay.actions]]
+label = "Market"
+go = "market"
+[[rooms.quay.actions]]
+label = "Harbour office"
+go = "harbour"
+[[rooms.quay.actions]]
+label = "Lighthouse"
+go = "lighthouse"
+
+[rooms.tavern]
+title = "The Drowned Rat"
+text = "Low beams, sticky floor. Hake's crew sulk over empty mugs. Mags Ironside, bosun, cracks walnuts in her fist. Nell polishes a glass."
+art = [
+  ["room", "wood", "wood", 34],
+  ["window", 6, 6, 12, 10],
+  ["rect", "o", 0, 30, 34, 34], ["rect", "O", 0, 29, 34, 30],
+  ["sprite", "barrel", 4, 22], ["sprite", "barrel", 12, 22],
+  ["sprite", "nell", 22, 16],
+  ["torch", 40, 8],
+  ["rect", "O", 50, 36, 72, 38], ["rect", "o", 52, 38, 54, 46], ["rect", "o", 68, 38, 70, 46],
+  ["dot", "Y", 54, 35], ["dot", "Y", 66, 35],
+  ["sprite", "mags", 54, 8, {scale = 2}],
+]
+[[rooms.tavern.texts]]
+when = "mags"
+text = "Low beams, sticky floor. Mags has the crew sobering up by shouting at them. She nods at you: almost a salute."
+[[rooms.tavern.actions]]
+label = "Talk to Nell"
+say = "Nell: «Hake? Married to that ship, he was. Called the Sea Hag his one true love, in front of both his fiancées.»"
+[[rooms.tavern.actions]]
+label = "Ask for a biscuit"
+when = "!got_biscuit"
+do = ["set got_biscuit", "give biscuit"]
+say = "Nell slides a ship's biscuit over. «Free. Nobody wants them. We use them as ballast and, once, as a door.»"
+[[rooms.tavern.actions]]
+label = "Order rum"
+say = "Nell looks at your empty pockets, then at your face, then back at the pockets. «Water, love. It's on the house.»"
+[[rooms.tavern.actions]]
+label = "Talk to Mags"
+when = "!mags"
+do = ["set mags_talk"]
+say = "Mags: «Hake's dead, we're unpaid, and the ship's in irons. Lead us? You're a cabin boy in a dead man's hat.»"
+[[rooms.tavern.actions]]
+label = "Declare yourself"
+when = "mags_talk !mags"
+say = "«I am your captain now!» The tavern laughs so hard a man falls off his stool. Mags wipes her eyes. «No.»"
+[[rooms.tavern.actions]]
+label = "Arm-wrestle Mags"
+when = "!mags"
+say = "You sit down, grip her hand, and are lying on the floor before you've finished sitting down. The crew applauds. Her."
+[[rooms.tavern.actions]]
+label = "Whisper Primrose"
+when = "mags_talk knows_primrose !mags"
+do = ["set mags", "found"]
+say = "You lean in: «Primrose.» Mags goes white, then red. «Aye aye, Captain,» she growls. «And not one more word.»"
+[[rooms.tavern.actions]]
+label = "Talk to Mags"
+when = "mags"
+say = "Mags: «Rule 9 says three hands to sail. I count as two. Get a cook and a navigator, Captain.»"
+[[rooms.tavern.actions]]
+label = "Back to quay"
+go = "quay"
+
+[rooms.market]
+title = "Market square"
+text = "Cobbles, gossip and a pig with a sense of entitlement. Around the square: a chandler, a pawnshop, an undertaker, the jail and a lodging house."
+art = [
+  ["sky", "day", 30],
+  ["clouds", 3],
+  ["house", 2, 18, 16, 14, "W", "r"],
+  ["house", 22, 20, 14, 12, "I", "o"],
+  ["house", 40, 16, 18, 16, "A", "K"],
+  ["house", 62, 20, 16, 12, "F", "r"],
+  ["ground", "dirt", 32],
+  ["rect", "A", 0, 32, 79, 33],
+  ["sprite", "sign", 26, 24],
+  ["sprite", "toby", 36, 22, {when = "has:hat"}],
+  ["sprite", "toby_bare", 36, 22, {when = "!has:hat"}],
+  ["ellipse", "P", 56, 38, 68, 45], ["dot", "K", 66, 40], ["rect", "P", 57, 45, 58, 47], ["rect", "P", 65, 45, 66, 47],
+]
+[[rooms.market.actions]]
+label = "Chandler"
+go = "chandler"
+[[rooms.market.actions]]
+label = "Pawnshop"
+go = "pawnshop"
+[[rooms.market.actions]]
+label = "Undertaker"
+go = "undertaker"
+[[rooms.market.actions]]
+label = "Jail"
+go = "jail"
+[[rooms.market.actions]]
+label = "Lodging house"
+go = "lodgings"
+[[rooms.market.actions]]
+label = "Kick the pig"
+say = "The pig looks at you. You reconsider. The pig, you sense, has friends on the town council."
+[[rooms.market.actions]]
+label = "Back to quay"
+go = "quay"
+
+[rooms.chandler]
+title = "Halyard's chandlery"
+text = "Rope, tar, lamp oil, soap. Mrs Halyard stands behind the counter with Hake's unpaid tab nailed to it like a warning."
+art = [
+  ["room", "wood", "wood", 36],
+  ["rect", "o", 0, 4, 79, 5], ["rect", "o", 0, 18, 79, 19],
+  ["ellipse", "F", 4, 8, 14, 17], ["ellipse", "o", 7, 11, 11, 14],
+  ["sprite", "barrel", 18, 11], ["sprite", "lamp", 28, 12], ["sprite", "lamp", 36, 12],
+  ["rect", "I", 46, 14, 52, 17], ["rect", "I", 54, 14, 60, 17],
+  ["sprite", "nell", 34, 22, {tint = {F = "A", R = "G"}}],
+  ["rect", "O", 0, 34, 79, 49], ["rect", "o", 0, 34, 79, 35],
+  ["rect", "W", 62, 38, 68, 46, {when = "!tab_paid"}],
+  ["line", "K", 63, 40, 67, 40, {when = "!tab_paid"}], ["line", "K", 63, 43, 66, 43, {when = "!tab_paid"}],
+]
+[[rooms.chandler.texts]]
+when = "tab_paid"
+text = "Rope, tar, lamp oil, soap. With Hake's tab paid, Mrs Halyard has taken down the nail and is almost smiling."
+[[rooms.chandler.actions]]
+label = "Ask for soap"
+when = "!tab_paid"
+say = "«Not a crumb, not a candle, until Hake's tab is settled. One doubloon. Dead men pay their debts, through their boys.»"
+[[rooms.chandler.actions]]
+label = "Pay Hake's tab"
+when = "has:doubloon !tab_paid"
+do = ["take doubloon", "set tab_paid", "give soap"]
+say = "She bites the coin, tears up the tab, and gives you a cake of soap. «On the house. For your neck, mostly.»"
+[[rooms.chandler.actions]]
+label = "Ask for a shovel"
+say = "«Your ship has a perfectly good one in the hold, assuming Cookie hasn't stirred soup with it again.»"
+[[rooms.chandler.actions]]
+label = "Back to market"
+go = "market"
+
+[rooms.pawnshop]
+title = "Crump's pawnshop"
+text = "Dust, a stuffed eel, a cracked harp. Silas Crump peers through a monocle: «Buying or selling? I mean selling. Nobody buys.»"
+art = [
+  ["room", "plaster", "wood", 34],
+  ["rect", "o", 0, 12, 79, 13], ["rect", "o", 0, 24, 79, 25],
+  ["poly", "G", [4, 8, 14, 6, 22, 9, 14, 11]], ["dot", "K", 20, 8],
+  ["poly", "Y", [62, 2, 74, 2, 70, 11]], ["line", "o", 62, 2, 70, 11],
+  ["sprite", "skull", 32, 6], ["sprite", "bottle_ship", 44, 5],
+  ["rect", "W", 4, 19, 10, 23], ["rect", "W", 12, 19, 18, 23],
+  ["sprite", "crump", 30, 14, {scale = 2}],
+  ["rect", "O", 0, 36, 79, 49], ["rect", "o", 0, 36, 79, 37],
+]
+[[rooms.pawnshop.actions]]
+label = "Browse"
+say = "A ship in a bottle, a pair of thick spectacles tagged FINCH, and a basket: GENUINE TREASURE MAPS, FREE WITH ANY PURCHASE."
+[[rooms.pawnshop.actions]]
+label = "Ask for a map"
+when = "!traded_hat"
+say = "«Free with any purchase, I said. Purchase something. I'd take goods with a story. A dead man's effects, say.»"
+[[rooms.pawnshop.actions]]
+label = "Offer the hat"
+when = "has:hat"
+do = ["take hat", "set traded_hat", "give spectacles", "give map"]
+say = "«Hake's own hat? He died in it? Splendid.» He swaps it for the spectacles and, with a wink, a treasure map."
+[[rooms.pawnshop.actions]]
+label = "Offer the compass"
+when = "!traded_hat"
+say = "«Brass. Bent needle. Two pennies.» You picture Hake's ghost hearing that, and put the compass away."
+[[rooms.pawnshop.actions]]
+label = "Back to market"
+go = "market"
+
+[rooms.undertaker]
+title = "Gloam's parlour"
+text = "Lilies, candles, and Captain Hake on a slab, looking better than he did alive. Mr Gloam hovers, rubbing his hands."
+art = [
+  ["room", "stone", "stone", 36],
+  ["sprite", "candle", 6, 18], ["sprite", "candle", 70, 18],
+  ["rect", "A", 14, 30, 50, 33], ["rect", "K", 16, 33, 18, 42], ["rect", "K", 46, 33, 48, 42],
+  ["sprite", "corpse", 12, 20, {scale = 2}],
+  ["dot", "Y", 46, 28, {when = "!ring_free"}],
+  ["sprite", "gloam", 56, 8, {scale = 2}],
+]
+[[rooms.undertaker.actions]]
+label = "Examine Hake"
+say = "A heart tattoo on his arm: MOTHER, crossed out, and SEA HAG inked above it. The signet ring is jammed on a swollen finger."
+[[rooms.undertaker.actions]]
+label = "Talk to Gloam"
+say = "Gloam: «Family may take the personal effects, if they come off without damage. The deceased is not a cork.»"
+[[rooms.undertaker.actions]]
+label = "Pull the ring"
+when = "!ring_free !has:soap"
+say = "You pull. Hake doesn't help. Gloam coughs: «Gently. Something slippery, perhaps. We are not savages.»"
+[[rooms.undertaker.actions]]
+label = "Soap the finger"
+when = "!ring_free has:soap"
+do = ["take soap", "set ring_free", "give ring"]
+say = "A lather, a twist, a pop. The ring is yours. Gloam winces. «Most irregular. Do sign the condolence book.»"
+[[rooms.undertaker.actions]]
+label = "Back to market"
+go = "market"
+
+[rooms.jail]
+title = "Saltmarrow jail"
+text = "One cell, one guard. Sergeant Pudd reads a penny novel about buried gold. Behind the bars, Cookie Dobbs sharpens a ladle."
+art = [
+  ["room", "stone", "stone", 38],
+  ["window", 8, 6, 8, 8],
+  ["sprite", "cookie", 50, 14, {scale = 2, when = "!cookie"}],
+  ["sprite", "cell", 46, 10, {scale = 2}],
+  ["rect", "O", 6, 30, 24, 32], ["rect", "o", 8, 32, 10, 38], ["rect", "o", 20, 32, 22, 38],
+  ["sprite", "pudd", 12, 16, {when = "!cookie"}],
+  ["rect", "W", 22, 26, 26, 29, {when = "!cookie"}],
+]
+[[rooms.jail.texts]]
+when = "cookie"
+text = "One cell, empty, its door ajar. Pudd has left a note on the desk: GONE TO SKULL ISLE. FEED THE PRISONERS. There are none."
+[[rooms.jail.actions]]
+label = "Talk to Cookie"
+when = "!cookie"
+say = "Cookie: «Assault with a ladle, they say. It was a soup emergency. Get me out and I'll cook for any captain. Even you.»"
+[[rooms.jail.actions]]
+label = "Talk to Pudd"
+when = "!cookie"
+say = "Pudd: «Bail is ten crowns. Mind, between us, I'd retire tonight if I had a proper treasure map. Not that I'm bribable.»"
+[[rooms.jail.actions]]
+label = "Pick the lock"
+when = "!cookie"
+say = "With what, your teeth? Pudd turns a page without looking up. «I can hear you thinking, lad.»"
+[[rooms.jail.actions]]
+label = "Give Pudd the map"
+when = "has:map !cookie"
+do = ["take map", "set cookie", "found"]
+say = "Pudd gasps, pockets it and unlocks the cell. «Never saw you. Skull Isle, here I come!» Cookie salutes with his ladle."
+[[rooms.jail.actions]]
+label = "Back to market"
+go = "market"
+
+[rooms.lodgings]
+title = "Widow Pickett's"
+text = "A narrow hall that smells of boiled cabbage and disappointment. Widow Pickett knits something black. Hake's room is upstairs."
+art = [
+  ["room", "plaster", "carpet", 36],
+  ["rect", "o", 54, 0, 79, 36],
+  ["poly", "O", [54, 36, 79, 10, 79, 16, 60, 36]],
+  ["line", "o", 58, 32, 64, 32], ["line", "o", 64, 26, 70, 26], ["line", "o", 70, 20, 76, 20],
+  ["rect", "Y", 8, 6, 20, 14], ["box", "o", 8, 6, 20, 14],
+  ["rect", "r", 20, 30, 36, 40],
+  ["sprite", "widow", 22, 16, {scale = 2}],
+]
+[[rooms.lodgings.actions]]
+label = "Talk to the widow"
+say = "«Hake? Never married. Said the Sea Hag was the only lady who never answered back. His chest's upstairs, locked. Wipe your feet.»"
+[[rooms.lodgings.actions]]
+label = "Go upstairs"
+go = "hakeroom"
+[[rooms.lodgings.actions]]
+label = "Back to market"
+go = "market"
+
+[rooms.hakeroom]
+title = "Hake's room"
+text = "A sagging bed, an empty bottle, and Hake's sea chest bound in iron with a small, smug padlock."
+art = [
+  ["room", "wood", "wood", 34],
+  ["window", 50, 6, 18, 14],
+  ["dot", "B", 56, 16], ["dot", "B", 62, 15],
+  ["rect", "r", 4, 26, 34, 34], ["rect", "W", 4, 24, 12, 28], ["rect", "o", 4, 34, 6, 40], ["rect", "o", 32, 34, 34, 40],
+  ["sprite", "bottle", 38, 30],
+  ["sprite", "chest", 50, 34, {scale = 2, when = "!chest_open"}],
+  ["sprite", "chest_open", 50, 34, {scale = 2, when = "chest_open"}],
+]
+[[rooms.hakeroom.texts]]
+when = "chest_open"
+text = "A sagging bed, an empty bottle, and Hake's sea chest, open. Socks, mostly. You decline the socks."
+[[rooms.hakeroom.actions]]
+label = "Force the chest"
+when = "!chest_open !has:key"
+say = "Iron bands, a stout padlock. On your shoulder, the Admiral shifts. Something on his leg jingles. He looks away, innocent."
+[[rooms.hakeroom.actions]]
+label = "Open the chest"
+when = "!chest_open has:key"
+do = ["take key", "set chest_open", "give diary", "give doubloon"]
+say = "Click. Inside: socks, a diary, and one gold doubloon. Hake's entire estate. You leave the socks to science."
+[[rooms.hakeroom.actions]]
+label = "Out the window"
+say = "Rooftops, the harbour, the sea. Your compass needle swings past them all, out beyond the lighthouse, to the west."
+[[rooms.hakeroom.actions]]
+label = "Downstairs"
+go = "lodgings"
+
+[rooms.harbour]
+title = "Harbour office"
+text = "Ledgers, stamps, and Harbourmaster Quill, whose wig is older than you. «State your business. Briefly. In triplicate.»"
+art = [
+  ["room", "plaster", "wood", 34],
+  ["window", 6, 6, 16, 12],
+  ["rect", "o", 54, 4, 76, 30], ["line", "O", 54, 12, 76, 12], ["line", "O", 54, 20, 76, 20],
+  ["rect", "R", 56, 6, 58, 11], ["rect", "B", 60, 6, 62, 11], ["rect", "G", 64, 14, 66, 19], ["rect", "Y", 68, 22, 70, 29],
+  ["sprite", "quill", 28, 6, {scale = 2}],
+  ["rect", "O", 18, 30, 54, 34], ["rect", "o", 20, 34, 22, 44], ["rect", "o", 50, 34, 52, 44],
+  ["rect", "W", 30, 27, 38, 30], ["sprite", "candle", 44, 22],
+]
+[[rooms.harbour.actions]]
+label = "Talk to Quill"
+when = "!released"
+say = "«The Sea Hag is impounded, owner deceased. I release a ship to its master, on a docket bearing the ship's own seal. Not to boys.»"
+[[rooms.harbour.actions]]
+label = "Claim the ship"
+when = "!released !has:ring"
+say = "«Everyone in this port claims to be a captain. My laundress claims to be a captain. Seal, or nothing.»"
+[[rooms.harbour.actions]]
+label = "Seal the docket"
+when = "!released has:ring"
+do = ["take ring", "set released"]
+say = "You press Hake's ring into the wax. Quill sighs. «Lawful, if not sensible. Mind Rule 9: three crew to sail.» He keeps the ring."
+[[rooms.harbour.actions]]
+label = "Talk to Quill"
+when = "released"
+say = "«The Sea Hag is yours, Captain. I have filed a formal objection with myself. Rule 9: three crew, or you don't leave.»"
+[[rooms.harbour.actions]]
+label = "Back to quay"
+go = "quay"
+
+[rooms.lighthouse]
+title = "The lighthouse"
+text = "A white tower on the point. Old Finch, the keeper, is squinting at a seagull and calling it «Your Worship»."
+art = [
+  ["sky", "day", 32],
+  ["sea", 32],
+  ["ground", "rock", 36],
+  ["poly", "A", [0, 36, 40, 28, 60, 36]],
+  ["sprite", "tower", 10, 2, {scale = 2}],
+  ["sprite", "finch", 48, 10, {scale = 2, when = "!finch"}],
+  ["sprite", "finch_specs", 48, 10, {scale = 2, when = "finch"}],
+  ["sprite", "scope", 68, 22],
+  ["poly", "W", [70, 8, 73, 6, 76, 8, 73, 7]],
+]
+[[rooms.lighthouse.texts]]
+when = "finch"
+text = "A white tower on the point. Finch, spectacles on, inspects everything with delight, including you. Mostly you."
+[[rooms.lighthouse.actions]]
+label = "Talk to Finch"
+when = "!finch"
+say = "«Who's there? Speak up. Hocked me spectacles for gin. Can't see past me nose, and a navigator who can't see is a passenger.»"
+[[rooms.lighthouse.actions]]
+label = "Give spectacles"
+when = "has:spectacles !finch"
+do = ["take spectacles", "set finch", "found"]
+say = "Finch puts them on. «A boy! And Hake's compass! It points at Mermaid's Elbow, where Hake rowed out alone. I'll navigate.»"
+[[rooms.lighthouse.actions]]
+label = "Use the telescope"
+say = "You follow your compass needle with the telescope: far out west, a rocky island crooked like an elbow. Nothing else out there."
+[[rooms.lighthouse.actions]]
+label = "Talk to Finch"
+when = "finch"
+say = "«Mermaid's Elbow, due wherever-your-needle-says. Don't fret, I've sailed by worse. I've sailed by Hake.»"
+[[rooms.lighthouse.actions]]
+label = "Back to quay"
+go = "quay"
+
+# ---------------------------------------------------------------- the ship
+[rooms.deck]
+title = "Deck of the Sea Hag"
+text = "Your ship. Your deck. Your splinters. Hake's wheel waits by the mast. Rule 9 waits too: three crew, or no sailing."
+art = [
+  ["sky", "day", 30],
+  ["clouds", 9],
+  ["sea", 30],
+  ["poly", "O", [0, 34, 79, 34, 74, 49, 6, 49]],
+  ["line", "o", 0, 34, 79, 34],
+  ["rect", "o", 36, 0, 38, 34],
+  ["poly", "W", [39, 4, 62, 8, 39, 26]],
+  ["sprite", "wheel", 14, 22, {scale = 2}],
+  ["sprite", "mags", 44, 21, {when = "mags"}],
+  ["sprite", "cookie", 56, 22, {when = "cookie"}],
+  ["sprite", "finch_specs", 66, 21, {when = "finch"}],
+  ["sprite", "toby", 26, 21, {when = "has:hat"}],
+  ["sprite", "toby_bare", 26, 21, {when = "!has:hat"}],
+  ["poly", "A", [60, 26, 79, 22, 79, 30], {when = "sailed"}],
+]
+[[rooms.deck.texts]]
+when = "sailed"
+text = "The Sea Hag rides at anchor off Mermaid's Elbow: a crooked rock, a strip of beach and a great deal of jungle."
+[[rooms.deck.texts]]
+when = "count>=3"
+text = "Your ship, your crew. Mags bellows, Cookie clangs, Finch reads the wind. All eyes on you, and on the wheel."
+[[rooms.deck.actions]]
+label = "Set sail"
+when = "count>=3 !sailed"
+do = ["set sailed"]
+say = "«Hoist!» says Mags, before you can. Two days west, by needle and Finch, a crooked rock rises: Mermaid's Elbow. Anchor's down."
+[[rooms.deck.actions]]
+label = "Set sail"
+when = "count<3"
+say = "You heave on a rope. A sail falls on you. From the quay, Quill shouts: «Rule 9! Three crew!»"
+[[rooms.deck.actions]]
+label = "Go to the hold"
+go = "hold"
+[[rooms.deck.actions]]
+label = "Captain's cabin"
+go = "cabin"
+[[rooms.deck.actions]]
+label = "Go ashore"
+when = "sailed"
+go = "beach"
+[[rooms.deck.actions]]
+label = "Down to the quay"
+when = "!sailed"
+go = "quay"
+
+[rooms.hold]
+title = "The hold"
+text = "Dark, damp and full of barrels that echo when you knock. A shovel leans against the hull."
+art = [
+  ["room", "wood", "wood", 38],
+  ["poly", "K", [0, 0, 20, 0, 0, 20]], ["poly", "K", [60, 0, 79, 0, 79, 20]],
+  ["sprite", "lamp", 38, 4],
+  ["sprite", "barrel", 6, 28, {scale = 2}], ["sprite", "barrel", 20, 28, {scale = 2}],
+  ["sprite", "barrel", 13, 16, {scale = 2}],
+  ["line", "o", 60, 18, 64, 40, {when = "!has:shovel !dug"}],
+  ["poly", "A", [62, 38, 68, 38, 66, 46, 62, 46], {when = "!has:shovel !dug"}],
+]
+[[rooms.hold.actions]]
+label = "Take the shovel"
+when = "!has:shovel !dug"
+do = ["give shovel"]
+say = "You take the shovel. It smells faintly of soup. You decide not to ask."
+[[rooms.hold.actions]]
+label = "Knock on a barrel"
+say = "Bong. Empty. Bong. Empty. Bong. Empty, and also a rat, who resents the intrusion."
+[[rooms.hold.actions]]
+label = "Up to the deck"
+go = "deck"
+
+[rooms.cabin]
+title = "Captain's cabin"
+text = "Your cabin now. A bunk, a desk, a sea chart pinned under a dagger, and a portrait of the Sea Hag where a wife might go."
+art = [
+  ["room", "wood", "wood", 36],
+  ["window", 4, 6, 12, 10], ["window", 64, 6, 12, 10],
+  ["rect", "Y", 30, 4, 50, 18], ["rect", "S", 32, 6, 48, 16],
+  ["sprite", "ship", 32, 7],
+  ["rect", "I", 22, 26, 56, 30], ["rect", "o", 24, 30, 26, 40], ["rect", "o", 52, 30, 54, 40],
+  ["dot", "B", 30, 27], ["dot", "R", 46, 28], ["line", "A", 40, 24, 40, 28],
+]
+[[rooms.cabin.actions]]
+label = "Study the chart"
+say = "The Teeth, the Shallows, Mermaid's Elbow (circled, many times). No Skull Isle anywhere. Pudd is in for a long holiday."
+[[rooms.cabin.actions]]
+label = "Look at portrait"
+say = "The Sea Hag in oils, brass plate: «MY ONE TRUE LOVE, LAUNCHED 1714.» Hake was a romantic. A very specific one."
+[[rooms.cabin.actions]]
+label = "Up to the deck"
+go = "deck"
+
+# ---------------------------------------------------------------- the island
+[rooms.beach]
+title = "Mermaid's Elbow"
+text = "Hot sand, a crooked rock, and jungle loud with things that want you to leave. Your crew lounges by the rowboat."
+art = [
+  ["sky", "day", 24],
+  ["sun", 64, 3],
+  ["sea", 24],
+  ["sprite", "ship", 60, 14],
+  ["ground", "sand", 32],
+  ["poly", "A", [0, 32, 8, 8, 18, 6, 22, 16, 30, 32]],
+  ["tree", "palm", 38, 36, 20], ["tree", "palm", 50, 36, 16],
+  ["sprite", "boat", 64, 32],
+  ["sprite", "mags", 40, 34], ["sprite", "cookie", 52, 36], ["sprite", "finch_specs", 66, 35],
+]
+[[rooms.beach.actions]]
+label = "Talk to the crew"
+say = "Mags: «We dig where you say, Captain.» Cookie: «I brought soup.» Finch: «Follow that needle, lad. It's never been wrong. Only rude.»"
+[[rooms.beach.actions]]
+label = "Into the jungle"
+go = "jungle"
+[[rooms.beach.actions]]
+label = "Row to the ship"
+go = "deck"
+
+[rooms.jungle]
+title = "The jungle"
+text = "Vines, heat, and three paths, all equally keen to eat you. Your compass needle trembles, then points firmly down the middle one."
+art = [
+  ["fill", "g"],
+  ["tree", "palm", 10, 40, 30], ["tree", "fern", 24, 46, 14], ["tree", "palm", 70, 42, 32],
+  ["tree", "fern", 58, 46, 12],
+  ["poly", "O", [30, 49, 50, 49, 42, 26, 38, 26]],
+  ["poly", "O", [0, 30, 4, 28, 30, 49, 20, 49]],
+  ["poly", "O", [79, 30, 75, 28, 50, 49, 60, 49]],
+  ["sprite", "skeleton", 62, 36],
+  ["sprite", "needle", 36, 12, {scale = 2}],
+]
+[[rooms.jungle.actions]]
+label = "Follow the needle"
+go = "clearing"
+[[rooms.jungle.actions]]
+label = "Left path"
+say = "Thorns, a snake, a long and personal conversation with a mosquito. The path loops neatly back here. Hake would laugh."
+[[rooms.jungle.actions]]
+label = "Right path"
+say = "A skeleton sits by it, arm outstretched down the path. You follow. Swamp. He was pointing as a warning. You come back."
+[[rooms.jungle.actions]]
+label = "Back to beach"
+go = "beach"
+
+[rooms.clearing]
+title = "Ring of stones"
+text = "A ring of mossy stones under the crooked rock. Quiet, except for your compass, which has started to hum."
+art = [
+  ["sky", "day", 20],
+  ["poly", "A", [20, 20, 40, 0, 60, 4, 66, 20]],
+  ["ground", "grass", 20],
+  ["tree", "palm", 6, 30, 22], ["tree", "palm", 74, 30, 22],
+  ["ellipse", "A", 10, 30, 18, 36], ["ellipse", "A", 62, 30, 70, 36],
+  ["ellipse", "A", 20, 40, 28, 46], ["ellipse", "A", 52, 40, 60, 46],
+  ["ellipse", "A", 36, 23, 44, 28],
+  ["ellipse", "O", 26, 32, 54, 44, {when = "dug"}],
+  ["sprite", "hatch", 33, 36, {when = "dug !vault_open"}],
+  ["sprite", "hatch_open", 33, 36, {when = "vault_open"}],
+  ["sprite", "needle", 36, 32, {when = "needle_down !dug"}],
+]
+[[rooms.clearing.texts]]
+when = "vault_open"
+text = "The ring of stones, a pile of earth, and Hake's hatch flung open on a stone stair going down into the dark."
+[[rooms.clearing.texts]]
+when = "e3"
+text = "Three dials set. One to go. The Admiral leans over, breathing biscuit, as if he could help. He can't."
+[[rooms.clearing.texts]]
+when = "e2"
+text = "Two dials set, two to go. The iron is warm from the sun and from Hake's spite."
+[[rooms.clearing.texts]]
+when = "e1"
+text = "One dial set, three to go. Somewhere a monkey laughs. It is probably not about you."
+[[rooms.clearing.texts]]
+when = "dug"
+text = "An iron hatch in the earth. Four dials, set in order, left to right. Each dial bears only 1, 4 and 7: Hake hated wasting brass."
+[[rooms.clearing.actions]]
+label = "Check the compass"
+when = "!needle_down"
+do = ["set needle_down"]
+say = "The needle swings, quivers, and dips. It points straight down, at the earth between your boots. X marks nothing at all."
+[[rooms.clearing.actions]]
+label = "Dig here"
+when = "needle_down has:shovel !dug"
+do = ["take shovel", "set dug"]
+say = "Three feet down, clang: an iron hatch with four little dials. You leave the shovel in the earth, standing like a flag."
+[[rooms.clearing.actions]]
+label = "Dig here"
+when = "!dug !has:shovel"
+say = "With your hands? You're a captain now. There's a shovel in the hold of the Sea Hag."
+[[rooms.clearing.actions]]
+label = "Dig here"
+when = "!needle_down has:shovel !dug"
+say = "Dig where, exactly? The island is large and you are small. Perhaps ask the compass first."
+[[rooms.clearing.actions]]
+label = "Climb down"
+when = "vault_open"
+go = "vault"
+[[rooms.clearing.actions]]
+label = "Turn to 1"
+when = "dug !vault_open !e1"
+do = ["set e1", "set bad"]
+say = "Clack. The first dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 4"
+when = "dug !vault_open !e1"
+do = ["set e1"]
+say = "Clack. The first dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 7"
+when = "dug !vault_open !e1"
+do = ["set e1", "set bad"]
+say = "Clack. The first dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 1"
+when = "e1 !e2"
+do = ["set e2"]
+say = "Clack. The second dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 4"
+when = "e1 !e2"
+do = ["set e2", "set bad"]
+say = "Clack. The second dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 7"
+when = "e1 !e2"
+do = ["set e2", "set bad"]
+say = "Clack. The second dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 1"
+when = "e2 !e3"
+do = ["set e3", "set bad"]
+say = "Clack. The third dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 4"
+when = "e2 !e3"
+do = ["set e3", "set bad"]
+say = "Clack. The third dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 7"
+when = "e2 !e3"
+do = ["set e3"]
+say = "Clack. The third dial settles."
+[[rooms.clearing.actions]]
+label = "Turn to 1"
+when = "e3 !bad"
+do = ["clear e1", "clear e2", "clear e3", "set vault_open"]
+say = "Clack... clunk... SKREEK. The hatch heaves open on a stair going down. The Admiral whistles."
+[[rooms.clearing.actions]]
+label = "Turn to 1"
+when = "e3 bad"
+do = ["clear e1", "clear e2", "clear e3", "clear bad"]
+say = "Clack. Nothing. Then a spring whirrs and all four dials spin back to the start. Hake's idea of a joke."
+[[rooms.clearing.actions]]
+label = "Turn to 4"
+when = "e3"
+do = ["clear e1", "clear e2", "clear e3", "clear bad"]
+say = "Clack. Nothing. Then a spring whirrs and all four dials spin back to the start. Hake's idea of a joke."
+[[rooms.clearing.actions]]
+label = "Turn to 7"
+when = "e3"
+do = ["clear e1", "clear e2", "clear e3", "clear bad"]
+say = "Clack. Nothing. Then a spring whirrs and all four dials spin back to the start. Hake's idea of a joke."
+[[rooms.clearing.actions]]
+label = "Back to jungle"
+go = "jungle"
+
+[rooms.vault]
+title = "Hake's vault"
+text = "A dry cave lit by a crack of sky. On a ledge sits a chest with a dark stone set in its lid. Your compass needle salutes it."
+art = [
+  ["fill", "K"],
+  ["poly", "A", [0, 0, 79, 0, 79, 10, 60, 6, 40, 12, 20, 6, 0, 12]],
+  ["poly", "A", [0, 49, 0, 30, 12, 34, 20, 49]], ["poly", "A", [79, 49, 79, 28, 66, 32, 60, 49]],
+  ["line", "S", 40, 0, 46, 30], ["line", "S", 41, 0, 47, 30],
+  ["rect", "A", 20, 38, 60, 41],
+  ["sprite", "chest", 28, 22, {scale = 2, when = "!chest2_open"}],
+  ["sprite", "chest_open", 28, 22, {scale = 2, tint = {Y = "W"}, when = "chest2_open"}],
+  ["sprite", "lodestone", 37, 18],
+  ["sprite", "scroll", 64, 14, {when = "chest2_open"}],
+]
+[[rooms.vault.texts]]
+when = "chest2_open"
+text = "No gold. No jewels. A lodestone in the lid, which explains the compass, and one rolled parchment with a big red seal."
+[[rooms.vault.actions]]
+label = "Open the chest"
+when = "!chest2_open"
+do = ["set chest2_open"]
+say = "You heave. The lid swings up on a chest full of... parchment. One parchment. Behind you, Mags says a word Cookie writes down."
+[[rooms.vault.actions]]
+label = "Read the parchment"
+when = "chest2_open"
+say = "«Royal Charter of Saltmarrow: the port, its quay, tavern, jail and dues, to the Bearer.» A note pinned: «Won at cards. Hake.»"
+[[rooms.vault.actions]]
+label = "Take the charter"
+when = "chest2_open"
+do = ["end ending"]
+[[rooms.vault.actions]]
+label = "Back up the stair"
+go = "clearing"
+
+[rooms.ending]
+title = "Captain Fenn"
+final = true
+text = "You own Saltmarrow. Quill pays you mooring dues. Mags runs the harbour, Cookie the Drowned Rat. And the compass, at last, points home."
+art = [
+  ["sky", "dusk", 26],
+  ["sea", 26],
+  ["sprite", "ship", 6, 6, {scale = 2}],
+  ["house", 50, 18, 12, 8, "W", "r"], ["house", 66, 16, 10, 10, "I", "o"],
+  ["rect", "O", 40, 28, 79, 49],
+  ["sprite", "toby", 50, 32],
+  ["sprite", "parrot", 60, 30],
+  ["sprite", "scroll", 64, 38],
+  ["sprite", "flag", 44, 21],
+]

@@ -1,0 +1,344 @@
+# Pip and the Lost Stars: a short space adventure for children (English).
+# Pip's rocket ran out of star power on the Moon. Find three stars to fly home.
+
+[meta]
+title = "Pip and the Lost Stars"
+lang = "en"
+audience = "kids"
+start = "crater"
+intro = "Bump! Your little rocket landed on the Moon... and its star power is empty! Find 3 stars to fly home. Bolt the robot can help."
+counter = { label = "Stars", total = 3 }
+walkthrough = [
+  "Talk to Bolt", "Alien village", "Talk to Zib", "Look at the stall", "Take the wrench", "Back to crater",
+  "Fix Bolt's arm", "Rocket", "Open the locker", "item:torch", "Back outside",
+  "Crystal cave", "Pick up the star", "Back to crater",
+  "Alien village", "Greenhouse", "Listen to Zib", "Moon cheese", "The Moon", "Pick a sunflower", "Back to village",
+  "Back to crater", "Ice ridge", "Put the sunflower", "Grab the star", "Back to crater",
+  "Moon peak", "Swing the net", "Back to crater", "Rocket", "Fly home",
+]
+
+# ---------------------------------------------------------------- items
+[items.wrench]
+icon = "wrench"
+text = "A shiny alien wrench. It fits robot bolts!"
+
+[items.torch]
+icon = "torch"
+text = "A little torch."
+[[items.torch.use]]
+when = "!torch_on has:battery"
+do = ["set torch_on", "take battery"]
+say = "You pop the battery in. Click! The torch shines bright."
+[[items.torch.use]]
+when = "!torch_on"
+say = "Click... nothing. The torch needs a battery."
+[[items.torch.use]]
+when = "torch_on"
+say = "Your torch shines bright."
+
+[items.battery]
+icon = "battery"
+text = "A battery from Bolt. Tap your torch to use it!"
+
+[items.net]
+icon = "net"
+text = "A long butterfly net. Good for catching things up high."
+
+[items.sunflower]
+icon = "flower"
+text = "A moon sunflower. It glows warm like a little sun!"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!bolt_fixed !has:wrench"
+text = "Bolt: «Squeak! My arm is stuck. The aliens sell tools in their village.»"
+[[hints]]
+when = "!bolt_fixed"
+text = "Bolt: «Use that wrench on my arm, please! Squeak!»"
+[[hints]]
+when = "!locker_open"
+text = "Bolt: «Your rocket has a locker with useful things inside.»"
+[[hints]]
+when = "!torch_on"
+text = "Bolt: «Tap your torch in your stash to put my battery in.»"
+[[hints]]
+when = "!star_cave"
+text = "Bolt: «The crystal cave is dark. With your torch on, look inside!»"
+[[hints]]
+when = "!greenhouse_open"
+text = "Bolt: «Zib loves riddles. Answer one and he opens the greenhouse!»"
+[[hints]]
+when = "!star_ice !has:sunflower"
+text = "Bolt: «A star is frozen on the ice ridge. Something warm would melt it...»"
+[[hints]]
+when = "!star_ice"
+text = "Bolt: «Put your warm sunflower next to the frozen star!»"
+[[hints]]
+when = "!star_peak"
+text = "Bolt: «A star is stuck up high on Moon peak. The net in your locker can reach it!»"
+[[hints]]
+text = "Bolt: «You have all three stars! Get in the rocket and fly home!»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.crater]
+title = "Big crater"
+text = "Grey dust, black sky, and the Earth far away. Your rocket sits in the crater. Bolt the robot waves at you."
+art = [
+  ["sky", "space", 30],
+  ["planet", 64, 9, 6, "B"],
+  ["dot", "G", 62, 8], ["dot", "G", 66, 11],
+  ["ground", "rock", 30],
+  ["ellipse", "K", 4, 38, 30, 46],
+  ["sprite", "rocket", 10, 20],
+  ["sprite", "robot", 44, 27],
+]
+[[rooms.crater.actions]]
+label = "Talk to Bolt"
+do = ["hint"]
+[[rooms.crater.actions]]
+label = "Fix Bolt's arm"
+when = "has:wrench !bolt_fixed"
+do = ["set bolt_fixed", "take wrench", "give battery"]
+say = "Turn, turn... Clonk! Bolt's arm swings free. «Thank you! Here, take my spare battery!»"
+[[rooms.crater.actions]]
+label = "Rocket"
+go = "rocket"
+[[rooms.crater.actions]]
+label = "Alien village"
+go = "village"
+[[rooms.crater.actions]]
+label = "Crystal cave"
+go = "cave"
+[[rooms.crater.actions]]
+label = "Ice ridge"
+go = "ridge"
+[[rooms.crater.actions]]
+label = "Moon peak"
+go = "peak"
+
+[rooms.rocket]
+title = "Inside the rocket"
+text = "Your cosy rocket. The star power meter is empty. There is a locker on the wall."
+art = [
+  ["room", "metal", "metal", 36],
+  ["window", 50, 6, 18, 14],
+  ["dot", "B", 60, 12],
+  ["rect", "K", 8, 20, 40, 30],
+  ["rect", "R", 10, 24, 12, 28, {when = "count<1"}],
+  ["rect", "Y", 10, 24, 18, 28, {when = "count>=1"}],
+  ["rect", "Y", 10, 24, 28, 28, {when = "count>=2"}],
+  ["rect", "Y", 10, 24, 38, 28, {when = "count>=3"}],
+  ["rect", "A", 70, 22, 79, 36],
+  ["box", "K", 70, 22, 79, 36],
+]
+[[rooms.rocket.texts]]
+when = "count>=3"
+text = "The star power meter is full! The engines hum. Ready to go home?"
+[[rooms.rocket.actions]]
+label = "Fly home"
+when = "count>=3"
+do = ["end home"]
+[[rooms.rocket.actions]]
+label = "Open the locker"
+when = "!locker_open"
+do = ["set locker_open", "give torch", "give net"]
+say = "Inside: a torch and a long net. You take them both."
+[[rooms.rocket.actions]]
+label = "Press buttons"
+when = "count<3"
+say = "Beep boop! The meter blinks: NEED 3 STARS."
+[[rooms.rocket.actions]]
+label = "Back outside"
+go = "crater"
+
+[rooms.village]
+title = "Alien village"
+text = "Round houses with little antennas. Zib the alien runs a stall full of tools."
+art = [
+  ["sky", "space", 30],
+  ["planet", 12, 8, 4, "F"],
+  ["ground", "rock", 30],
+  ["ellipse", "S", 4, 18, 26, 36], ["line", "A", 15, 18, 15, 12], ["dot", "R", 15, 11],
+  ["ellipse", "S", 54, 20, 76, 36], ["line", "A", 65, 20, 65, 14], ["dot", "Y", 65, 13],
+  ["rect", "O", 30, 30, 50, 36], ["rect", "R", 30, 27, 50, 29],
+  ["sprite", "alien", 36, 18],
+]
+[[rooms.village.actions]]
+label = "Talk to Zib"
+say = "«Bleep! Hello, Earth friend! Need tools? Need flowers? Zib has everything!»"
+[[rooms.village.actions]]
+label = "Look at the stall"
+when = "!has:wrench !bolt_fixed"
+say = "Wrenches, springs, and a jar of moon jam. «Take the wrench, it's a gift!» says Zib."
+[[rooms.village.actions]]
+label = "Take the wrench"
+when = "!has:wrench !bolt_fixed"
+do = ["give wrench"]
+say = "You take the shiny wrench. «Bleep! Good luck!»"
+[[rooms.village.actions]]
+label = "Greenhouse"
+go = "greenhouse"
+[[rooms.village.actions]]
+label = "Back to crater"
+go = "crater"
+
+[rooms.greenhouse]
+title = "Glass greenhouse"
+text = "A big glass dome full of glowing plants. The door is locked. Zib stands by it, smiling."
+art = [
+  ["sky", "space", 34],
+  ["ground", "rock", 34],
+  ["ellipse", "I", 8, 8, 72, 60],
+  ["ellipse", "K", 12, 12, 68, 58, {when = "!greenhouse_open"}],
+  ["tree", "fern", 24, 40, 10],
+  ["tree", "fern", 56, 40, 12],
+  ["sprite", "alien", 60, 24, {when = "!greenhouse_open"}],
+  ["ellipse", "Y", 36, 28, 42, 34, {when = "greenhouse_open"}],
+  ["line", "G", 39, 34, 39, 40, {when = "greenhouse_open"}],
+]
+[[rooms.greenhouse.texts]]
+when = "greenhouse_open"
+text = "Warm air and glowing plants! Moon sunflowers shine like tiny suns."
+[[rooms.greenhouse.texts]]
+when = "riddle_open"
+text = "Zib: «Riddle! I am round and white, I shine at night, but I am not a lamp. What am I?»"
+[[rooms.greenhouse.actions]]
+label = "Listen to Zib"
+when = "!greenhouse_open !riddle_open"
+do = ["set riddle_open"]
+say = "Zib: «Riddle! I am round and white, I shine at night, but I am not a lamp. What am I?»"
+[[rooms.greenhouse.actions]]
+label = "A cloud"
+when = "riddle_open"
+say = "«Bleep! Not a cloud. Look up at the sky at night... Try again!»"
+[[rooms.greenhouse.actions]]
+label = "The Moon"
+when = "riddle_open"
+do = ["clear riddle_open", "set greenhouse_open"]
+say = "«Bleep bleep! Yes, the Moon! Like where we are!» Zib opens the greenhouse door."
+[[rooms.greenhouse.actions]]
+label = "Moon cheese"
+when = "riddle_open"
+say = "Zib laughs: «Bleep! Cheese doesn't shine! Try again!»"
+[[rooms.greenhouse.actions]]
+label = "Pick a sunflower"
+when = "greenhouse_open !has:sunflower !star_ice"
+do = ["give sunflower"]
+say = "You pick a glowing moon sunflower. It feels warm in your hands!"
+[[rooms.greenhouse.actions]]
+label = "Back to village"
+when = "!riddle_open"
+go = "village"
+
+[rooms.cave]
+title = "Crystal cave"
+text = "It's too dark to see anything. Drip, drip... You need a light."
+art = [
+  ["fill", "K"],
+  ["ellipse", "N", 60, 4, 76, 18, {when = "!torch_on"}],
+  ["ellipse", "N", -10, -10, 90, 64, {when = "torch_on"}],
+  ["sprite", "crystal", 10, 38, {when = "torch_on"}],
+  ["sprite", "crystal", 24, 30, {when = "torch_on"}],
+  ["sprite", "crystal", 56, 36, {when = "torch_on"}],
+  ["sprite", "crystal", 66, 28, {when = "torch_on"}],
+  ["poly", "S", [4, 49, 10, 30, 16, 49], {when = "torch_on"}],
+  ["poly", "I", [70, 49, 74, 34, 78, 49], {when = "torch_on"}],
+  ["sprite", "gem", 38, 32, {when = "torch_on !star_cave"}],
+  ["dot", "Y", 40, 34, {when = "torch_on !star_cave"}],
+]
+[[rooms.cave.texts]]
+when = "torch_on"
+text = "Your torch makes the crystals sparkle in every colour!"
+[[rooms.cave.extras]]
+when = "torch_on !star_cave"
+text = " Something golden twinkles between two crystals."
+[[rooms.cave.actions]]
+label = "Pick up the star"
+when = "torch_on !star_cave"
+do = ["set star_cave", "found"]
+say = "You found a star! It tingles in your hand."
+[[rooms.cave.actions]]
+label = "Feel around"
+when = "!torch_on"
+say = "Bonk! You bump into a cold crystal. You need a light."
+[[rooms.cave.actions]]
+label = "Back to crater"
+go = "crater"
+
+[rooms.ridge]
+title = "Ice ridge"
+text = "Slippery blue ice everywhere. In the middle, a star is frozen in a block of ice!"
+art = [
+  ["sky", "space", 26],
+  ["ground", "ice", 26],
+  ["poly", "I", [0, 26, 20, 14, 40, 26]],
+  ["poly", "W", [44, 26, 64, 10, 80, 26]],
+  ["rect", "S", 32, 32, 46, 44, {when = "!star_ice"}],
+  ["sprite", "gem", 37, 35, {when = "!star_ice"}],
+  ["ellipse", "B", 32, 40, 46, 44, {when = "star_ice"}],
+  ["ellipse", "Y", 50, 36, 56, 42, {when = "melting"}],
+]
+[[rooms.ridge.texts]]
+when = "star_ice"
+text = "Slippery blue ice everywhere. A little puddle is where the frozen star was."
+[[rooms.ridge.actions]]
+label = "Put the sunflower"
+when = "has:sunflower !star_ice"
+do = ["take sunflower", "set melting"]
+say = "You put the warm sunflower by the ice. Drip... drip... The ice is melting!"
+[[rooms.ridge.actions]]
+label = "Grab the star"
+when = "melting !star_ice"
+do = ["set star_ice", "found"]
+say = "The ice is gone! You grab the star."
+[[rooms.ridge.actions]]
+label = "Pull the star"
+when = "!melting !star_ice"
+say = "You pull and pull... The ice is too hard. Something warm would melt it."
+[[rooms.ridge.actions]]
+label = "Slide!"
+say = "Wheee! You slide all the way down and climb back up, giggling."
+[[rooms.ridge.actions]]
+label = "Back to crater"
+go = "crater"
+
+[rooms.peak]
+title = "Moon peak"
+text = "The highest point of the Moon! A star is stuck on top of a tall rock, far too high."
+art = [
+  ["sky", "space", 49],
+  ["planet", 14, 10, 7, "B"],
+  ["dot", "G", 12, 9], ["dot", "G", 16, 12],
+  ["poly", "A", [20, 49, 44, 14, 68, 49]],
+  ["poly", "W", [44, 14, 38, 22, 44, 20, 50, 22]],
+  ["sprite", "gem", 42, 6, {when = "!star_peak"}],
+]
+[[rooms.peak.texts]]
+when = "star_peak"
+text = "The highest point of the Moon! You can see your rocket from here."
+[[rooms.peak.actions]]
+label = "Swing the net"
+when = "has:net !star_peak"
+do = ["set star_peak", "take net", "found"]
+say = "Swish! The star falls right into your net!"
+[[rooms.peak.actions]]
+label = "Jump for it"
+when = "!has:net !star_peak"
+say = "Boing! On the Moon you jump high... but not high enough!"
+[[rooms.peak.actions]]
+label = "Back to crater"
+go = "crater"
+
+[rooms.home]
+title = "Home!"
+final = true
+text = "Whoosh! Pip's rocket zooms back to Earth with three shining stars. Bolt and Zib wave goodbye. The end!"
+art = [
+  ["sky", "night", 49],
+  ["moon", 8, 6],
+  ["ground", "grass", 40],
+  ["house", 54, 32, 16, 8, "R", "o"],
+  ["tree", "round", 40, 40, 12],
+  ["sprite", "rocket", 20, 14],
+  ["dot", "Y", 10, 20], ["dot", "Y", 30, 8], ["dot", "Y", 50, 16],
+]

@@ -1,0 +1,852 @@
+# L'île aux Perroquets : une longue aventure de pirates pour les enfants (français).
+# Le vieux capitaine Barbegrise a perdu les 4 morceaux de sa carte au trésor.
+# Retrouve-les avec Coco le perroquet, puis creuse et partage le trésor.
+
+[meta]
+title = "L'île aux Perroquets"
+lang = "fr"
+audience = "kids"
+start = "plage"
+cover = "plage"
+intro = "Ohé ! Le vieux capitaine Barbegrise t'emmène sur l'île aux Perroquets. Mais le vent a déchiré sa carte au trésor en 4 morceaux ! Coco le perroquet va t'aider."
+counter = { label = "Morceaux", total = 4 }
+walkthrough = [
+  "Monter à bord", "Entrer en cabine", "Ouvrir le coffre", "Sortir", "Descendre",
+  "Creuser le sable", "Les rochers", "Donner la perle", "Retour à la plage",
+  "Le ponton", "Pêcher", "Retour à la plage",
+  "Le phare", "Écouter Lucienne", "Le phare", "Monter en haut", "Donner le poisson", "Descendre",
+  "Retour à la plage",
+  "La jungle", "La cascade", "Entrer derrière", "Avancer", "Prendre le morceau", "Ressortir",
+  "Sortir", "Retour", "Lancer la corde", "Le sentier", "Donner la banane", "Retour",
+  "Retour à la plage", "Le ponton", "Prendre la barque", "Ramer vers l'îlot",
+  "Le grand palmier", "Saluer Mamie Plume", "Un peigne", "Retour",
+  "Remonter en barque", "Rentrer au ponton", "Retour à la plage",
+  "Montrer la carte", "La jungle", "Le sentier", "La clairière", "Creuser ici",
+  "Partager le trésor",
+]
+
+# ---------------------------------------------------------------- pictures
+[sprites]
+phare = [
+  "...KKK...",
+  "..KYYYK..",
+  "..KYWYK..",
+  "..KKKKK..",
+  ".AAAAAAA.",
+  "..RRRRR..",
+  "..RRRRR..",
+  "..RRRRR..",
+  "..WWWWW..",
+  "..WWWWW..",
+  "..WWWWW..",
+  ".RRRRRRR.",
+  ".RRRRRRR.",
+  ".RRRRRRR.",
+  ".WWWWWWW.",
+  ".WWoWWWW.",
+  ".WWWWWWW.",
+  "RRRRRRRRR",
+  "RRRRRRRRR",
+  "RRRRRRRRR",
+  "WWWWWWWWW",
+  "WWWWooWWW",
+  "WWWWooWWW",
+  "WWWWooWWW",
+]
+mouette = [
+  "W.....W",
+  "WW.K.WW",
+  ".WWWWWF",
+  "..WWW..",
+  "...F...",
+]
+gardienne = [
+  "...AA...",
+  "..AAAA..",
+  "..PPPP..",
+  "..PKPK..",
+  "..PPPP..",
+  "..BBBB..",
+  ".PBBBBP.",
+  ".PBYBBP.",
+  "..BBBB..",
+  "..BBBB..",
+  "..B..B..",
+  "..K..K..",
+]
+dauphin = [
+  ".....A......",
+  "....AA......",
+  "..AAAAAAA...",
+  ".AAAKAAAAAA.",
+  "AAIIIIIAAAAA",
+  "....II...A.A",
+]
+morceau = [
+  "WWWW.",
+  "WRWWW",
+  "WWRWW",
+  "WWWWW",
+]
+tortue = [
+  "....AAAAAAA.......",
+  "..AAAAoAAAAAA.....",
+  ".AAAoAAAAoAAAA..AA",
+  "AAAAAAAoAAAAAAAAAK",
+  "AAoAAAAAAAoAAAAAAA",
+  "AAAAAAAAAAAAAA....",
+  ".AA.........AA....",
+]
+
+[icons]
+perle = [
+  "............",
+  "....IIII....",
+  "...IWWWII...",
+  "..IWWIIIII..",
+  "..IWIIIIII..",
+  "..IIIIIIAI..",
+  "..IIIIIIAI..",
+  "...IIIIAA...",
+  "....AAAA....",
+  "............",
+]
+rame = [
+  "..........OO",
+  ".........OO.",
+  "........OO..",
+  ".......OO...",
+  "......OO....",
+  ".....OO.....",
+  "..OOOO......",
+  ".OOOOO......",
+  ".OOOO.......",
+  "..OO........",
+]
+
+# ---------------------------------------------------------------- items
+[items.pelle]
+icon = "shovel"
+text = "La pelle du capitaine. Parfaite pour creuser le sable !"
+
+[items.lanterne]
+icon = "lantern"
+text = "Une vieille lanterne de bateau."
+[[items.lanterne.use]]
+when = "lanterne_ok"
+say = "Ta lanterne brille d'une belle lumière jaune."
+[[items.lanterne.use]]
+say = "Elle est vide ! Il faut de l'huile pour l'allumer."
+
+[items.corde]
+icon = "rope"
+text = "Une longue corde de marin. Elle sert à grimper ou à attraper."
+
+[items.perle]
+icon = "perle"
+text = "Une jolie perle toute ronde. Elle brille au soleil !"
+
+[items.poisson]
+icon = "fish"
+text = "Un petit poisson argenté. Une mouette en rêverait !"
+
+[items.banane]
+icon = "banana"
+text = "Une grosse banane bien jaune. Miam !"
+
+[items.rame]
+icon = "rame"
+text = "Une rame en bois. Avec elle, la barque peut avancer !"
+
+[items.carte]
+icon = "map"
+text = "La carte entière ! La croix est sous le rocher Tortue, dans la clairière de la jungle."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!coffre_ouvert"
+text = "Coco : « Croâ ! Le coffre du capitaine est dans la cabine du navire ! »"
+[[hints]]
+when = "!piece_crabe !has:perle"
+text = "Coco : « Pinçou le crabe adore ce qui brille. Creuse le sable de la plage ! »"
+[[hints]]
+when = "!piece_crabe"
+text = "Coco : « Croâ ! Donne ta perle à Pinçou, sur les rochers ! »"
+[[hints]]
+when = "!piece_mouette !has:poisson"
+text = "Coco : « La mouette du phare a faim. Va pêcher au ponton ! »"
+[[hints]]
+when = "!piece_mouette"
+text = "Coco : « Monte en haut du phare et donne le poisson à la mouette ! »"
+[[hints]]
+when = "!lanterne_ok"
+text = "Coco : « Ta lanterne est vide. Lucienne, la gardienne du phare, a de l'huile ! »"
+[[hints]]
+when = "!piece_grotte"
+text = "Coco : « Avec ta lanterne, entre dans la grotte derrière la cascade ! »"
+[[hints]]
+when = "!singe_ok !has:banane"
+text = "Coco : « Zazou le singe a faim. Lance ta corde sur le bananier, dans la jungle ! »"
+[[hints]]
+when = "!singe_ok"
+text = "Coco : « Croâ ! Donne la banane à Zazou, sur le sentier ! »"
+[[hints]]
+when = "!piece_ilot"
+text = "Coco : « Prends la barque au ponton et rame jusqu'à l'îlot de ma famille ! »"
+[[hints]]
+when = "!carte_ok"
+text = "Coco : « Tu as les 4 morceaux ! Montre-les au capitaine, sur la plage ! »"
+[[hints]]
+text = "Coco : « La croix est sous le rocher Tortue, dans la clairière. Creuse ! »"
+
+# ---------------------------------------------------------------- the big island
+[rooms.plage]
+title = "La plage"
+text = "Du sable chaud, des palmiers et la mer bleue. Le navire est ancré tout près. Le capitaine sourit dans sa barbe grise."
+art = [
+  ["sky", "day", 22],
+  ["sun", 64, 3],
+  ["clouds", 7],
+  ["sea", 22],
+  ["ground", "sand", 33],
+  ["sprite", "ship", 46, 14],
+  ["tree", "palm", 8, 40, 22],
+  ["sprite", "pirate", 18, 16, {scale = 2}],
+  ["sprite", "parrot", 34, 8],
+  ["sprite", "kid", 44, 31],
+  ["rect", "o", 60, 38, 62, 40, {when = "!perle_trouvee"}],
+  ["ellipse", "o", 58, 40, 66, 43, {when = "perle_trouvee"}],
+]
+[[rooms.plage.texts]]
+when = "carte_ok"
+text = "Le capitaine a recollé la carte. « Le trésor est sous le rocher Tortue, moussaillon ! En avant ! »"
+[[rooms.plage.texts]]
+when = "count>=4"
+text = "Coco s'agite : « Croâ ! Les 4 morceaux ! Montre-les vite au capitaine ! »"
+[[rooms.plage.actions]]
+label = "Demander à Coco"
+do = ["hint"]
+[[rooms.plage.actions]]
+label = "Le capitaine"
+when = "count<4"
+say = "« Ho ho ! Mes jambes sont trop vieilles pour courir partout. Ramène-moi les morceaux de la carte ! »"
+[[rooms.plage.actions]]
+label = "Montrer la carte"
+when = "count>=4 !carte_ok"
+do = ["set carte_ok", "give carte"]
+say = "Le capitaine recolle la carte. « Mille sabords ! La croix est sous le rocher Tortue, dans la jungle ! »"
+[[rooms.plage.actions]]
+label = "Creuser le sable"
+when = "has:pelle !perle_trouvee"
+do = ["set perle_trouvee", "give perle"]
+say = "Tu creuses, tu creuses... Oh ! Une jolie perle brille dans le sable."
+[[rooms.plage.actions]]
+label = "Creuser le sable"
+when = "!has:pelle !perle_trouvee"
+say = "Tu creuses avec tes mains, mais le sable retombe. Il te faudrait une pelle."
+[[rooms.plage.actions]]
+label = "Monter à bord"
+go = "navire"
+[[rooms.plage.actions]]
+label = "Les rochers"
+go = "rochers"
+[[rooms.plage.actions]]
+label = "Le ponton"
+go = "ponton"
+[[rooms.plage.actions]]
+label = "Le phare"
+go = "phare_bas"
+[[rooms.plage.actions]]
+label = "La jungle"
+go = "lisiere"
+
+[rooms.navire]
+title = "Le navire"
+text = "Le pont du navire craque sous tes pieds. Le drapeau flotte au vent. Une petite porte mène à la cabine."
+art = [
+  ["sky", "day", 30],
+  ["clouds", 3],
+  ["sea", 26],
+  ["rect", "O", 0, 32, 79, 49],
+  ["line", "o", 0, 38, 79, 38],
+  ["line", "o", 0, 44, 79, 44],
+  ["rect", "o", 0, 28, 79, 31],
+  ["rect", "o", 30, 0, 32, 32],
+  ["poly", "W", [33, 3, 33, 24, 52, 24]],
+  ["poly", "W", [29, 5, 29, 22, 14, 22]],
+  ["rect", "K", 33, 0, 39, 3],
+  ["dot", "W", 36, 1],
+  ["rect", "O", 56, 16, 79, 32],
+  ["door", 62, 20, 8, 12, "o"],
+  ["sprite", "barrel", 6, 35],
+  ["sprite", "barrel", 13, 37],
+  ["sprite", "kid", 40, 34],
+]
+[[rooms.navire.actions]]
+label = "Entrer en cabine"
+go = "cabine"
+[[rooms.navire.actions]]
+label = "Tenir la barre"
+say = "Tu tournes la grande barre. « Cap sur l'aventure ! » crie Coco. Le navire, lui, reste bien ancré."
+[[rooms.navire.actions]]
+label = "Descendre"
+go = "plage"
+
+[rooms.cabine]
+title = "La cabine"
+text = "La cabine du capitaine sent le vieux bois. Un gros coffre est posé sous le hublot."
+art = [
+  ["room", "wood", "wood", 36],
+  ["ellipse", "o", 48, 6, 64, 20],
+  ["ellipse", "S", 50, 8, 62, 18],
+  ["sprite", "lamp", 20, 8],
+  ["line", "o", 22, 4, 22, 8],
+  ["rect", "o", 6, 30, 26, 32],
+  ["line", "o", 8, 32, 8, 42],
+  ["line", "o", 24, 32, 24, 42],
+  ["sprite", "bundle", 12, 25],
+  ["sprite", "chest", 50, 34, {when = "!coffre_ouvert"}],
+  ["sprite", "chest_open", 50, 34, {when = "coffre_ouvert"}],
+]
+[[rooms.cabine.texts]]
+when = "coffre_ouvert"
+text = "La cabine du capitaine sent le vieux bois. Le coffre est ouvert et vide."
+[[rooms.cabine.actions]]
+label = "Ouvrir le coffre"
+when = "!coffre_ouvert"
+do = ["set coffre_ouvert", "give pelle", "give lanterne", "give corde"]
+say = "Grince... Dedans : une pelle, une lanterne et une corde. « Prends tout ! » dit le capitaine."
+[[rooms.cabine.actions]]
+label = "Sortir"
+go = "navire"
+
+[rooms.rochers]
+title = "Les rochers"
+text = "Des rochers et des flaques pleines de petits poissons. Pinçou le crabe tient un morceau de carte !"
+art = [
+  ["sky", "day", 18],
+  ["sea", 18],
+  ["ground", "rock", 34],
+  ["ellipse", "A", 2, 24, 26, 40],
+  ["ellipse", "A", 54, 26, 78, 40],
+  ["ellipse", "S", 30, 40, 48, 46],
+  ["sprite", "crab", 30, 26, {scale = 2}],
+  ["sprite", "morceau", 52, 24, {when = "!piece_crabe"}],
+  ["ellipse", "W", 52, 25, 56, 29, {when = "piece_crabe"}],
+]
+[[rooms.rochers.texts]]
+when = "piece_crabe"
+text = "Des rochers et des flaques. Pinçou admire sa perle et danse de côté, tout content."
+[[rooms.rochers.actions]]
+label = "Parler à Pinçou"
+when = "!piece_crabe"
+say = "Clic clac ! « Ce papier ? Je l'échange contre une chose qui brille, comme la lune ! »"
+[[rooms.rochers.actions]]
+label = "Donner la perle"
+when = "has:perle !piece_crabe"
+do = ["take perle", "set piece_crabe", "found"]
+say = "« Oh, qu'elle est belle ! » Pinçou te donne le morceau de carte. Clic clac, merci !"
+[[rooms.rochers.actions]]
+label = "Parler à Pinçou"
+when = "piece_crabe"
+say = "Clic clac ! « Ma perle est le plus beau trésor de toute la plage ! »"
+[[rooms.rochers.actions]]
+label = "Retour à la plage"
+go = "plage"
+
+[rooms.ponton]
+title = "Le ponton"
+text = "Un vieux ponton en bois. Une barque est attachée au bout. Une canne à pêche attend un pêcheur."
+art = [
+  ["sky", "day", 22],
+  ["clouds", 9],
+  ["hill", "G", 54, 90, 16],
+  ["sea", 22],
+  ["rect", "O", 0, 28, 46, 31],
+  ["rect", "o", 4, 31, 6, 42],
+  ["rect", "o", 22, 31, 24, 42],
+  ["rect", "o", 40, 31, 42, 42],
+  ["sprite", "boat", 52, 30],
+  ["line", "o", 30, 27, 38, 14],
+  ["line", "W", 38, 14, 40, 36],
+  ["sprite", "kid", 20, 17],
+]
+[[rooms.ponton.actions]]
+label = "Demander à Coco"
+do = ["hint"]
+[[rooms.ponton.actions]]
+label = "Pêcher"
+when = "!has:poisson !piece_mouette"
+do = ["give poisson"]
+say = "Plouf ! Tu attends... Ça mord ! Tu attrapes un petit poisson argenté."
+[[rooms.ponton.actions]]
+label = "Pêcher"
+when = "piece_mouette"
+say = "Plouf ! Un poisson touche l'hameçon, te fait coucou de la nageoire et repart. Bonne journée, poisson !"
+[[rooms.ponton.actions]]
+label = "Prendre la barque"
+when = "has:rame"
+go = "mer"
+[[rooms.ponton.actions]]
+label = "Prendre la barque"
+when = "!has:rame"
+say = "Il n'y a pas de rame dans la barque ! Ramer avec les mains, c'est trop long."
+[[rooms.ponton.actions]]
+label = "Retour à la plage"
+go = "plage"
+
+[rooms.phare_bas]
+title = "Le phare"
+text = "Un grand phare rouge et blanc. Lucienne, la gardienne, arrose ses fleurs devant la porte."
+art = [
+  ["sky", "day", 40],
+  ["sea", 40],
+  ["ground", "grass", 42],
+  ["sprite", "phare", 10, 0, {scale = 2}],
+  ["sprite", "gardienne", 40, 20, {scale = 2}],
+  ["dot", "R", 58, 42], ["dot", "Y", 62, 43], ["dot", "R", 66, 42],
+  ["line", "G", 58, 43, 58, 45], ["line", "G", 62, 44, 62, 46], ["line", "G", 66, 43, 66, 45],
+  ["sprite", "mouette", 60, 8],
+]
+[[rooms.phare_bas.texts]]
+when = "riddle_phare"
+text = "Lucienne : « Je suis grande et rayée. La nuit, je clignote pour guider les bateaux. Qui suis-je ? »"
+[[rooms.phare_bas.actions]]
+label = "Demander à Coco"
+when = "!riddle_phare"
+do = ["hint"]
+[[rooms.phare_bas.actions]]
+label = "Parler à Lucienne"
+when = "!has:lanterne !riddle_phare"
+say = "« Bonjour, petit pirate ! Si un jour tu as une lanterne vide, j'ai de l'huile pour toi. »"
+[[rooms.phare_bas.actions]]
+label = "Écouter Lucienne"
+when = "has:lanterne !lanterne_ok !riddle_phare"
+do = ["set riddle_phare"]
+say = "« Une lanterne vide ? Je la remplis si tu trouves ma devinette ! Je suis grande et rayée... »"
+[[rooms.phare_bas.actions]]
+label = "Un zèbre"
+when = "riddle_phare"
+say = "« Ha ha ! Un zèbre qui clignote ? Non ! Regarde autour de toi... Essaie encore ! »"
+[[rooms.phare_bas.actions]]
+label = "Le phare"
+when = "riddle_phare"
+do = ["clear riddle_phare", "set lanterne_ok"]
+say = "« Bravo ! » Lucienne remplit ta lanterne d'huile et l'allume. Elle brille bien jaune !"
+[[rooms.phare_bas.actions]]
+label = "Un poisson"
+when = "riddle_phare"
+say = "« Un poisson rayé, peut-être... mais il ne clignote pas ! Essaie encore ! »"
+[[rooms.phare_bas.actions]]
+label = "Parler à Lucienne"
+when = "lanterne_ok"
+say = "« Ta lanterne brille ? Parfait. Une grotte se cache derrière la cascade, dans la jungle... »"
+[[rooms.phare_bas.actions]]
+label = "Monter en haut"
+when = "!riddle_phare"
+go = "phare_haut"
+[[rooms.phare_bas.actions]]
+label = "Retour à la plage"
+when = "!riddle_phare"
+go = "plage"
+
+[rooms.phare_haut]
+title = "En haut du phare"
+text = "Que de marches ! Le vent souffle fort. Sur la rambarde, une mouette garde un morceau de carte."
+art = [
+  ["sky", "day", 28],
+  ["clouds", 2],
+  ["sea", 28],
+  ["hill", "G", 50, 80, 22],
+  ["tree", "palm", 64, 26, 8],
+  ["ellipse", "Y", 4, 8, 22, 30],
+  ["ellipse", "W", 9, 13, 17, 23],
+  ["rect", "K", 0, 34, 79, 35],
+  ["line", "K", 0, 42, 79, 42],
+  ["line", "K", 26, 34, 26, 49], ["line", "K", 52, 34, 52, 49], ["line", "K", 78, 34, 78, 49],
+  ["sprite", "mouette", 32, 24, {scale = 2}],
+  ["sprite", "morceau", 48, 30, {when = "!piece_mouette"}],
+]
+[[rooms.phare_haut.texts]]
+when = "piece_mouette"
+text = "Que de marches ! D'ici, on voit tout : la jungle, la mer, et un îlot couvert de perroquets."
+[[rooms.phare_haut.actions]]
+label = "Prendre le morceau"
+when = "!piece_mouette"
+say = "La mouette crie « Kiaa ! » et pose sa patte dessus. Elle a l'air d'avoir très faim..."
+[[rooms.phare_haut.actions]]
+label = "Donner le poisson"
+when = "has:poisson !piece_mouette"
+do = ["take poisson", "set piece_mouette", "found"]
+say = "Gloup ! La mouette avale le poisson et s'envole. Le morceau de carte est à toi !"
+[[rooms.phare_haut.actions]]
+label = "Regarder au loin"
+say = "Au loin, un îlot plein de perroquets. Et dans la jungle, un gros rocher qui ressemble à une tortue !"
+[[rooms.phare_haut.actions]]
+label = "Descendre"
+go = "phare_bas"
+
+[rooms.lisiere]
+title = "La jungle"
+text = "Des feuilles géantes et des cris d'oiseaux. Un bananier très haut porte des bananes bien mûres."
+art = [
+  ["sky", "day", 38],
+  ["ground", "grass", 38],
+  ["tree", "round", 6, 40, 30],
+  ["tree", "palm", 50, 40, 30],
+  ["ellipse", "Y", 48, 12, 52, 15, {when = "!banane_prise"}],
+  ["ellipse", "Y", 53, 12, 57, 15],
+  ["tree", "fern", 70, 44, 14],
+  ["tree", "fern", 24, 44, 10],
+  ["sprite", "kid", 30, 33],
+  ["sprite", "parrot", 40, 26],
+]
+[[rooms.lisiere.actions]]
+label = "Demander à Coco"
+do = ["hint"]
+[[rooms.lisiere.actions]]
+label = "Lancer la corde"
+when = "has:corde !banane_prise"
+do = ["set banane_prise", "take corde", "give banane"]
+say = "Hop ! La corde s'accroche au bananier. Tu tires... une grosse banane tombe ! La corde reste là-haut."
+[[rooms.lisiere.actions]]
+label = "Sauter"
+when = "!banane_prise"
+say = "Tu sautes, tu sautes... Les bananes sont bien trop hautes ! Il te faudrait une corde."
+[[rooms.lisiere.actions]]
+label = "Le sentier"
+go = "sentier"
+[[rooms.lisiere.actions]]
+label = "La cascade"
+go = "cascade"
+[[rooms.lisiere.actions]]
+label = "Retour à la plage"
+go = "plage"
+
+[rooms.sentier]
+title = "Le sentier"
+text = "Un petit singe est assis au milieu du sentier, les bras croisés. Il serre une vieille rame."
+art = [
+  ["rect", "g", 0, 0, 79, 49],
+  ["ellipse", "G", -10, -6, 30, 20],
+  ["ellipse", "G", 50, -6, 90, 20],
+  ["rect", "o", 10, 16, 14, 49],
+  ["rect", "o", 64, 16, 68, 49],
+  ["poly", "O", [30, 49, 36, 24, 44, 24, 50, 49]],
+  ["sprite", "monkey", 32, 26, {scale = 2, when = "!singe_ok"}],
+  ["line", "O", 22, 24, 28, 42, {when = "!singe_ok"}],
+  ["ellipse", "O", 26, 39, 31, 47, {when = "!singe_ok"}],
+  ["sprite", "monkey", 62, 10, {when = "singe_ok"}],
+]
+[[rooms.sentier.texts]]
+when = "singe_ok"
+text = "Zazou se balance dans les lianes en mangeant sa banane. Le sentier est libre !"
+[[rooms.sentier.actions]]
+label = "Parler à Zazou"
+when = "!singe_ok"
+say = "« Hou hou ! Je ne bouge pas tant que je n'ai pas mangé ! Les bananes sont trop hautes ! »"
+[[rooms.sentier.actions]]
+label = "Donner la banane"
+when = "has:banane !singe_ok"
+do = ["take banane", "set singe_ok", "give rame"]
+say = "« Miam ! » Zazou te laisse passer. « Tiens, ma vieille rame. Elle ira bien avec ta barque ! »"
+[[rooms.sentier.actions]]
+label = "Parler à Zazou"
+when = "singe_ok"
+say = "« Hou hou ! Merci pour la banane, copain ! »"
+[[rooms.sentier.actions]]
+label = "La clairière"
+when = "singe_ok"
+go = "clairiere"
+[[rooms.sentier.actions]]
+label = "Le belvédère"
+when = "singe_ok"
+go = "belvedere"
+[[rooms.sentier.actions]]
+label = "Retour"
+go = "lisiere"
+
+[rooms.cascade]
+title = "La cascade"
+text = "Une cascade chante en tombant dans un bassin. Derrière l'eau, on devine un trou sombre."
+art = [
+  ["sky", "day", 12],
+  ["rect", "A", 0, 4, 79, 40],
+  ["rect", "o", 0, 4, 79, 6],
+  ["rect", "K", 34, 14, 46, 36],
+  ["rect", "S", 30, 6, 33, 40], ["rect", "S", 47, 6, 50, 40],
+  ["line", "W", 34, 6, 34, 38], ["line", "W", 39, 6, 39, 38], ["line", "W", 44, 6, 44, 38],
+  ["ground", "grass", 40],
+  ["ellipse", "B", 20, 36, 60, 48],
+  ["line", "W", 30, 40, 36, 40], ["line", "W", 44, 43, 50, 43],
+  ["tree", "fern", 8, 44, 14],
+  ["tree", "fern", 70, 44, 14],
+]
+[[rooms.cascade.actions]]
+label = "Entrer derrière"
+go = "grotte"
+[[rooms.cascade.actions]]
+label = "Se baigner"
+say = "Splash ! L'eau est fraîche et Coco s'ébroue en criant « Croâ, ça mouille ! »"
+[[rooms.cascade.actions]]
+label = "Retour"
+go = "lisiere"
+
+[rooms.grotte]
+title = "La grotte"
+text = "Derrière la cascade, une grotte toute noire. Plic, ploc... Impossible de voir plus loin."
+art = [
+  ["fill", "K"],
+  ["rect", "S", 0, 0, 6, 49],
+  ["line", "W", 2, 0, 2, 49], ["line", "W", 5, 0, 5, 49],
+  ["ellipse", "N", 4, -10, 84, 70, {when = "lanterne_ok"}],
+  ["cave", 46, 18, 20, 18, {when = "lanterne_ok"}],
+  ["rect", "o", 8, 42, 79, 49, {when = "lanterne_ok"}],
+  ["poly", "A", [24, 0, 28, 10, 32, 0], {when = "lanterne_ok"}],
+  ["poly", "A", [56, 0, 60, 12, 64, 0], {when = "lanterne_ok"}],
+  ["sprite", "kid", 20, 31, {when = "lanterne_ok"}],
+  ["sprite", "lamp", 30, 34, {when = "lanterne_ok"}],
+  ["dot", "Y", 60, 20, {when = "!lanterne_ok"}],
+  ["dot", "Y", 63, 20, {when = "!lanterne_ok"}],
+]
+[[rooms.grotte.texts]]
+when = "lanterne_ok"
+text = "Ta lanterne éclaire la grotte. Un passage s'enfonce dans la roche. Plic, ploc..."
+[[rooms.grotte.actions]]
+label = "Avancer"
+when = "lanterne_ok"
+go = "grotte_fond"
+[[rooms.grotte.actions]]
+label = "Avancer"
+when = "!lanterne_ok"
+say = "Bonk ! Tu te cognes à un rocher. Il fait trop noir : il te faut une lanterne allumée."
+[[rooms.grotte.actions]]
+label = "Sortir"
+go = "cascade"
+
+[rooms.grotte_fond]
+title = "Au fond de la grotte"
+text = "Des chauves-souris dorment, la tête en bas. Sur une pierre plate, un morceau de carte !"
+art = [
+  ["fill", "K"],
+  ["ellipse", "N", -10, -4, 90, 64],
+  ["poly", "A", [8, 0, 12, 10, 16, 0]],
+  ["poly", "A", [62, 0, 66, 8, 70, 0]],
+  ["sprite", "bat", 22, 2, "flip"],
+  ["sprite", "bat", 44, 4],
+  ["rect", "A", 30, 36, 50, 40],
+  ["rect", "o", 32, 40, 48, 49],
+  ["sprite", "morceau", 38, 32, {when = "!piece_grotte"}],
+  ["sprite", "kid", 60, 36],
+  ["sprite", "lamp", 70, 38],
+  ["sprite", "crystal", 6, 40],
+]
+[[rooms.grotte_fond.texts]]
+when = "piece_grotte"
+text = "Des chauves-souris dorment, la tête en bas. Chut... Ne les réveille pas !"
+[[rooms.grotte_fond.actions]]
+label = "Prendre le morceau"
+when = "!piece_grotte"
+do = ["set piece_grotte", "found"]
+say = "Tu prends le morceau de carte sur la pointe des pieds. Les chauves-souris ronflent."
+[[rooms.grotte_fond.actions]]
+label = "Crier « Ohé ! »"
+say = "« Ohé ! Ohé ! Ohé ! » répond l'écho. Une chauve-souris bâille et se rendort."
+[[rooms.grotte_fond.actions]]
+label = "Ressortir"
+go = "grotte"
+
+[rooms.belvedere]
+title = "Le belvédère"
+text = "Du haut de la colline, tu vois toute l'île : la plage, le phare, et un rocher en forme de tortue !"
+art = [
+  ["sky", "day", 20],
+  ["sun", 6, 3],
+  ["sea", 20],
+  ["hill", "g", 0, 80, 26],
+  ["sprite", "phare", 66, 6],
+  ["sprite", "tortue", 26, 30, {scale = 2}],
+  ["sprite", "ship", 6, 14],
+  ["ground", "grass", 44],
+]
+[[rooms.belvedere.actions]]
+label = "Respirer fort"
+say = "Tu respires l'air de la mer. Coco gonfle ses plumes : « Croâ ! La plus belle île du monde ! »"
+[[rooms.belvedere.actions]]
+label = "Retour"
+go = "sentier"
+
+[rooms.clairiere]
+title = "La clairière"
+text = "Une clairière pleine de fleurs. Au milieu, un gros rocher qui ressemble à une tortue endormie."
+art = [
+  ["sky", "day", 30],
+  ["ground", "grass", 30],
+  ["tree", "round", 6, 32, 26],
+  ["tree", "palm", 70, 32, 24],
+  ["ellipse", "A", 20, 18, 54, 40],
+  ["ellipse", "o", 28, 22, 34, 28], ["ellipse", "o", 40, 24, 46, 30],
+  ["ellipse", "A", 50, 26, 62, 34],
+  ["dot", "K", 58, 29],
+  ["rect", "A", 24, 38, 28, 42], ["rect", "A", 46, 38, 50, 42],
+  ["line", "R", 32, 42, 38, 47, {when = "carte_ok"}],
+  ["line", "R", 38, 42, 32, 47, {when = "carte_ok"}],
+  ["dot", "F", 10, 40], ["dot", "Y", 66, 44], ["dot", "R", 70, 38],
+]
+[[rooms.clairiere.texts]]
+when = "carte_ok"
+text = "Le rocher Tortue ! Sur ta carte, la croix rouge est juste devant sa patte."
+[[rooms.clairiere.actions]]
+label = "Demander à Coco"
+do = ["hint"]
+[[rooms.clairiere.actions]]
+label = "Creuser ici"
+when = "carte_ok has:pelle"
+do = ["take pelle", "take carte", "go tresor"]
+say = "Tu creuses devant la patte de la tortue... Tchonk ! La pelle touche du bois !"
+[[rooms.clairiere.actions]]
+label = "Creuser ici"
+when = "!carte_ok"
+say = "Où creuser ? La clairière est grande ! Il te faut d'abord la carte entière."
+[[rooms.clairiere.actions]]
+label = "Retour"
+go = "sentier"
+
+# ---------------------------------------------------------------- the islet
+[rooms.mer]
+title = "En barque"
+text = "Tu rames, tu rames sur la mer bleue. Un dauphin saute à côté de la barque !"
+art = [
+  ["sky", "day", 20],
+  ["clouds", 5],
+  ["sea", 20],
+  ["hill", "G", 62, 96, 14],
+  ["tree", "palm", 70, 22, 10],
+  ["sprite", "kid", 22, 22],
+  ["sprite", "parrot", 30, 21],
+  ["sprite", "boat", 20, 32],
+  ["sprite", "dauphin", 50, 30],
+]
+[[rooms.mer.actions]]
+label = "Ramer vers l'îlot"
+go = "ilot_plage"
+[[rooms.mer.actions]]
+label = "Saluer le dauphin"
+say = "Le dauphin fait « Kiii-kiii ! » et t'éclabousse en riant. Coco est tout mouillé !"
+[[rooms.mer.actions]]
+label = "Rentrer au ponton"
+go = "ponton"
+
+[rooms.ilot_plage]
+title = "L'îlot"
+text = "Un petit îlot plein de perroquets de toutes les couleurs ! Ça piaille de partout."
+art = [
+  ["sky", "day", 20],
+  ["sea", 20],
+  ["ground", "sand", 32],
+  ["tree", "palm", 14, 36, 22],
+  ["tree", "palm", 60, 36, 24],
+  ["sprite", "parrot", 10, 4],
+  ["sprite", "parrot", 58, 2, "flip"],
+  ["sprite", "parrot", 34, 24],
+  ["sprite", "boat", 2, 42],
+  ["sprite", "kid", 44, 34],
+]
+[[rooms.ilot_plage.actions]]
+label = "Demander à Coco"
+do = ["hint"]
+[[rooms.ilot_plage.actions]]
+label = "Le grand palmier"
+go = "ilot_palmier"
+[[rooms.ilot_plage.actions]]
+label = "Remonter en barque"
+go = "mer"
+
+[rooms.ilot_palmier]
+title = "Le grand palmier"
+text = "Mamie Plume, la plus vieille perroquette, a son nid en haut du palmier. Un papier dépasse du nid !"
+art = [
+  ["sky", "day", 30],
+  ["sea", 30],
+  ["ground", "sand", 40],
+  ["tree", "palm", 38, 44, 36],
+  ["sprite", "nest", 37, 6],
+  ["sprite", "morceau", 44, 4, {when = "!piece_ilot"}],
+  ["sprite", "parrot", 48, 8, {scale = 2, flip = true, tint = {R = "B", B = "Y"}}],
+  ["sprite", "kid", 20, 33],
+  ["sprite", "parrot", 28, 24],
+]
+[[rooms.ilot_palmier.texts]]
+when = "riddle_plume"
+text = "Mamie Plume : « J'ai des dents mais je ne mords jamais. Je démêle les plumes. Qui suis-je ? »"
+[[rooms.ilot_palmier.texts]]
+when = "piece_ilot"
+text = "Mamie Plume se fait belle avec le peigne de Coco. Le vent fait danser les palmes."
+[[rooms.ilot_palmier.actions]]
+label = "Saluer Mamie Plume"
+when = "!piece_ilot !riddle_plume"
+do = ["set riddle_plume"]
+say = "« Bonjour, mon petit ! Ce papier ? Réponds à ma devinette : j'ai des dents mais je ne mords jamais... »"
+[[rooms.ilot_palmier.actions]]
+label = "Un requin"
+when = "riddle_plume"
+say = "« Hi hi ! Un requin mord, lui ! Essaie encore, mon petit ! »"
+[[rooms.ilot_palmier.actions]]
+label = "Un peigne"
+when = "riddle_plume"
+do = ["clear riddle_plume", "set piece_ilot", "found"]
+say = "« Bravo ! » Coco sort un peigne de ses plumes et le lui offre. Mamie Plume lâche le morceau de carte dans tes mains."
+[[rooms.ilot_palmier.actions]]
+label = "Une banane"
+when = "riddle_plume"
+say = "« Une banane avec des dents ? Quelle drôle d'idée ! Essaie encore ! »"
+[[rooms.ilot_palmier.actions]]
+label = "Retour"
+when = "!riddle_plume"
+go = "ilot_plage"
+
+# ---------------------------------------------------------------- the treasure
+[rooms.tresor]
+title = "Le trésor !"
+text = "Un coffre plein de pièces d'or et de pierres qui brillent ! Tous tes amis arrivent en courant."
+art = [
+  ["sky", "day", 30],
+  ["ground", "grass", 30],
+  ["ellipse", "o", 20, 32, 60, 48],
+  ["sprite", "chest_open", 34, 34],
+  ["sprite", "coins", 26, 38],
+  ["sprite", "gem", 50, 38],
+  ["sprite", "pirate", 4, 20],
+  ["sprite", "kid", 64, 22],
+  ["sprite", "parrot", 34, 18],
+  ["sprite", "monkey", 50, 18],
+  ["sprite", "crab", 8, 40],
+]
+[[rooms.tresor.actions]]
+label = "Partager le trésor"
+do = ["end fete"]
+say = "« Un trésor, ça se partage ! » dit le capitaine. Et la fête commence !"
+[[rooms.tresor.actions]]
+label = "Compter l'or"
+say = "Une pièce, deux pièces, trois pièces... cent pièces ! Coco crie : « Croâ ! On est riches ! »"
+
+[rooms.fete]
+title = "La fête"
+final = true
+text = "Une part pour chacun : des perles pour Pinçou, des bananes pour Zazou, un miroir pour Lucienne. Et des amis pour toujours ! Fin."
+art = [
+  ["sky", "night", 26],
+  ["moon", 64, 4],
+  ["sea", 26],
+  ["ground", "sand", 34],
+  ["ellipse", "F", 34, 38, 46, 46],
+  ["ellipse", "Y", 37, 39, 43, 44],
+  ["poly", "R", [36, 40, 40, 30, 44, 40]],
+  ["sprite", "pirate", 10, 28],
+  ["sprite", "kid", 54, 31],
+  ["sprite", "gardienne", 66, 30],
+  ["sprite", "parrot", 22, 22],
+  ["sprite", "monkey", 24, 38],
+  ["sprite", "crab", 46, 44],
+  ["sprite", "chest_open", 0, 42],
+]
