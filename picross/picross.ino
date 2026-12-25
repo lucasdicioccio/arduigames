@@ -51,6 +51,7 @@ bool markMode = false;
 Screen screen = MENU;
 uint16_t rowDone, colDone;        // clue lines currently satisfied
 uint16_t solvedMask;              // persisted in EEPROM
+unsigned long playStart;          // millis() when the current puzzle started
 
 // ---------- Persistence ----------
 const uint8_t EE_MAGIC = 0xA7;
@@ -285,6 +286,7 @@ void startPuzzle(uint8_t i) {
 }
 
 void beginPlay() {
+  playStart = millis();
   memset(grid, EMPTY, sizeof(grid));
   rowDone = colDone = 0;
   for (uint8_t k = 0; k < N; k++) {           // empty lines are complete from the start
@@ -309,18 +311,31 @@ void showWin() {
   for (uint8_t r = 0; r < N; r++)
     for (uint8_t c = 0; c < N; c++) drawCell(r, c);
   tft.fillRect(0, BTN_Y - 6, W, 320 - BTN_Y + 6, C_BG);
+  // headline: the picture's name, or the board size for a random puzzle
+  // (printed piecewise: snprintf would pull ~1.5 KB of printf into flash)
   char name[12];
-  if (cur == RANDOM_PUZZLE) strcpy_P(name, PSTR("Random"));
-  else strncpy_P(name, PUZZLES[cur].name, sizeof(name));
+  uint8_t len;
+  if (cur == RANDOM_PUZZLE) len = (N >= 10 ? 5 : 3) + 8;  // "15x15 solved!"
+  else { strncpy_P(name, PUZZLES[cur].name, sizeof(name)); name[11] = 0; len = strlen(name) + 1; }
   tft.setTextColor(C_FILL);
   tft.setTextSize(2);
-  tft.setCursor((W - (strlen(name) + 1) * 12) / 2, BTN_Y);
-  tft.print(name);
-  tft.print('!');
+  tft.setCursor((W - len * 12) / 2, BTN_Y);
+  if (cur == RANDOM_PUZZLE) { tft.print(N); tft.print('x'); tft.print(N); tft.print(F(" solved!")); }
+  else { tft.print(name); tft.print('!'); }
+  // solve time, then how to leave: "Time m:ss - tap for menu"
+  unsigned long secs = (millis() - playStart) / 1000;
+  unsigned long mins = secs / 60;
+  uint8_t s = secs % 60;
+  len = 5 + (mins >= 100 ? 3 : mins >= 10 ? 2 : 1) + 3 + 15;
   tft.setTextColor(C_DONE);
   tft.setTextSize(1);
-  tft.setCursor((W - 21 * 6) / 2, BTN_Y + 30);
-  tft.print(F("Solved - tap for menu"));
+  tft.setCursor((W - len * 6) / 2, BTN_Y + 30);
+  tft.print(F("Time "));
+  tft.print(mins);
+  tft.print(':');
+  if (s < 10) tft.print('0');
+  tft.print(s);
+  tft.print(F(" - tap for menu"));
 }
 
 // Set one cell, refreshing its clues if their completion changed.
@@ -409,29 +424,38 @@ void generateRandom() {
   static bool seeded = false;
   if (!seeded) { randomSeed(micros() ^ ((uint32_t)analogRead(A5) << 16)); seeded = true; }
   for (;;) {
-    // random picture, ~60% filled, then one majority-smoothing pass for blobs
+    // random picture, ~50% filled, then one majority-smoothing pass for blobs
     uint16_t raw[MAXN];
     for (uint8_t r = 0; r < N; r++) {
       raw[r] = 0;
-      for (uint8_t c = 0; c < N; c++) if (random(100) < 60) raw[r] |= 1u << (N - 1 - c);
+      for (uint8_t c = 0; c < N; c++) if (random(100) < 50) raw[r] |= 1u << (N - 1 - c);
     }
     for (uint8_t r = 0; r < N; r++) {
       solRows[r] = 0;
       for (uint8_t c = 0; c < N; c++) {
-        uint8_t s = 0;
+        // majority of the cells that exist around (r, c): edges and corners
+        // have fewer neighbours, so compare against the real count
+        uint8_t s = 0, cnt = 0;
         for (int8_t dr = -1; dr <= 1; dr++)
           for (int8_t dc = -1; dc <= 1; dc++) {
             int8_t rr = r + dr, cc = c + dc;
-            if (rr >= 0 && rr < N && cc >= 0 && cc < N) s += (raw[rr] >> (N - 1 - cc)) & 1;
+            if (rr >= 0 && rr < N && cc >= 0 && cc < N) { s += (raw[rr] >> (N - 1 - cc)) & 1; cnt++; }
           }
-        bool on = s == 5 ? (raw[r] >> (N - 1 - c)) & 1 : s > 5;
+        bool on = 2 * s == cnt ? (raw[r] >> (N - 1 - c)) & 1 : 2 * s > cnt;
         if (on) solRows[r] |= 1u << (N - 1 - c);
       }
     }
     // repair until uniquely line-solvable; give up and restart after 60 flips
     for (uint8_t fixes = 0; fixes < 60; fixes++) {
       uint8_t unk = solveAll();
-      if (unk == 0) return;
+      if (unk == 0) {
+        // an empty or near-empty board is trivially "unique": require 25% fill
+        uint8_t filled = 0;
+        for (uint8_t r = 0; r < N; r++)
+          for (uint8_t c = 0; c < N; c++) filled += sol(r, c);
+        if (filled * 4 >= N * N) return;
+        break;  // too sparse: draw a new picture
+      }
       uint8_t pick = random(unk);
       for (uint8_t r = 0; r < N; r++)
         for (uint8_t c = 0; c < N; c++)
