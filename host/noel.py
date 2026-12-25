@@ -713,6 +713,9 @@ def new_state():
     return s
 
 
+UI = {"more": "Suite >", "menu": "Menu", "resume": "Continuer"}   # story.py button labels
+
+
 START_TEXT = ("Oh oh oh... Oh non ! Cette nuit, la tempête a secoué mon traîneau, et les "
               "cartes des enfants se sont envolées ! Aide-moi à retrouver les 6 paquets !")
 

@@ -65,11 +65,14 @@ class LinkError(Exception):
 
 class Board:
     def __init__(self, port=None, baud=500000, boot_timeout=5.0):
+        self._port, self._baud = port, baud
         port = port or (sorted(glob.glob("/dev/ttyUSB*")) or [None])[0]
         if not port:
             raise LinkError("no /dev/ttyUSB* found - is the board plugged in?")
         # Opening the port resets the Uno; it says hello once booted.
         self.ser = serial.Serial(port, baud, timeout=0.05)
+        self._up = threading.Event()    # cleared while the board is unplugged
+        self._up.set()
         self._answers = queue.Queue()   # ACK / NAK bytes
         self.events = queue.Queue()     # ('D'|'U', x, y), or ('R', w, h) after a reset
         self._hello = threading.Event()
@@ -82,12 +85,34 @@ class Board:
         self.stats = {"packets": 0, "retries": 0}
 
     # ---- plumbing ----
+    def _reconnect(self):
+        """The port vanished (board unplugged): wait for it to come back, on
+        whichever /dev/ttyUSB* it gets. Its hello then counts as a reset."""
+        self._up.clear()
+        try:
+            self.ser.close()
+        except Exception:
+            pass
+        while self._alive:
+            time.sleep(1.0)
+            ports = ([self._port] if self._port else []) + sorted(glob.glob("/dev/ttyUSB*"))
+            for port in ports:
+                try:
+                    self.ser = serial.Serial(port, self._baud, timeout=0.05)
+                except (serial.SerialException, OSError):
+                    continue
+                self._up.set()
+                return True
+        return False
+
     def _reader(self):
         while self._alive:
             try:
                 b = self.ser.read(1)
-            except (serial.SerialException, OSError, TypeError):   # port closed
-                break
+            except (serial.SerialException, OSError, TypeError):   # port gone
+                if not self._alive or not self._reconnect():
+                    break
+                continue
             if not b:
                 continue
             c = b[0]
@@ -118,7 +143,14 @@ class Board:
         # glitch) misses packets until it has booted and said hello again.
         deadline = time.time() + 6.0
         while True:
-            self.ser.write(frame)
+            if not self._up.is_set():          # unplugged: wait for it, however long
+                self._up.wait()
+                deadline = time.time() + 6.0
+            try:
+                self.ser.write(frame)
+            except (serial.SerialException, OSError, TypeError):
+                time.sleep(0.5)                # the reader notices and reconnects
+                continue
             try:
                 answer = self._answers.get(timeout=1.0)
             except queue.Empty:

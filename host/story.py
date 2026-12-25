@@ -49,20 +49,31 @@ def inside(x, y, r):
     return rx <= x < rx + rw and ry <= y < ry + rh
 
 
-def page_of(acts, page):
+def page_of(acts, page, more=MORE):
     """The buttons shown for one page: 4 actions, or 3 plus "Suite"."""
     if len(acts) <= 4:
         return acts, 0
     pages = (len(acts) + 2) // 3
     page %= pages
-    return acts[page * 3:page * 3 + 3] + [(MORE, None)], page
+    return acts[page * 3:page * 3 + 3] + [(more, None)], page
+
+
+def ui(game, key, default):
+    """A label in the game's language (game.UI), e.g. the "Suite >" button."""
+    return getattr(game, "UI", {}).get(key, default)
+
+
+BACK = object()   # returned by Screen.tap when the player asks for the menu
 
 
 class Screen:
-    def __init__(self, board, game):
+    def __init__(self, board, game, menu=False):
         self.b, self.g = board, game
         self.page = 0
         self.last = {}
+        self.menu = menu            # launched from the menu: tapping the title offers it
+        self.asking = False         # showing "Menu / Continue" instead of the actions
+        self.more = ui(game, "more", MORE)
 
     def changed(self, key, value):
         if self.last.get(key) == value:
@@ -93,14 +104,16 @@ class Screen:
         acts = g.actions(s)
         if self.changed("acts_all", [label for label, _ in acts]):
             self.page = 0
-        shown, self.page = page_of(acts, self.page)
+        shown, self.page = page_of(acts, self.page, self.more)
+        if self.asking:
+            shown = [(ui(g, "menu", "Menu"), None), (ui(g, "resume", "Continue"), None)]
         if self.changed("buttons", [label for label, _ in shown]):
             for i in range(4):
                 x, y, w, h = btn_rect(i)
                 b.fill_rect(x, y, w, h, UI_BG)
                 if i < len(shown):
                     label = shown[i][0]
-                    self.button(i, label, BTN_MORE if label == MORE else BTN, BTN_TXT)
+                    self.button(i, label, BTN_MORE if label == self.more else BTN, BTN_TXT)
         stash = [(n, g.icon(n, s).tobytes()) for n in s["stash"]]
         if self.changed("stash", stash):
             for i in range(SLOTS):
@@ -118,7 +131,18 @@ class Screen:
     def tap(self, s, x, y):
         """Handle a tap; returns the text to show, or None to ignore the tap."""
         g = self.g
-        shown, _ = page_of(g.actions(s), self.page)
+        if self.asking:             # "Menu" or "Continue"
+            for i in range(2):
+                if inside(x, y, btn_rect(i)):
+                    self.asking = False
+                    self.last.pop("buttons", None)
+                    return BACK if i == 0 else self.last.get("text")
+            return None
+        if self.menu and 150 <= y < 174:   # tap on the title: offer the menu
+            self.asking = True
+            self.last.pop("buttons", None)
+            return self.last.get("text")
+        shown, _ = page_of(g.actions(s), self.page, self.more)
         for i, (label, fn) in enumerate(shown):
             if inside(x, y, btn_rect(i)):
                 self.button(i, label, BTN_HI, rgb(30, 30, 40))
@@ -136,26 +160,39 @@ class Screen:
         return None
 
 
-def play(game, port=None):
-    s = game.new_state()
-    with Board(port) as board:
-        screen = Screen(board, game)
-        text = getattr(game, "START_TEXT", None) or game.describe(s)
-        screen.draw(s, text)
-        while True:
-            tap = board.wait_tap()
-            if board.was_reset():   # the board rebooted: its screen is blank
-                screen.last = {}
-                screen.draw(s, text)
-                board.flush_taps()
-                continue
-            if tap is None:
-                continue
-            new_text = screen.tap(s, *tap)
-            if new_text is not None:
-                text = new_text
-                screen.draw(s, text)
-            board.flush_taps()      # ignore taps made while drawing
+def play(game, port=None, board=None, state=None):
+    """Play a game. Standalone it opens the board and never returns; given a
+    board (from the menu), tapping the title offers "Menu", and choosing it
+    returns the game state, so the menu can resume it later."""
+    if board is None:
+        with Board(port) as b:
+            return run(game, b, state, menu=False)
+    return run(game, board, state, menu=True)
+
+
+def run(game, board, state=None, menu=False):
+    s = state or game.new_state()
+    screen = Screen(board, game, menu)
+    text = (game.describe(s) if state else
+            getattr(game, "START_TEXT", None) or game.describe(s))
+    screen.draw(s, text)
+    while True:
+        tap = board.wait_tap()
+        if board.was_reset():   # the board rebooted: its screen is blank
+            screen.last = {}
+            screen.draw(s, text)
+            board.flush_taps()
+            continue
+        if tap is None:
+            continue
+        new_text = screen.tap(s, *tap)
+        if new_text is BACK:
+            board.flush_taps()
+            return s
+        if new_text is not None:
+            text = new_text
+            screen.draw(s, text)
+        board.flush_taps()      # ignore taps made while drawing
 
 
 # ---------------------------------------------------------------- checks

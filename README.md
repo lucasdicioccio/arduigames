@@ -51,16 +51,21 @@ Game logic, art and text then have no flash or RAM limits.
 
 ```sh
 ./ardui flash hostlink     # once
-./ardui host adventure     # "Gull Point", a short adventure (English)
+./ardui host arcade        # menu of every adventure, with pictures: tap one to play
 ./ardui host noel          # « Les cartes perdues du Père Noël », 20 places, for children (French)
 ./ardui host buckette      # dashboard: Claude Code limits from Buckette
 ./ardui host projectz_dash # dashboard: projectz plan completion and waiting decisions
 ```
 
 `host/story.py` is a small engine for picture adventures (scene art, text,
-paged action buttons, an item stash); `noel.py` is built on it, and
-`python3 host/noel.py --check` plays its walkthrough plus random games to
-check that every screen fits. The Buckette dashboard reads its API key from
+paged action buttons, an item stash). Adventures are written as data, one
+TOML file each in `host/adventures/`, with pictures built from the scenery
+and sprite library in `host/artkit.py`: see [docs/ADVENTURES.md](docs/ADVENTURES.md)
+to write one. `python3 host/storyfile.py check FILE` validates a file, plays
+its walkthrough and random games, and checks that every screen fits;
+`preview FILE DIR` draws every scene. In the menu, tap a room's title during
+a game to go back to the menu; the game resumes where it was.
+`noel.py` is written directly in Python on the same engine. The Buckette dashboard reads its API key from
 buckette-cli's config (`~/.config/buckette/context.json`) at runtime.
 
 Both dashboards read their settings (which projects or buckets, display names,
