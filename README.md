@@ -12,6 +12,7 @@ touch shield (240x320, resistive touch).
 | `tools/puzzles.txt` | Puzzles as ASCII art: edit this |
 | `tools/gen.py` | Builds `puzzles.h` and checks each puzzle is solvable by logic alone |
 | `diag/diag.ino` | Hardware diagnostic: touch pins, LCD ID, raw touch readings |
+| `showcase/showcase.ino` | Holiday scene: pixel tree and falling snow (`./flash.sh showcase`) |
 | `tools/snap.sh` | Takes a webcam photo of the screen |
 | `flash.sh` | Builds and uploads to the board |
 
