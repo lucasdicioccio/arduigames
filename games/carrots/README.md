@@ -1,5 +1,3 @@
-# arduicarrots
-
 **Carrot Catch**: a reflex game for the Arduino Uno clone with the 2.4"
 MCUFRIEND ILI9341 touch shield (240x320, resistive touch).
 
@@ -21,15 +19,4 @@ and STOP (top right) ends the run and shows carrots caught and missed and the
 time played. It has no best score.
 
 Each timing gets ±25% randomness. Tune them in the `LEVELS` table in
-`game/game.ino`.
-
-| Path | What |
-|---|---|
-| `game/game.ino` | The game |
-| `game/hw.h` | Screen setup, calibrated touch, debounced `pollTouch()` |
-| `flash.sh` | Builds and uploads: `./flash.sh` |
-| `tools/snap.sh` | Takes a webcam photo of the screen |
-
-Needs `arduino-cli` (found on `PATH`, `$ARDUINO_CLI`, or `~/extras/installs`)
-and the `MCUFRIEND_kbv` and `Adafruit TouchScreen` libraries. Pins and touch
-calibration in `game/hw.h` come from the arduipicross project.
+`carrots.ino`.

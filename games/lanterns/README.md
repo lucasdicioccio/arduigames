@@ -1,5 +1,3 @@
-# arduilanterns
-
 **Lanterns**: a switching puzzle for the Arduino Uno clone with the 2.4"
 MCUFRIEND ILI9341 touch shield (240x320, resistive touch).
 
@@ -24,15 +22,4 @@ between lit and dark. Light every lantern.
 
 The solver was checked against brute force on 3x3 and 4x4 boards. Tune the
 levels in the `LEVELS` table and the tutorials in `TUTORIALS` in
-`game/game.ino`.
-
-| Path | What |
-|---|---|
-| `game/game.ino` | The game |
-| `game/hw.h` | Screen setup, calibrated touch, debounced `pollTouch()` |
-| `flash.sh` | Builds and uploads: `./flash.sh` |
-| `tools/snap.sh` | Takes a webcam photo of the screen |
-
-Needs `arduino-cli` (found on `PATH`, `$ARDUINO_CLI`, or `~/extras/installs`)
-and the `MCUFRIEND_kbv` and `Adafruit TouchScreen` libraries. Pins and touch
-calibration in `game/hw.h` come from the arduipicross project.
+`lanterns.ino`.

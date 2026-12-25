@@ -1,0 +1,71 @@
+#!/bin/sh
+# One entry point for building and flashing every sketch in this repo.
+#
+#   ./ardui list                 list sketches
+#   ./ardui build <sketch>       compile (runs the sketch's prebuild step first)
+#   ./ardui flash <sketch>       compile and upload to the board
+#   ./ardui build-all            compile every sketch (quick check after shared changes)
+#   ./ardui monitor              open the serial monitor (115200 baud)
+#   ./ardui snap [out.jpg]       photograph the screen with the webcam
+#
+# Sketches live in games/<name>/<name>.ino and tools/<name>/<name>.ino.
+# All of them build against libraries/ArduiHW (shared screen + touch layer).
+# A sketch can provide a prebuild script (prebuild.sh) that runs before
+# compiling, e.g. picross generates puzzles.h from puzzles.txt.
+#
+# Environment: PORT=/dev/ttyUSBx to force a port, ARDUINO_CLI=path to the CLI.
+set -e
+ROOT=$(cd "$(dirname "$0")" && pwd)
+CLI=${ARDUINO_CLI:-$(command -v arduino-cli || echo "$HOME/extras/installs/arduino-cli_1.5.2-rc.1_Linux_64bit/arduino-cli")}
+FQBN=arduino:avr:uno
+LIBS="--library $ROOT/libraries/ArduiHW"
+
+sketches() {
+  for f in "$ROOT"/games/*/*.ino "$ROOT"/tools/*/*.ino; do
+    d=$(dirname "$f"); n=$(basename "$d")
+    [ "$(basename "$f" .ino)" = "$n" ] && echo "$n"
+  done
+}
+
+sketch_dir() {
+  for base in games tools; do
+    [ -f "$ROOT/$base/$1/$1.ino" ] && { echo "$ROOT/$base/$1"; return; }
+  done
+  echo "Unknown sketch '$1'. Try: ./ardui list" >&2; exit 1
+}
+
+port() {
+  # The CH340 port moves between ttyUSB0 and ttyUSB1 when the board reconnects.
+  P=${PORT:-$(ls /dev/ttyUSB* 2>/dev/null | head -1)}
+  [ -n "$P" ] || { echo "No /dev/ttyUSB* found - is the board plugged in?" >&2; exit 1; }
+  echo "$P"
+}
+
+build() {
+  d=$(sketch_dir "$1")
+  [ -x "$d/prebuild.sh" ] && "$d/prebuild.sh"
+  "$CLI" compile -b "$FQBN" $LIBS "$d"
+}
+
+case "${1:-}" in
+  list) sketches ;;
+  build) [ -n "$2" ] || { echo "usage: ./ardui build <sketch>" >&2; exit 1; }; build "$2" ;;
+  flash)
+    [ -n "$2" ] || { echo "usage: ./ardui flash <sketch>" >&2; exit 1; }
+    build "$2"
+    P=$(port); echo "Uploading $2 to $P"
+    "$CLI" upload -b "$FQBN" -p "$P" "$(sketch_dir "$2")" ;;
+  build-all)
+    fail=0
+    for n in $(sketches); do
+      if out=$(build "$n" 2>&1); then
+        printf '%-10s ok   %s\n' "$n" "$(echo "$out" | grep -o '[0-9]*%' | head -1) flash"
+      else
+        printf '%-10s FAIL\n' "$n"; echo "$out" | grep -i error | head -5; fail=1
+      fi
+    done
+    exit $fail ;;
+  monitor) "$CLI" monitor -p "$(port)" -c baudrate=115200 ;;
+  snap) "$ROOT/tools/snap.sh" "${2:-snap.jpg}" ;;
+  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac
