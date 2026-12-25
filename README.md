@@ -66,6 +66,16 @@ only needs `#include <ArduiHW.h>`. Pins and calibration live only in
 ## History
 
 Each game started as its own repository and was imported here with
-`git subtree`, so `git log` still shows its full history. The original repos
-were `arduipicross`, `arduigame` (now `xmassums`), `arduicarrots`, `arduihex`,
-`arduimemory`, `arduiecho`, `arduilanterns` and `arduisnake`.
+`git subtree`. Every original commit is kept: each import is a merge commit
+whose second parent is the old repo's history. Per-file history stops at the
+reorganisation, because files had different paths in the old repos (for
+example `game/game.ino`). To see a game's earlier commits:
+
+```sh
+git log --oneline --grep "Import arduisnake"   # find the import merge
+git log --oneline <that-commit>^2             # the old repo's history
+```
+
+The original repos were `arduipicross`, `arduigame` (now `xmassums`),
+`arduicarrots`, `arduihex`, `arduimemory`, `arduiecho`, `arduilanterns` and
+`arduisnake`.
