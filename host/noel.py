@@ -1266,10 +1266,20 @@ def joke(s):
 def walrus_hint(s):
     if not s["seals_ride"]:
         return "«Les phoques sont gourmands. Pour un poisson, ils feraient n'importe quoi !»"
+    if s["fox_met"] and not s["fox_happy"]:
+        if has(s, "carte"):
+            return "«Tu as une carte ? Cours vite la donner au petit renard !»"
+        return ("«Le petit renard rêve de recevoir une carte, rien qu'à lui. "
+                "Gaspard, à la poste, en a plein !»")
     return "«Sur l'île vit un petit renard tout seul. Il est un peu triste, je crois.»"
 
 
 def fox(s):
+    if s["fox_met"]:
+        if has(s, "carte"):
+            return "«Oh... c'est une carte, que tu as là ? Elle est pour moi ?»"
+        return ("«Si seulement j'avais une carte à moi... J'écrirais au Père Noël ! "
+                "Le postier du village en a, je crois.»")
     s["fox_met"] = True
     return ("«C'est moi qui ai pris les cartes... Personne ne m'écrit jamais, à moi. "
             "Je voulais juste en lire une.» Il renifle.")
