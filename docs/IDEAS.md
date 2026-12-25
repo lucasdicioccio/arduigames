@@ -26,9 +26,44 @@ small sketch should list the files and draw a BMP. MCUFRIEND_kbv's
 
 ## 2. USB: the PC as co-processor
 
-**Started:** `games/hostlink` + `host/` (see the README). First game: the
-`adventure` script. Next possibilities: sound on the PC, saving progress,
-more stories, a webcam game.
+**Started:** `games/hostlink` + `host/` (see the README). Built so far: two
+adventures (`adventure`, `noel` on the `story.py` engine) and two dashboards
+(`buckette`, `projectz_dash`). Next possibilities: sound on the PC, saving
+progress, more stories, a webcam game.
+
+### What HostLink is today
+
+A small display protocol, not a VM: the board is a dumb touch terminal.
+
+- **Board:** draws commands as they arrive (clear, rectangles, rounded
+  rectangles, circles, lines, triangles, text, 16-colour RLE images) and
+  reports touches (down, up) plus a hello when it boots. Its only state is
+  the palette and how far along an image it is; it keeps no picture of the
+  screen and runs no logic.
+- **PC:** everything else: rules, text, art, what's on screen, which button
+  was hit, when to redraw (including after a board reset).
+- **Wire:** checksummed packets of at most 60 bytes, one at a time, each
+  acknowledged (or NAKed and resent), so the Uno's 64-byte receive buffer
+  never overflows. 500,000 baud, about 3 ms per round trip.
+- **Similar to:** graphics terminals (Tektronix, ReGIS), a tiny X11 core
+  protocol, or a Nextion display without its stored screens.
+
+### What it lacks compared with a VM, and could gain
+
+- **Sprites stored on the board:** upload a small image once, stamp it by
+  number. Limited by 2 KB of RAM (a 12x10 icon at 4 bits is 60 bytes), so a
+  handful at most, unless they live on the SD card.
+- **Batches:** several commands per packet with one acknowledgement, fewer
+  round trips for busy screens.
+- **Buttons that highlight themselves:** the board knows a few rectangles and
+  flashes the one tapped, before the PC answers. Today the round trip
+  (~3 ms) makes this unnecessary.
+- **Local animation:** e.g. a blinking cursor or a moving sprite without the
+  PC sending every frame.
+- **Faster link:** the CH340 may manage 1-2 Mbaud.
+
+Each of these moves a little logic onto the board. Taken far enough, it becomes
+the VM of section 3, which runs without a PC.
 
 - **What:** the PC runs the game (e.g. Python) and sends short draw commands
   over serial. The board draws, and sends taps back.
@@ -37,8 +72,8 @@ more stories, a webcam game.
 - **Limit:** bandwidth. At 115,200 baud a full 240x320 frame takes about 13 s,
   so send commands or small tiles, not frames. The CH340 can probably run at
   1 Mbaud (about 10x). The board only works while connected.
-- **Shape:** a shared serial protocol library in `libraries/`, plus a host
-  script in `tools/`.
+- **Shape (as built):** the `games/hostlink` sketch on the board, and the
+  `host/hostlink.py` client with the scripts in `host/`.
 
 ## 3. A small VM, with programs on the SD card
 
