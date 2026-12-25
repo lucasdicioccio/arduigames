@@ -51,8 +51,16 @@ Game logic, art and text then have no flash or RAM limits.
 
 ```sh
 ./ardui flash hostlink     # once
-./ardui host adventure     # play "Gull Point", a short adventure
+./ardui host adventure     # "Gull Point", a short adventure (English)
+./ardui host noel          # « Les cartes perdues du Père Noël », 20 places, for children (French)
+./ardui host buckette      # dashboard: Claude Code limits from Buckette
 ```
+
+`host/story.py` is a small engine for picture adventures (scene art, text,
+paged action buttons, an item stash); `noel.py` is built on it, and
+`python3 host/noel.py --check` plays its walkthrough plus random games to
+check that every screen fits. The Buckette dashboard reads its API key from
+buckette-cli's config (`~/.config/buckette/context.json`) at runtime.
 
 Needs `pyserial` and `Pillow`. `host/hostlink.py` is the client library
 (`fill_rect`, `text`, `image`, `wait_tap`, ...). Run it directly for a link

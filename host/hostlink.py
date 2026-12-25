@@ -31,6 +31,18 @@ def rgb(r, g, b):
     return ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)
 
 
+# The board's built-in font follows code page 437, which has most French
+# accents (é è ê ë à â ç î ï ô ù û É « »). Replace the few that it lacks.
+_FONT_FIXES = str.maketrans({"œ": "oe", "Œ": "OE", "À": "A", "Â": "A", "È": "E", "Ê": "E",
+                             "Î": "I", "Ô": "O", "Û": "U", "Ù": "U", "’": "'", "‘": "'",
+                             "“": '"', "”": '"', "…": "...", "\u00a0": " ", "–": "-", "—": "-"})
+
+
+def to_font(s):
+    """Text as the bytes the board's font draws."""
+    return s.translate(_FONT_FIXES).encode("cp437", "replace")
+
+
 def wrap(text, width_px, size=1):
     """Split text into lines that fit width_px with the built-in font."""
     per_line = max(1, width_px // (CHAR_W * size))
@@ -142,7 +154,7 @@ class Board:
 
     def text(self, x, y, s, size=1, fg=0xFFFF, bg=None):
         """Draw text; with bg it is drawn on a solid background."""
-        data = s.encode("latin-1", "replace")
+        data = to_font(s)
         room = MAX_PAYLOAD - 11
         for i in range(0, len(data), room):   # long strings go in pieces
             chunk = data[i:i + room]

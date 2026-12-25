@@ -1,0 +1,194 @@
+"""A small engine for picture adventures on the HostLink board.
+
+A game is a module (or any object) providing:
+
+    new_state()            -> dict; must hold "room" and "stash" (list of item names)
+    title(s)               -> room title, at most 20 characters
+    art(s)                 -> 80x50 Pillow image, at most 16 colours (shown 3x)
+    describe(s)            -> the room's text
+    actions(s)             -> [(label, fn)], fn(s) changes s and returns a message or None
+    icon(name, s)          -> 12x10 Pillow image for a stash item
+    use_item(s, name)      -> message when the item is tapped in the stash
+    counter(s)             -> short text shown on the picture (e.g. "Cartes 2/6"), or None
+    START_TEXT (optional)  -> text shown at the very start instead of describe()
+
+The screen: picture on top, title, up to five lines of text, action buttons
+(more than four are paged with a "Suite" button), and the stash. Tap the
+picture to read the room again.
+"""
+import random
+import time
+
+from hostlink import Board, rgb, wrap
+
+UI_BG, UI_FG, UI_DIM = rgb(16, 18, 30), rgb(236, 230, 210), rgb(120, 116, 136)
+BTN, BTN_HI, BTN_TXT, BTN_MORE = rgb(52, 60, 96), rgb(240, 200, 90), rgb(250, 246, 230), rgb(36, 40, 64)
+TITLE, BADGE_BG, BADGE_FG = rgb(255, 210, 110), rgb(16, 18, 30), rgb(255, 230, 140)
+SLOT_BG = rgb(24, 30, 64)
+
+AW, AH, SCALE = 80, 50, 3
+TITLE_Y, DESC_Y, LINE_H, DESC_LINES = 154, 175, 10, 5
+BTN_Y, BTN_H, BTN_W, BTN_X = (227, 257), 26, 114, (4, 122)
+STASH_Y, SLOT_W, SLOT_H, SLOTS = 289, 29, 28, 8
+ITEM_W, ITEM_H = 12, 10
+TEXT_W = 228                               # 38 characters of the size-1 font
+TITLE_MAX, LABEL_MAX = 20, (BTN_W - 6) // 6
+MORE = "Suite >"
+
+
+def btn_rect(i):
+    return BTN_X[i % 2], BTN_Y[i // 2], BTN_W, BTN_H
+
+
+def slot_rect(i):
+    return 3 + i * SLOT_W, STASH_Y, SLOT_W - 2, SLOT_H
+
+
+def inside(x, y, r):
+    rx, ry, rw, rh = r
+    return rx <= x < rx + rw and ry <= y < ry + rh
+
+
+def page_of(acts, page):
+    """The buttons shown for one page: 4 actions, or 3 plus "Suite"."""
+    if len(acts) <= 4:
+        return acts, 0
+    pages = (len(acts) + 2) // 3
+    page %= pages
+    return acts[page * 3:page * 3 + 3] + [(MORE, None)], page
+
+
+class Screen:
+    def __init__(self, board, game):
+        self.b, self.g = board, game
+        self.page = 0
+        self.last = {}
+
+    def changed(self, key, value):
+        if self.last.get(key) == value:
+            return False
+        self.last[key] = value
+        return True
+
+    def draw(self, s, text):
+        b, g = self.b, self.g
+        if not self.last:
+            b.clear(UI_BG)
+        art = g.art(s)
+        counter = g.counter(s)
+        if self.changed("art", art.tobytes()):
+            b.image(0, 0, art, scale=SCALE)
+            self.last.pop("badge", None)
+        if counter and self.changed("badge", counter):
+            w = len(counter) * 6 + 8
+            b.fill_round_rect(236 - w, 3, w, 13, 4, BADGE_BG)
+            b.text(240 - w, 6, counter, fg=BADGE_FG)
+        if self.changed("title", g.title(s)):
+            b.fill_rect(0, 150, 240, 24, UI_BG)
+            b.text(4, TITLE_Y, g.title(s), size=2, fg=TITLE)
+        if self.changed("text", text):
+            b.fill_rect(0, DESC_Y - 1, 240, DESC_LINES * LINE_H + 1, UI_BG)
+            for i, line in enumerate(wrap(text, TEXT_W)[:DESC_LINES]):
+                b.text(6, DESC_Y + i * LINE_H, line, fg=UI_FG)
+        acts = g.actions(s)
+        if self.changed("acts_all", [label for label, _ in acts]):
+            self.page = 0
+        shown, self.page = page_of(acts, self.page)
+        if self.changed("buttons", [label for label, _ in shown]):
+            for i in range(4):
+                x, y, w, h = btn_rect(i)
+                b.fill_rect(x, y, w, h, UI_BG)
+                if i < len(shown):
+                    label = shown[i][0]
+                    self.button(i, label, BTN_MORE if label == MORE else BTN, BTN_TXT)
+        stash = [(n, g.icon(n, s).tobytes()) for n in s["stash"]]
+        if self.changed("stash", stash):
+            for i in range(SLOTS):
+                x, y, w, h = slot_rect(i)
+                b.fill_round_rect(x, y, w, h, 3, SLOT_BG)
+                if i < len(s["stash"]):
+                    b.image(x + (w - ITEM_W * 2) // 2, y + (h - ITEM_H * 2) // 2,
+                            g.icon(s["stash"][i], s), scale=2)
+
+    def button(self, i, label, bg, fg):
+        x, y, w, h = btn_rect(i)
+        self.b.fill_round_rect(x, y, w, h, 5, bg)
+        self.b.text(x + (w - len(label) * 6) // 2, y + 9, label, fg=fg, bg=bg)
+
+    def tap(self, s, x, y):
+        """Handle a tap; returns the text to show, or None to ignore the tap."""
+        g = self.g
+        shown, _ = page_of(g.actions(s), self.page)
+        for i, (label, fn) in enumerate(shown):
+            if inside(x, y, btn_rect(i)):
+                self.button(i, label, BTN_HI, rgb(30, 30, 40))
+                self.last.pop("buttons", None)
+                time.sleep(0.08)
+                if fn is None:          # "Suite": next page of actions
+                    self.page += 1
+                    return self.last.get("text")
+                return fn(s) or g.describe(s)
+        for i, name in enumerate(list(s["stash"])):
+            if inside(x, y, slot_rect(i)):
+                return g.use_item(s, name)
+        if y < 150:
+            return g.describe(s)
+        return None
+
+
+def play(game, port=None):
+    s = game.new_state()
+    with Board(port) as board:
+        screen = Screen(board, game)
+        screen.draw(s, getattr(game, "START_TEXT", None) or game.describe(s))
+        while True:
+            x, y = board.wait_tap()
+            text = screen.tap(s, x, y)
+            if text is not None:
+                screen.draw(s, text)
+            board.flush_taps()      # ignore taps made while drawing
+
+
+# ---------------------------------------------------------------- checks
+def check_state(game, s, where):
+    """Everything the screen would show for s must fit."""
+    assert len(game.title(s)) <= TITLE_MAX, (where, game.title(s))
+    lines = wrap(game.describe(s), TEXT_W)
+    assert len(lines) <= DESC_LINES, (where, len(lines), game.describe(s))
+    assert len(s["stash"]) <= SLOTS, (where, s["stash"])
+    assert len(set(s["stash"])) == len(s["stash"]), (where, "duplicate item", s["stash"])
+    img = game.art(s)
+    assert img.size == (AW, AH), (where, img.size)
+    assert len(set(img.getdata())) <= 16, (where, "too many colours")
+    for label, _ in game.actions(s):
+        assert len(label) <= LABEL_MAX, (where, label)
+    for n in s["stash"]:
+        assert game.icon(n, s).size == (ITEM_W, ITEM_H), n
+
+
+def check_message(where, msg):
+    if msg:
+        assert len(wrap(msg, TEXT_W)) <= DESC_LINES, (where, msg)
+
+
+def random_games(game, n=3000, steps=400, seed=1, won=lambda s: False):
+    """Play n random games: every screen must fit, and report how many won.
+    Taps buttons and stash items at random (like a small child would)."""
+    import copy
+    rng = random.Random(seed)
+    wins, rooms = 0, set()
+    for _ in range(n):
+        s = game.new_state()
+        for step in range(steps):
+            check_state(game, s, s["room"])
+            rooms.add(s["room"])
+            acts = game.actions(s)
+            choices = [("act", a) for a in acts] + [("item", it) for it in s["stash"]]
+            kind, c = rng.choice(choices)
+            before = copy.deepcopy(s)
+            msg = c[1](s) if kind == "act" else game.use_item(s, c)
+            check_message((before["room"], c[0] if kind == "act" else c), msg)
+            if won(s):
+                wins += 1
+                break
+    return wins, rooms
