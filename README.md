@@ -51,6 +51,7 @@ Requirements:
 | `tools/diag/` | Diagnostic sketch: finds touch pins, shows calibration targets |
 | `tools/snap.sh`, `tools/camexp.py` | Webcam snapshot. The script sets a short exposure so the backlit screen doesn't blow out, then restores auto exposure. |
 | `docs/CALIBRATION.md` | How to recalibrate the touch panel |
+| `docs/IDEAS.md` | Directions not built yet: SD content, USB co-processor, a VM with programs on SD, bigger boards |
 
 `ardui` compiles every sketch with `--library libraries/ArduiHW`, so a game
 only needs `#include <ArduiHW.h>`. Pins and calibration live only in
