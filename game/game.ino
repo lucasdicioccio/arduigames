@@ -64,7 +64,7 @@ int px(uint8_t i, float s, int ox) { return ox + s * 1.7320508 * (cq[i] + cr[i] 
 int py(uint8_t i, float s, int oy) { return oy + s * 1.5 * cr[i]; }
 
 // ---- Pictures ----
-enum Design : uint8_t { TARGET, STRIPES, PINWHEEL, FLOWER, SNOW, DIAG, RING, NUM_RANDOM_DESIGNS = RING };
+enum Design : uint8_t { TARGET, STRIPES, PINWHEEL, FLOWER, SNOW, DIAG, NUM_DESIGNS };
 
 uint8_t designColor(uint8_t d, int q, int r) {
   uint8_t k = dist(q, r);
@@ -81,27 +81,29 @@ uint8_t designColor(uint8_t d, int q, int r) {
     case FLOWER:  return k == 0 ? 3 : k == 1 ? 2 : (k == 2 && axis) ? 8 : 4;
     case SNOW:    return axis ? 7 : 5;
     case DIAG:    { const uint8_t c[] = {1, 3, 5}; return c[(q + 30) % 3]; }
-    case RING:
-      if (k == 0) return 7;
-      if (k == 1) for (uint8_t i = 0; i < 6; i++) if (q == DQ[i] && r == DR[i]) return 1 + i;
-      return 0;
   }
   return 0;
 }
 
 // ---- Puzzles ----
-struct Tutorial { uint8_t design, nMoves; int8_t moves[3][2]; const char *hint1, *hint2; };
-const char H1a[] PROGMEM = "Tap the middle tile:", H1b[] PROGMEM = "its ring turns clockwise";
-const char H2a[] PROGMEM = "Each tap turns the six", H2b[] PROGMEM = "tiles around it";
-const char H3a[] PROGMEM = "Match the small picture", H3b[] PROGMEM = "Stuck? UNDO a move";
-const char HRa[] PROGMEM = "Match the small picture", HRb[] PROGMEM = "Outer ring: not tappable";
-// scramble moves (turned counter-clockwise); solve by tapping them in reverse
-const Tutorial TUTORIALS[3] = {
-  {RING, 1, {{0, 0}}, H1a, H1b},
-  {PINWHEEL, 2, {{1, 0}, {-1, 0}}, H2a, H2b},
-  {STRIPES, 3, {{0, 0}, {0, -1}, {-1, 1}}, H3a, H3b},
+// Tutorials: a plain board with one or two coloured tiles to move around.
+struct Tutorial {
+  uint8_t nTiles; int8_t tiles[2][3];   // q, r, colour
+  uint8_t nMoves; int8_t moves[3][2];   // scramble pivots, turned counter-clockwise
+  const char *hint1, *hint2;
 };
-const uint8_t RANDOM_MOVES[3] = {3, 6, 10};   // EASY, MEDIUM, HARD
+const char H1a[] PROGMEM = "Tap the middle tile:", H1b[] PROGMEM = "its ring turns clockwise";
+const char H2a[] PROGMEM = "Edge tiles move too:", H2b[] PROGMEM = "tap a tile next to them";
+const char H3a[] PROGMEM = "Two colours: move both", H3b[] PROGMEM = "Stuck? UNDO a move";
+const char HRa[] PROGMEM = "Match the small picture", HRb[] PROGMEM = "Outer ring: not tappable";
+// Each needs exactly nMoves taps (checked by brute force): tap the pivots in reverse.
+const Tutorial TUTORIALS[3] = {
+  {1, {{1, 0, 1}}, 1, {{0, 0}}, H1a, H1b},
+  {1, {{2, 0, 1}}, 2, {{1, 0}, {1, -1}}, H2a, H2b},
+  {2, {{-1, 0, 1}, {1, 0, 3}}, 3, {{-1, 1}, {-1, 0}, {0, 0}}, H3a, H3b},
+};
+const uint8_t RANDOM_MOVES[3] = {2, 3, 5};    // EASY, MEDIUM, HARD
+const uint8_t RANDOM_RADIUS[3] = {2, 3, 3};   // EASY uses the small board
 const char N_EASY[] PROGMEM = "Easy", N_MED[] PROGMEM = "Medium", N_HARD[] PROGMEM = "Hard";
 const char *const LEVEL_NAMES[3] = {N_EASY, N_MED, N_HARD};
 
@@ -255,9 +257,11 @@ void beginPuzzle() {
 void startTutorial(uint8_t t) {
   tutorial = t;
   buildBoard(2);
-  design = TUTORIALS[t].design;
   par = TUTORIALS[t].nMoves;
-  for (uint8_t i = 0; i < nCells; i++) state[i] = goal[i] = designColor(design, cq[i], cr[i]);
+  memset(goal, 0, sizeof(goal));  // plain slate board
+  for (uint8_t k = 0; k < TUTORIALS[t].nTiles; k++)
+    goal[cellAt(TUTORIALS[t].tiles[k][0], TUTORIALS[t].tiles[k][1])] = TUTORIALS[t].tiles[k][2];
+  memcpy(state, goal, sizeof(state));
   for (uint8_t m = 0; m < par; m++)
     turn(cellAt(TUTORIALS[t].moves[m][0], TUTORIALS[t].moves[m][1]), false, state);
   beginPuzzle();
@@ -266,12 +270,12 @@ void startTutorial(uint8_t t) {
 void startRandom(uint8_t l) {
   tutorial = -1;
   level = l;
-  buildBoard(3);
+  buildBoard(RANDOM_RADIUS[l]);
   par = RANDOM_MOVES[l];
   uint8_t pivots[MAXCELLS], np = 0;
   for (uint8_t i = 0; i < nCells; i++) if (isPivot(i)) pivots[np++] = i;
   do {  // redo the rare scramble that barely changes the picture
-    design = random(NUM_RANDOM_DESIGNS);
+    design = random(NUM_DESIGNS);
     for (uint8_t i = 0; i < nCells; i++) state[i] = goal[i] = designColor(design, cq[i], cr[i]);
     for (uint8_t m = 0; m < par; m++) turn(pivots[random(np)], false, state);
   } while (differing() < 4);

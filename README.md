@@ -17,12 +17,20 @@ tile turns its 6 neighbours one step clockwise; the tapped tile stays put.
 
 | Mode | Board | Scramble |
 |---|---|---|
-| Tutorial 1–3 | radius 2 (19 tiles) | 1, 2 and 3 fixed moves, with hints |
-| Easy / Medium / Hard | radius 3 (37 tiles) | 3, 6 and 10 random moves |
+| Tutorial 1 | radius 2, one red tile | 1 move: tap the middle |
+| Tutorial 2 | radius 2, one red tile | 2 moves: the tile ends on the edge |
+| Tutorial 3 | radius 2, red and yellow tiles | 3 moves |
+| Easy | radius 2 (19 tiles) | 2 random moves |
+| Medium | radius 3 (37 tiles) | 3 random moves |
+| Hard | radius 3 (37 tiles) | 5 random moves |
+
+Each tutorial needs exactly its number of taps; a brute-force search
+confirmed there is no shorter solution.
 
 Random puzzles pick one of six pictures: target, stripes, pinwheel, flower,
 snowflake, diagonals. Pictures are coloured by formulas in `designColor()`
-in `game/game.ino`; tutorials are listed in `TUTORIALS`.
+in `game/game.ino`. Tutorials are listed in `TUTORIALS`, and scramble sizes
+are set in `RANDOM_MOVES` and `RANDOM_RADIUS`.
 
 | Path | What |
 |---|---|
