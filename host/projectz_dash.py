@@ -8,10 +8,13 @@ minute. Needs the board running games/hostlink.
 
     python3 host/projectz_dash.py [--key NAME ...] [--base-url URL] [--every S] [--rotate S]
 
-Keys are projectz key files: ~/.config/projectz/<NAME>.key. Without --key,
-every key file there that the server accepts is used, one screen each. The
-server comes from --base-url, $PROJECTZ_BASE_URL, or the first base URL in
-~/.config/projectz/repos.conf. Keys are read at startup and never printed.
+Keys are projectz key files: ~/.config/projectz/<NAME>.key. Which ones, in
+what order and under what name come from --key, else the [projectz] table of
+~/.config/arduigames/dashboards.toml (see dashboards.example.toml), else every
+key file the server accepts. Two keys for the same project show it once. The
+server comes from --base-url, the config's base_url, $PROJECTZ_BASE_URL, or
+the first base URL in ~/.config/projectz/repos.conf. Keys are read at
+startup and never printed.
 """
 import argparse
 import json
@@ -22,6 +25,7 @@ import time
 import urllib.request
 from collections import Counter
 
+import dashconf
 from hostlink import Board, rgb
 
 CONF = pathlib.Path.home() / ".config" / "projectz"
@@ -51,8 +55,8 @@ def base_url(arg):
 
 
 class Project:
-    def __init__(self, base, key_name):
-        self.base, self.name = base, key_name
+    def __init__(self, base, key_name, label=None):
+        self.base, self.name, self.label = base, key_name, label
         self._key = (CONF / f"{key_name}.key").read_text().strip()
         self.id = self.title = None
         self.data, self.error, self.fetched = None, None, 0.0
@@ -65,7 +69,8 @@ class Project:
 
     def connect(self):
         who = self.get("/whoami")
-        self.id, self.title = who["projectId"], who.get("projectName") or self.name
+        self.id = who["projectId"]
+        self.title = self.label or who.get("projectName") or self.name
 
     def refresh(self):
         try:
@@ -90,16 +95,31 @@ class Project:
         self.fetched = time.time()
 
 
-def usable_projects(base, names):
-    found = []
-    for n in names:
-        p = Project(base, n)
+def usable_projects(base, entries):
+    """entries: [(key file name, display name or None)]; keeps the ones the
+    server accepts, once per project."""
+    found, seen = [], set()
+    for key, label in entries:
+        p = Project(base, key, label)
         try:
             p.connect()
-            found.append(p)
         except Exception as e:
-            print(f"skipping {n}: {e}")
+            print(f"skipping {key}: {e}")
+            continue
+        if p.id in seen:
+            print(f"skipping {key}: same project as an earlier key")
+            continue
+        seen.add(p.id)
+        found.append(p)
     return found
+
+
+def entries_from(cli_keys, conf):
+    if cli_keys:
+        return [(k, None) for k in cli_keys]
+    if conf.get("projects"):
+        return [(e["key"], e.get("name")) for e in conf["projects"]]
+    return [(p.stem, None) for p in sorted(CONF.glob("*.key"))]
 
 
 # ---------------------------------------------------------------- display
@@ -192,13 +212,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--key", action="append", help="key file name in ~/.config/projectz (repeatable)")
     ap.add_argument("--base-url")
-    ap.add_argument("--every", type=int, default=60, help="seconds between refreshes")
-    ap.add_argument("--rotate", type=int, default=30,
-                    help="seconds before moving to the next project (0: only on tap)")
+    ap.add_argument("--every", type=int, help="seconds between refreshes (default 60)")
+    ap.add_argument("--rotate", type=int,
+                    help="seconds before moving to the next project (default 30; 0: only on tap)")
     args = ap.parse_args()
-    base = base_url(args.base_url)
-    names = args.key or sorted(p.stem for p in CONF.glob("*.key"))
-    projects = usable_projects(base, names)
+    conf = dashconf.section("projectz")
+    args.every = dashconf.pick(args.every, conf, "every", 60)
+    args.rotate = dashconf.pick(args.rotate, conf, "rotate", 30)
+    base = base_url(args.base_url or conf.get("base_url"))
+    projects = usable_projects(base, entries_from(args.key, conf))
     if not projects:
         raise SystemExit("no usable projectz key")
     print("projects:", ", ".join(p.title for p in projects))

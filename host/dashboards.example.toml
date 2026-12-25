@@ -1,0 +1,30 @@
+# Settings for the dashboards in host/. Copy to
+#   ~/.config/arduigames/dashboards.toml
+# (or point $ARDUIGAMES_DASHBOARDS at another path) and edit. Every setting is
+# optional; a command-line option beats this file. Keep this file out of the
+# repo: it names your projects and buckets.
+
+[projectz]
+# base_url = "https://projectz.example.org/projectz/api"  # default: repos.conf
+every = 60        # seconds between refreshes
+rotate = 30       # seconds per project; 0 = change only on a tap
+
+# One screen per entry, in this order. `key` is a key file in
+# ~/.config/projectz (without .key); `name` is the title shown (default: the
+# project's own name). Without this list, every key the server accepts is used.
+projects = [
+  { key = "my-project", name = "My project" },
+  { key = "other-project" },
+]
+
+[buckette]
+# alias = "my-context"   # buckette-cli context; default: the default one
+every = 60
+activity_label = "claude-code"   # "Active in the last hour" lists buckets with this label
+
+# Up to three tiles: the label shown, and the bucket's exact title.
+tiles = [
+  { label = "Weekly limit", title = "Claude Code weekly limit (personal)" },
+  { label = "5-hour window", title = "Claude Code 5-hour window (personal)" },
+  { label = "Fable allowance", title = "Claude Code fable weekly allowance (personal)" },
+]

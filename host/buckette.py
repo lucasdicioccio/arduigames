@@ -20,9 +20,11 @@ import time
 import urllib.parse
 import urllib.request
 
+import dashconf
 from hostlink import Board, rgb, wrap
 
-# What to show: (tile label, exact bucket title). Edit to taste.
+# What to show by default: (tile label, exact bucket title). Override with
+# the [buckette] table of ~/.config/arduigames/dashboards.toml.
 TILES = [
     ("Weekly limit", "Claude Code weekly limit (personal)"),
     ("5-hour window", "Claude Code 5-hour window (personal)"),
@@ -70,12 +72,13 @@ def next_reset(cfg, now):
     return anchor + ((now - anchor) // step + 1) * step
 
 
-def fetch(api):
+def fetch(api, tiles=None, activity_label=ACTIVITY_LABEL):
     """Everything the screen shows, as plain values."""
+    tiles_conf = tiles or TILES
     now = time.time()
     tiles = []
     pacing = ""
-    for label, title in TILES:
+    for label, title in tiles_conf:
         found = [b for b in api.get("/buckets", q=title, status="active", limit=20)
                  if b["bucketMetadata"].get("buckette/bucket-title") == title]
         if not found:
@@ -90,12 +93,12 @@ def fetch(api):
             "reset": next_reset(b.get("bucketReplenishConfig"), now),
         })
         pacing = pacing or b["bucketMetadata"].get("buckette/description", "")
-    active = api.get("/buckets", label=ACTIVITY_LABEL, status="active",
+    active = api.get("/buckets", label=activity_label, status="active",
                      used_within_hours=1, limit=50)
     names = sorted({short_name(b["bucketMetadata"].get("buckette/bucket-title", "?"))
                     for b in active
                     if "pacing" not in b["bucketMetadata"].get("buckette/labels", [])}
-                   - {short_name(t) for _, t in TILES})
+                   - {short_name(t) for _, t in tiles_conf})
     return {"tiles": tiles, "active": names, "pacing": pacing}
 
 
@@ -186,8 +189,13 @@ class Dashboard:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--alias", help="buckette-cli context to use (default: the default one)")
-    ap.add_argument("--every", type=int, default=60, help="seconds between refreshes")
+    ap.add_argument("--every", type=int, help="seconds between refreshes (default 60)")
     args = ap.parse_args()
+    conf = dashconf.section("buckette")
+    args.alias = dashconf.pick(args.alias, conf, "alias", None)
+    args.every = dashconf.pick(args.every, conf, "every", 60)
+    tiles = ([(e["label"], e["title"]) for e in conf.get("tiles", [])] or TILES)[:3]  # room for 3
+    activity_label = conf.get("activity_label", ACTIVITY_LABEL)
     api = Api(args.alias)
     with Board() as board:
         dash = Dashboard(board)
@@ -196,7 +204,7 @@ def main():
         while True:
             dash.status("updating", DIM)
             try:
-                data = fetch(api)
+                data = fetch(api, tiles, activity_label)
                 dash.status(time.strftime("%H:%M"), DIM)
             except Exception as e:   # network or API trouble: keep the last figures
                 print("fetch failed:", type(e).__name__, e)

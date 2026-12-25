@@ -63,6 +63,10 @@ paged action buttons, an item stash); `noel.py` is built on it, and
 check that every screen fits. The Buckette dashboard reads its API key from
 buckette-cli's config (`~/.config/buckette/context.json`) at runtime.
 
+Both dashboards read their settings (which projects or buckets, display names,
+refresh and rotation times) from `~/.config/arduigames/dashboards.toml`, kept
+outside the repo; `host/dashboards.example.toml` lists every setting.
+
 Needs `pyserial` and `Pillow`. `host/hostlink.py` is the client library
 (`fill_rect`, `text`, `image`, `wait_tap`, ...). Run it directly for a link
 test. `python3 host/adventure.py --preview DIR` saves every scene as PNGs and
