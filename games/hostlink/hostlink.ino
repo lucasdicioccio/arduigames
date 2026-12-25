@@ -9,18 +9,35 @@
 //   arrived damaged; the PC waits for the answer before sending the next one,
 //   which keeps the Uno's 64-byte receive buffer from overflowing.
 // Board -> PC event:   0x5A, type, x lo, x hi, y lo, y hi
-//   type 'H' = hello after boot (x, y = screen size), 'D' = touch down,
-//   'U' = touch up.
+//   'H' hello (x, y = screen size): after boot, and in answer to HELLO
+//   'I' info, right after each hello: x = boot id (changes at every boot),
+//       y = protocol version. Same boot id = the screen still shows what the
+//       PC drew; a new one = the board rebooted and the screen is blank.
+//   'D' touch down, 'U' touch up (x, y = position)
+//   'X' the board drew over the screen (the "PC lost" banner): redraw.
+//
+// Control commands (protocol 2):
+//   HELLO              answer with 'H' and 'I' (the PC's handshake on connect)
+//   KEEPALIVE t        watchdog: no packet for t x 100 ms shows "PC lost"
+//                      (0 turns it off); the PC pings while idle.
 #include <ArduiHW.h>
+#include <EEPROM.h>
 
 const unsigned long BAUD = 500000;   // exact on a 16 MHz Uno (U2X), fine for the CH340
 const uint8_t MAX_PAYLOAD = 60;
 const uint8_t START = 0xA5, ACK = 0x06, NAK = 0x15, EVENT = 0x5A;
+const uint16_t PROTOCOL = 2;
+const int BOOT_ADDR = E2END - 1;     // boot counter in the last two EEPROM bytes
 
 enum Cmd : uint8_t {
   CLEAR = 0x01, FILL_RECT, DRAW_RECT, FILL_RRECT, DRAW_RRECT, FILL_CIRCLE, LINE,
-  FILL_TRI, TEXT, PALETTE, IMG_BEGIN, IMG_DATA, PING,
+  FILL_TRI, TEXT, PALETTE, IMG_BEGIN, IMG_DATA, PING, HELLO, KEEPALIVE,
 };
+
+uint16_t bootId;
+unsigned long lastPacket;            // millis() of the last good packet
+uint16_t keepaliveMs;                // 0 = watchdog off
+bool lost;                           // the "PC lost" banner is showing
 
 uint8_t buf[MAX_PAYLOAD];
 uint16_t palette[16];
@@ -83,7 +100,25 @@ void execute(uint8_t len) {
       for (uint8_t i = 1; i < len; i++) imgRun((buf[i] >> 4) + 1, buf[i] & 0x0F);
       break;
     case PING: break;
+    case HELLO: break;                 // answered after the ACK, in pollPacket
+    case KEEPALIVE: keepaliveMs = argU(1) * 100UL; break;
   }
+}
+
+void hello() {
+  sendEvent('H', SCREEN_W, SCREEN_H);
+  sendEvent('I', bootId, PROTOCOL);
+}
+
+// No packet for too long: the PC program stopped or the cable moved.
+void watchdog() {
+  if (!keepaliveMs || lost || millis() - lastPacket < keepaliveMs) return;
+  lost = true;
+  tft.fillRect(0, 0, SCREEN_W, 14, 0x8000);
+  tft.setTextSize(1);
+  tft.setTextColor(0xFFFF);
+  tft.setCursor(6, 3);
+  tft.print(F("PC lost - waiting for it"));
 }
 
 void pollPacket() {
@@ -102,6 +137,9 @@ void pollPacket() {
   if (sum < 0 || sum != x) { Serial.write(NAK); return; }
   execute(len);
   Serial.write(ACK);
+  lastPacket = millis();
+  if (buf[0] == HELLO) hello();
+  if (lost) { lost = false; sendEvent('X', 0, 0); }   // the banner covers the PC's drawing
 }
 
 void setup() {
@@ -113,11 +151,15 @@ void setup() {
   tft.setCursor(40, 150);
   tft.print(F("HostLink: waiting for the PC"));
   for (uint8_t i = 0; i < 16; i++) palette[i] = i * 0x1084;  // grey ramp until set
-  sendEvent('H', SCREEN_W, SCREEN_H);
+  EEPROM.get(BOOT_ADDR, bootId);
+  bootId++;
+  EEPROM.put(BOOT_ADDR, bootId);
+  hello();
 }
 
 void loop() {
   pollPacket();
+  watchdog();
   int x, y;
   bool down, up;
   static int lastX, lastY;

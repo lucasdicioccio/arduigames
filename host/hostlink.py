@@ -20,7 +20,7 @@ import serial
 START, ACK, NAK, EVENT = 0xA5, 0x06, 0x15, 0x5A
 MAX_PAYLOAD = 60
 CLEAR, FILL_RECT, DRAW_RECT, FILL_RRECT, DRAW_RRECT, FILL_CIRCLE, LINE, \
-    FILL_TRI, TEXT, PALETTE, IMG_BEGIN, IMG_DATA, PING = range(1, 14)
+    FILL_TRI, TEXT, PALETTE, IMG_BEGIN, IMG_DATA, PING, HELLO, KEEPALIVE = range(1, 16)
 
 W, H = 240, 320
 CHAR_W, CHAR_H = 6, 8   # built-in font at size 1
@@ -64,8 +64,23 @@ class LinkError(Exception):
 
 
 class Board:
-    def __init__(self, port=None, baud=500000, boot_timeout=5.0):
-        self._port, self._baud = port, baud
+    """The board. Connection handling (protocol 2, games/hostlink):
+
+    - on connect, and on every reconnect, a handshake: the board says hello
+      with its boot id (by itself after a reset, or when asked with HELLO);
+    - a keepalive: the board shows "PC lost" when the PC goes quiet for
+      `keepalive` seconds, and a thread pings it while the program is idle;
+    - unplugged and plugged back (on any /dev/ttyUSB*): it reconnects.
+
+    After a reconnect, a reboot of the board or a "PC lost" banner, the
+    screen no longer shows what the program drew: wait_tap() returns None
+    and was_reset() is True once, so the program can redraw (or ask the
+    player whether to continue). Older sketches without HELLO still work,
+    minus the keepalive.
+    """
+
+    def __init__(self, port=None, baud=500000, boot_timeout=5.0, keepalive=5.0):
+        self._port, self._baud, self.keepalive = port, baud, keepalive
         port = port or (sorted(glob.glob("/dev/ttyUSB*")) or [None])[0]
         if not port:
             raise LinkError("no /dev/ttyUSB* found - is the board plugged in?")
@@ -73,21 +88,61 @@ class Board:
         self.ser = serial.Serial(port, baud, timeout=0.05)
         self._up = threading.Event()    # cleared while the board is unplugged
         self._up.set()
+        self._lock = threading.RLock()  # one packet at a time, from any thread
         self._answers = queue.Queue()   # ACK / NAK bytes
-        self.events = queue.Queue()     # ('D'|'U', x, y), or ('R', w, h) after a reset
+        self.events = queue.Queue()     # ('D'|'U', x, y), or ('R', 0, 0): redraw
         self._hello = threading.Event()
-        self.resets = 0                 # hellos after the first: the board was reset
+        self.boot_id = None             # from the board's 'I' event (protocol 2)
+        self.protocol = None
+        self.resets = 0                 # times the screen was lost: see was_reset()
         self._resets_seen = 0
+        self._syncing = True            # during a handshake, hellos are expected
+        self._last_send = time.time()
+        self._resync = False            # set by the reader after a reconnect
         self._alive = True
+        self.stats = {"packets": 0, "retries": 0, "reconnects": 0}
         threading.Thread(target=self._reader, daemon=True).start()
-        if not self._hello.wait(boot_timeout):
-            raise LinkError("board did not say hello: is games/hostlink flashed?")
-        self.stats = {"packets": 0, "retries": 0}
+        self._handshake(boot_timeout)
+        threading.Thread(target=self._link, daemon=True).start()
 
-    # ---- plumbing ----
+    # ---- connection ----
+    def _handshake(self, timeout):
+        """Wait for the hello a reset brings, else ask for one; then set the
+        keepalive. Returns the boot id (None from an older sketch)."""
+        self._syncing = True
+        self._hello.clear()
+        if not self._hello.wait(min(2.5, timeout)):
+            self._send(bytes([HELLO]))
+            if not self._hello.wait(timeout):
+                raise LinkError("board did not say hello: is games/hostlink flashed?")
+        time.sleep(0.05)                # the 'I' event follows 'H'
+        if self.keepalive:
+            self._send(bytes([KEEPALIVE]) + struct.pack("<H", int(self.keepalive * 10)))
+        self._syncing = False
+        return self.boot_id
+
+    def _lost_screen(self):
+        self.resets += 1
+        self.events.put(("R", 0, 0))
+
+    def _link(self):
+        """Background: redo the handshake after a reconnect, ping while idle."""
+        while self._alive:
+            time.sleep(0.5)
+            try:
+                if self._resync and self._up.is_set():
+                    self._resync = False
+                    self._handshake(5.0)
+                    self.stats["reconnects"] += 1
+                    self._lost_screen()       # once per reconnect, whatever the boot id
+                elif self.keepalive and time.time() - self._last_send > self.keepalive / 3:
+                    self._send(bytes([PING]))
+            except LinkError:
+                pass                          # unplugged again: the reader handles it
+
     def _reconnect(self):
         """The port vanished (board unplugged): wait for it to come back, on
-        whichever /dev/ttyUSB* it gets. Its hello then counts as a reset."""
+        whichever /dev/ttyUSB* it gets."""
         self._up.clear()
         try:
             self.ser.close()
@@ -101,6 +156,8 @@ class Board:
                     self.ser = serial.Serial(port, self._baud, timeout=0.05)
                 except (serial.SerialException, OSError):
                     continue
+                self._syncing = True          # the board reboots and says hello
+                self._resync = True
                 self._up.set()
                 return True
         return False
@@ -119,16 +176,26 @@ class Board:
             if c in (ACK, NAK):
                 self._answers.put(c)
             elif c == EVENT:
-                rest = self.ser.read(5)
+                try:
+                    rest = self.ser.read(5)
+                except (serial.SerialException, OSError, TypeError):
+                    continue
                 if len(rest) < 5:
                     continue
                 kind = chr(rest[0])
                 x, y = struct.unpack("<hh", rest[1:5])
                 if kind == "H":
-                    if self._hello.is_set():     # a second hello: the board rebooted
-                        self.resets += 1
-                        self.events.put(("R", x, y))
+                    # An older sketch has no boot id: an unasked hello means a reset.
+                    if self.protocol is None and self._hello.is_set() and not self._syncing:
+                        self._lost_screen()
                     self._hello.set()
+                elif kind == "I":
+                    boot = x & 0xFFFF
+                    if self.boot_id is not None and boot != self.boot_id and not self._syncing:
+                        self._lost_screen()   # rebooted (reset button, power glitch)
+                    self.boot_id, self.protocol = boot, y
+                elif kind == "X":
+                    self._lost_screen()       # the board drew its "PC lost" banner
                 else:
                     self.events.put((kind, x, y))
 
@@ -139,6 +206,11 @@ class Board:
         for c in payload:
             x ^= c
         frame = bytes([START, len(payload)]) + payload + bytes([x])
+        with self._lock:
+            self._send_frame(frame)
+            self._last_send = time.time()
+
+    def _send_frame(self, frame):
         # Keep trying for a few seconds: a board being reset (button, or a
         # glitch) misses packets until it has booted and said hello again.
         deadline = time.time() + 6.0

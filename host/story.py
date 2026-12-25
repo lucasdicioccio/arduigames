@@ -66,6 +66,33 @@ def ui(game, key, default):
 BACK = object()   # returned by Screen.tap when the player asks for the menu
 
 
+def ask_resume(board, game):
+    """After a reconnect or a reboot of the board: "Continue" (True) or
+    "Restart" (False), in the game's language."""
+    fr = getattr(game, "UI", {}).get("more", MORE) == "Suite >"
+    title = "Reconnecté !" if fr else "Reconnected!"
+    line = "On reprend où on en était ?" if fr else "Pick up where you left off?"
+    labels = ("Continuer", "Recommencer") if fr else ("Continue", "Restart")
+    board.clear(UI_BG)
+    board.text((240 - len(title) * 12) // 2, 100, title, size=2, fg=TITLE)
+    board.text((240 - len(line) * 6) // 2, 130, line, fg=UI_FG)
+    rects = [(20, 170, 200, 36), (20, 220, 200, 36)]
+    for (x, y, w, h), label, bg in zip(rects, labels, (BTN, BTN_MORE)):
+        board.fill_round_rect(x, y, w, h, 6, bg)
+        board.text(x + (w - len(label) * 12) // 2, y + 11, label, size=2, fg=BTN_TXT, bg=bg)
+    board.flush_taps()
+    while True:
+        tap = board.wait_tap()
+        if board.was_reset():           # lost again while asking: ask again
+            return ask_resume(board, game)
+        if tap is None:
+            continue
+        for (x, y, w, h), answer in zip(rects, (True, False)):
+            if inside(*tap, (x, y, w, h)):
+                board.flush_taps()
+                return answer
+
+
 class Screen:
     def __init__(self, board, game, menu=False):
         self.b, self.g = board, game
@@ -178,8 +205,13 @@ def run(game, board, state=None, menu=False):
     screen.draw(s, text)
     while True:
         tap = board.wait_tap()
-        if board.was_reset():   # the board rebooted: its screen is blank
+        if board.was_reset():   # reconnected or rebooted: the screen is lost
+            if not ask_resume(board, game):
+                s.clear()
+                s.update(game.new_state())
+                text = getattr(game, "START_TEXT", None) or game.describe(s)
             screen.last = {}
+            screen.asking = False
             screen.draw(s, text)
             board.flush_taps()
             continue

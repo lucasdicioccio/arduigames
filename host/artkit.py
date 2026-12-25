@@ -212,7 +212,7 @@ ICONS = {
     "lantern": ["....AAAA....", ".....AA.....", "...KKKKKK...", "...KYYYYK...", "...KYWYYK...",
                 "...KYYYYK...", "...KYYYYK...", "...KKKKKK...", "....KKKK....", "............"],
     "map": ["............", ".WIWWWWIWW..", ".WWWRWWWWW..", ".WIWWRWWIW..", ".WWWWWRRWW..",
-            ".WIWWWWWRW..", ".WWWWWWWXW..", ".WIWWWWWWW..", "............", "............"],
+            ".WIWWWWWRW..", ".WWWWWWWRW..", ".WIWWWWWWW..", "............", "............"],
     "coin": ["............", "....YYYY....", "...YYooYY...", "..YYoYYoYY..", "..YYYoYYYY..",
              "..YYYYoYYY..", "..YYoYYoYY..", "...YYooYY...", "....YYYY....", "............"],
     "shovel": ["..........O.", ".........O..", "........O...", ".......O....", "......O.....",
