@@ -7,6 +7,8 @@
 #   ./ardui build-all            compile every sketch (quick check after shared changes)
 #   ./ardui monitor              open the serial monitor (115200 baud)
 #   ./ardui snap [out.jpg]       photograph the screen with the webcam
+#   ./ardui host <game>          run a PC-side game (host/<game>.py) on the board;
+#                                flash the hostlink sketch first
 #
 # Sketches live in games/<name>/<name>.ino and tools/<name>/<name>.ino.
 # All of them build against libraries/ArduiHW (shared screen + touch layer).
@@ -67,5 +69,8 @@ case "${1:-}" in
     exit $fail ;;
   monitor) "$CLI" monitor -p "$(port)" -c baudrate=115200 ;;
   snap) "$ROOT/tools/snap.sh" "${2:-snap.jpg}" ;;
-  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  host)
+    [ -f "$ROOT/host/${2:-}.py" ] || { echo "usage: ./ardui host <game>  (one of: $(cd "$ROOT/host" && ls *.py | grep -v hostlink | sed 's/.py$//' | tr '\n' ' '))" >&2; exit 1; }
+    g=$2; shift 2; exec python3 "$ROOT/host/$g.py" "$@" ;;
+  *) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -15,6 +15,7 @@ flash the one you want.
 | `lanterns` | Lanterns: switch lanterns until all are lit, with solver hints | 80% |
 | `snake` | Snake with an on-screen arrow pad | 76% |
 | `holiday` | Not a game: pixel tree with falling snow | 53% |
+| `hostlink` | Touch terminal for games that run on the PC (see below) | 66% |
 | `diag` (in `tools/`) | Hardware check and touch calibration | 63% |
 
 Each game folder has its own README with rules and tuning notes.
@@ -41,6 +42,23 @@ Requirements:
 - The `MCUFRIEND_kbv` and `Adafruit TouchScreen` libraries:
   `arduino-cli lib install "Adafruit TouchScreen"`
 
+## Games that run on the PC
+
+With the `hostlink` sketch flashed, the board becomes a touch screen for a
+Python program on the PC: the PC sends drawing commands over USB (500,000
+baud, each one acknowledged, about 3 ms per round trip) and gets taps back.
+Game logic, art and text then have no flash or RAM limits.
+
+```sh
+./ardui flash hostlink     # once
+./ardui host adventure     # play "Gull Point", a short adventure
+```
+
+Needs `pyserial` and `Pillow`. `host/hostlink.py` is the client library
+(`fill_rect`, `text`, `image`, `wait_tap`, ...). Run it directly for a link
+test. `python3 host/adventure.py --preview DIR` saves every scene as PNGs and
+checks that all texts fit the screen.
+
 ## Layout
 
 | Path | What |
@@ -48,6 +66,7 @@ Requirements:
 | `ardui` | Build / flash script for every sketch |
 | `libraries/ArduiHW/` | Shared layer: screen setup, pins, calibrated and debounced touch (`pollTouch()`), `inRect()` |
 | `games/<name>/<name>.ino` | One folder per game. An optional `prebuild.sh` runs before compiling. |
+| `host/` | PC side of hostlink games: client library and games |
 | `tools/diag/` | Diagnostic sketch: finds touch pins, shows calibration targets |
 | `tools/snap.sh`, `tools/camexp.py` | Webcam snapshot. The script sets a short exposure so the backlit screen doesn't blow out, then restores auto exposure. |
 | `docs/CALIBRATION.md` | How to recalibrate the touch panel |

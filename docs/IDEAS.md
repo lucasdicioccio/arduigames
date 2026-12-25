@@ -26,6 +26,10 @@ small sketch should list the files and draw a BMP. MCUFRIEND_kbv's
 
 ## 2. USB: the PC as co-processor
 
+**Started:** `games/hostlink` + `host/` (see the README). First game: the
+`adventure` script. Next possibilities: sound on the PC, saving progress,
+more stories, a webcam game.
+
 - **What:** the PC runs the game (e.g. Python) and sends short draw commands
   over serial. The board draws, and sends taps back.
 - **Win:** no flash limit for game logic. PC-side sound, webcam games, score
