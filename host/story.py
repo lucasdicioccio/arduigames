@@ -140,11 +140,20 @@ def play(game, port=None):
     s = game.new_state()
     with Board(port) as board:
         screen = Screen(board, game)
-        screen.draw(s, getattr(game, "START_TEXT", None) or game.describe(s))
+        text = getattr(game, "START_TEXT", None) or game.describe(s)
+        screen.draw(s, text)
         while True:
-            x, y = board.wait_tap()
-            text = screen.tap(s, x, y)
-            if text is not None:
+            tap = board.wait_tap()
+            if board.was_reset():   # the board rebooted: its screen is blank
+                screen.last = {}
+                screen.draw(s, text)
+                board.flush_taps()
+                continue
+            if tap is None:
+                continue
+            new_text = screen.tap(s, *tap)
+            if new_text is not None:
+                text = new_text
                 screen.draw(s, text)
             board.flush_taps()      # ignore taps made while drawing
 

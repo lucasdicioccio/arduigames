@@ -538,7 +538,15 @@ def play():
         text = describe(s)
         screen.draw(s, text)
         while True:
-            x, y = board.wait_tap()
+            tap = board.wait_tap()
+            if board.was_reset():    # the board rebooted: redraw everything
+                screen = Screen(board)
+                screen.draw(s, text)
+                board.flush_taps()
+                continue
+            if tap is None:
+                continue
+            x, y = tap
             text = None
             acts = actions(s)
             for i, (label, fn) in enumerate(acts):
@@ -557,7 +565,8 @@ def play():
                         text = describe(s)
                     else:
                         continue
-            screen.draw(s, text or describe(s))
+            text = text or describe(s)
+            screen.draw(s, text)
             board.flush_taps()   # ignore taps made while drawing
 
 

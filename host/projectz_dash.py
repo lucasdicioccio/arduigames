@@ -288,6 +288,10 @@ def main():
             dash.show(projects[i], i, len(projects))
             left = shown_at + args.rotate - time.time() if args.rotate > 0 else 5
             tapped = board.wait_tap(timeout=max(0.1, min(5, left)))
+            if board.was_reset():                   # the board rebooted: redraw it all
+                board.flush_taps()
+                dash.reset()
+                continue
             if tapped or (args.rotate > 0 and time.time() - shown_at >= args.rotate):
                 board.flush_taps()                  # tap, or rotation time: next project
                 i = (i + 1) % len(projects)

@@ -71,8 +71,10 @@ class Board:
         # Opening the port resets the Uno; it says hello once booted.
         self.ser = serial.Serial(port, baud, timeout=0.05)
         self._answers = queue.Queue()   # ACK / NAK bytes
-        self.events = queue.Queue()     # ('D'|'U', x, y)
+        self.events = queue.Queue()     # ('D'|'U', x, y), or ('R', w, h) after a reset
         self._hello = threading.Event()
+        self.resets = 0                 # hellos after the first: the board was reset
+        self._resets_seen = 0
         self._alive = True
         threading.Thread(target=self._reader, daemon=True).start()
         if not self._hello.wait(boot_timeout):
@@ -98,6 +100,9 @@ class Board:
                 kind = chr(rest[0])
                 x, y = struct.unpack("<hh", rest[1:5])
                 if kind == "H":
+                    if self._hello.is_set():     # a second hello: the board rebooted
+                        self.resets += 1
+                        self.events.put(("R", x, y))
                     self._hello.set()
                 else:
                     self.events.put((kind, x, y))
@@ -109,7 +114,10 @@ class Board:
         for c in payload:
             x ^= c
         frame = bytes([START, len(payload)]) + payload + bytes([x])
-        for attempt in range(4):
+        # Keep trying for a few seconds: a board being reset (button, or a
+        # glitch) misses packets until it has booted and said hello again.
+        deadline = time.time() + 6.0
+        while True:
             self.ser.write(frame)
             try:
                 answer = self._answers.get(timeout=1.0)
@@ -119,10 +127,11 @@ class Board:
                 self.stats["packets"] += 1
                 return
             self.stats["retries"] += 1
+            if time.time() > deadline:
+                raise LinkError("board stopped answering")
             time.sleep(0.05)
             while not self._answers.empty():   # drop late answers before resending
                 self._answers.get_nowait()
-        raise LinkError("board stopped answering")
 
     def _cmd(self, cmd, fmt="", *args):
         self._send(bytes([cmd]) + struct.pack("<" + fmt, *args))
@@ -186,8 +195,17 @@ class Board:
         self._cmd(PING)
 
     # ---- input ----
+    def was_reset(self):
+        """True once after each reset of the board: the screen was wiped, so
+        the caller should redraw everything."""
+        if self.resets != self._resets_seen:
+            self._resets_seen = self.resets
+            return True
+        return False
+
     def wait_tap(self, timeout=None):
-        """Block until a touch-down; returns (x, y), or None on timeout."""
+        """Block until a touch-down; returns (x, y), or None on timeout or
+        when the board was reset (check was_reset() and redraw)."""
         deadline = None if timeout is None else time.time() + timeout
         while True:
             left = None if deadline is None else max(0, deadline - time.time())
@@ -197,6 +215,8 @@ class Board:
                 return None
             if kind == "D":
                 return x, y
+            if kind == "R":
+                return None
 
     def flush_taps(self):
         while not self.events.empty():

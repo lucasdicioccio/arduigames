@@ -211,8 +211,10 @@ def main():
                 dash.status("offline", BAD)
             if data:
                 dash.show(data, time.time())
-            if board.wait_tap(timeout=args.every):
-                board.flush_taps()
+            board.wait_tap(timeout=args.every)    # a tap refreshes at once
+            if board.was_reset():                 # the board rebooted: redraw it all
+                dash.frame()
+            board.flush_taps()
 
 
 if __name__ == "__main__":
