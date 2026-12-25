@@ -66,13 +66,16 @@ def ui(game, key, default):
 BACK = object()   # returned by Screen.tap when the player asks for the menu
 
 
-def ask_resume(board, game):
+def ask_resume(board, game, menu=False):
     """After a reconnect or a reboot of the board: "Continue" (True) or
-    "Restart" (False), in the game's language."""
+    "Restart" (False), in the game's language. Launched from the menu, the
+    second button is "Menu" instead (still False)."""
     fr = getattr(game, "UI", {}).get("more", MORE) == "Suite >"
     title = "Reconnecté !" if fr else "Reconnected!"
     line = "On reprend où on en était ?" if fr else "Pick up where you left off?"
     labels = ("Continuer", "Recommencer") if fr else ("Continue", "Restart")
+    if menu:
+        labels = (labels[0], ui(game, "menu", "Menu"))
     board.clear(UI_BG)
     board.text((240 - len(title) * 12) // 2, 100, title, size=2, fg=TITLE)
     board.text((240 - len(line) * 6) // 2, 130, line, fg=UI_FG)
@@ -84,7 +87,7 @@ def ask_resume(board, game):
     while True:
         tap = board.wait_tap()
         if board.was_reset():           # lost again while asking: ask again
-            return ask_resume(board, game)
+            return ask_resume(board, game, menu)
         if tap is None:
             continue
         for (x, y, w, h), answer in zip(rects, (True, False)):
@@ -206,7 +209,10 @@ def run(game, board, state=None, menu=False):
     while True:
         tap = board.wait_tap()
         if board.was_reset():   # reconnected or rebooted: the screen is lost
-            if not ask_resume(board, game):
+            if not ask_resume(board, game, menu):
+                if menu:            # back to the list, game kept in progress
+                    board.flush_taps()
+                    return s
                 s.clear()
                 s.update(game.new_state())
                 text = getattr(game, "START_TEXT", None) or game.describe(s)
