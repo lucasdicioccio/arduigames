@@ -54,6 +54,7 @@ Game logic, art and text then have no flash or RAM limits.
 ./ardui host adventure     # "Gull Point", a short adventure (English)
 ./ardui host noel          # « Les cartes perdues du Père Noël », 20 places, for children (French)
 ./ardui host buckette      # dashboard: Claude Code limits from Buckette
+./ardui host projectz_dash # dashboard: projectz plan completion and waiting decisions
 ```
 
 `host/story.py` is a small engine for picture adventures (scene art, text,
