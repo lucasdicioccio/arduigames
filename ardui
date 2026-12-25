@@ -9,6 +9,7 @@
 #   ./ardui snap [out.jpg]       photograph the screen with the webcam
 #   ./ardui host <game>          run a PC-side game (host/<game>.py) on the board;
 #                                flash the hostlink sketch first
+#   ./ardui arcade [--no-flash]  flash hostlink, then start the adventure menu
 #
 # Sketches live in games/<name>/<name>.ino and tools/<name>/<name>.ino.
 # All of them build against libraries/ArduiHW (shared screen + touch layer).
@@ -72,5 +73,13 @@ case "${1:-}" in
   host)
     [ -f "$ROOT/host/${2:-}.py" ] || { echo "usage: ./ardui host <game>  (one of: $(cd "$ROOT/host" && ls *.py | grep -v hostlink | sed 's/.py$//' | tr '\n' ' '))" >&2; exit 1; }
     g=$2; shift 2; exec python3 "$ROOT/host/$g.py" "$@" ;;
-  *) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  arcade)
+    shift
+    if [ "${1:-}" = "--no-flash" ]; then shift
+    else
+      "$ROOT/ardui" flash hostlink
+      sleep 2   # the board reboots after the upload; let the port settle
+    fi
+    exec python3 "$ROOT/host/arcade.py" "$@" ;;
+  *) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

@@ -52,6 +52,7 @@ Game logic, art and text then have no flash or RAM limits.
 ```sh
 ./ardui flash hostlink     # once
 ./ardui host arcade        # menu of every adventure, with pictures: tap one to play
+./ardui arcade             # the same, flashing hostlink first (--no-flash to skip)
 ./ardui host noel          # « Les cartes perdues du Père Noël », 20 places, for children (French)
 ./ardui host buckette      # dashboard: Claude Code limits from Buckette
 ./ardui host projectz_dash # dashboard: projectz plan completion and waiting decisions
