@@ -1,0 +1,670 @@
+# Corsaire malgré lui : une aventure pour grands (français).
+# Aristide Pluchon, teneur de livres malouin, est pris par des pirates pour
+# l'Encre Rouge, corsaire redouté. Il doit tenir son rôle, confondre un bosco
+# voleur, et retrouver le trésor que l'équipage cherche au mauvais endroit
+# depuis des années : le vieux capitaine avait oublié une retenue.
+
+[meta]
+title = "Corsaire malgré lui"
+lang = "fr"
+audience = "adults"
+start = "pont"
+cover = "quai"
+intro = "1732. Sur un rôle d'équipage, « Pluchon, comptable » s'est lu « Pluchon, corsaire ». Les pirates de la Mouette Rieuse vous prennent pour l'Encre Rouge. Tenez le rôle."
+stash = ["plume", "besicles"]
+walkthrough = [
+  "Voir la capitaine", "Écouter Isaure", "Je solde tout", "On les raye", "Sur le pont",
+  "Descendre en cale", "Compter tonneaux", "Prendre la pelle", "Remonter",
+  "Cambuse", "Parler à Fanchon", "Sur le pont",
+  "Descendre à quai", "Taverne", "Écouter chanteur", "Aider Zélie", "Une erreur",
+  "Vers le quai", "Marché", "Acheter du tabac", "Vers le quai",
+  "Monter à bord", "Grimper à la hune", "Offrir le tabac", "Descendre",
+  "Descendre à quai", "La plage", "Écouter Cornebique", "Le Buvard", "Les comptes",
+  "item:livre", "Vers le quai", "Prendre le canot",
+  "Longue-vue", "Vers le rocher", "762 pas", "Creuser", "Ouvrir le coffre",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+aristide = [
+  "...KKKK...", ".KKKKKKKK.", "KKKKKKKKKK", "..WWWWWW..", ".WPPPPPPW.", ".WAKPPKAW.",
+  ".WPPPPPPW.", "..WPPPPW..", "..NNWWNN..", ".NNNWWNNN.", "PNNNNNNNNP", "..NNNNNN..",
+  "..WW..WW..", "..KK..KK..",
+]
+isaure = [
+  "..KKKKKK..", ".KKKYKKKK.", "KKKKKKKKKK", "..PPPPPP..", ".OPKPPKPO.", ".OPPPPPPO.",
+  ".O.PRRP.O.", "..rrWWrr..", ".PrrWWrrP.", ".PrrrrrrP.", "..rYrrYr..", "..KK..KK..",
+  "..KK..KK..",
+]
+zelie = [
+  "..RRYYRR..", ".RRYRRYRR.", "..OOOOOO..", "..OKOOKO..", "..OOOOOO..", "...OOOO...",
+  "..WWWWWW..", ".OWWWWWWO.", ".OYYYYYYO.", "..FFFFFF..", ".FFFFFFFF.", "FFFFFFFFFF",
+]
+fanchon = [
+  "...WWWW...", "..WWWWWW..", "..PPPPPP..", "..PKPPKP..", "..PPRRPP..", "...PPPP...",
+  "..WWWWWW..", ".PWWWWWWP.", ".PWWWWWWP.", "..WWWWWW..", "..AAAAAA..", "..KK..KK..",
+]
+gibet = ["oooooooo", "o.....o.", "o.....o.", "o.....K.", "o.....K.", "o.......", "o.......", "o.......", "o.......", "o......."]
+etal = [
+  "RWRWRWRWRWRWRWRW", "RWRWRWRWRWRWRWRW", ".o............o.", ".o............o.",
+  ".o............o.", "OOOOOOOOOOOOOOOO", "OoooooooooooooOO", ".o............o.",
+]
+trou = ["..KKKK..", ".KKKKKK.", "KKKKKKKK", ".KKKKKK."]
+xmark = ["R...R", ".R.R.", "..R..", ".R.R.", "R...R"]
+
+[icons]
+plume = [
+  "...........W", ".........WWW", "........WWW.", ".......WWW..", "......WWW...",
+  ".....WWW....", "....WWW.....", "...WW.......", "..K.........", ".K..........",
+]
+besicles = [
+  "............", "............", "............", ".AAAA..AAAA.", "AIIIIAAIIIIA",
+  "AIIIIA.AIIII", ".AAAA..AAAA.", "............", "............", "............",
+]
+quittance = [
+  "............", "..WWWWWWWW..", "..WAAAAAAW..", "..WWWWWWWW..", "..WAAAAWWW..",
+  "..WWWWWWWW..", "..WWWWWRRW..", "..WWWWWRRW..", "..WWWWWWWW..", "............",
+]
+tabac = [
+  "............", ".....OO.....", "....OooO....", "....OOOO....", "...OOOOOO...",
+  "..OOOOOOOO..", "..OOOooOOO..", "..OOOOOOOO..", "...OOOOOO...", "............",
+]
+longuevue = [
+  "............", "............", "..........YY", ".......YYYYY", "....AAAAAAY.",
+  ".AAAAAAAA...", "KAAAA.......", "KK..........", "............", "............",
+]
+livre = [
+  "............", "..oooooooo..", "..oOOOOOOo..", "..oOOYYOOo..", "..oOYOOYOo..",
+  "..oOOYYOOo..", "..oOOOOOOo..", "..oooooooo..", "............", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.plume]
+icon = "plume"
+text = "Votre plume d'oie, taillée de frais. Touchez-la pour réfléchir un instant, comme au comptoir."
+[[items.plume.use]]
+do = ["hint"]
+say = "Vous mordillez votre plume."
+
+[items.besicles]
+icon = "besicles"
+text = "Vos besicles. Sans elles, un 3 et un 8 se ressemblent comme deux frères."
+
+[items.registre]
+icon = "book"
+text = "Le registre de l'équipage. « Achat à la Tortue : 40 tonneaux de rhum, payés comptant. Signé : Cornebique, bosco. »"
+
+[items.pelle]
+icon = "shovel"
+text = "Une pelle de la cale. Le manche porte cent encoches : cent trous pour rien."
+
+[items.quittance]
+icon = "quittance"
+text = "Quittance : « Reçu de Zélie 60 piastres pour 10 tonneaux de rhum. Cornebique. » Un bosco qui vend le rhum du bord !"
+
+[items.piastre]
+icon = "coin"
+text = "Une piastre d'argent, honnêtement gagnée. Une première, à bord."
+
+[items.tabac]
+icon = "tabac"
+text = "Une blague de tabac de Port-Sablé, noir et odorant."
+
+[items.longuevue]
+icon = "longuevue"
+text = "La longue-vue de Petit-Yves. Elle grossit tout, sauf vos mérites."
+
+[items.livre]
+icon = "livre"
+text = "Le livre de bord du vieux capitaine Kerlouan. L'encre a pâli ; la dernière page est presque effacée."
+[[items.livre.use]]
+when = "!has:besicles"
+say = "L'encre est trop pâle. Il vous faudrait vos besicles."
+[[items.livre.use]]
+do = ["set lu_livre"]
+say = "« Du rocher du Pendu, au couchant : 125 pas, puis 248, puis 389. Total : 662 pas. » Kerlouan additionnait vite."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!bluff_ok"
+text = "Un corsaire ne s'excuse jamais. Répondez à Isaure comme un comptable... mais d'un ton terrible."
+[[hints]]
+when = "!manque_rhum"
+text = "Le registre annonce quarante tonneaux de rhum. Combien y en a-t-il vraiment dans la cale ?"
+[[hints]]
+when = "!has:quittance !duel_gagne"
+text = "Zélie, à la taverne, a des comptes en désordre. Un teneur de livres pourrait lui rendre service."
+[[hints]]
+when = "!chanson !duel_gagne"
+text = "Cornebique vous testera sur la légende. Les tavernes chantent celle de l'Encre Rouge."
+[[hints]]
+when = "!duel_gagne"
+text = "Au duel, ne choisissez pas l'épée. Choisissez l'arme que vous maniez le mieux."
+[[hints]]
+when = "!has:longuevue !vu_gibet"
+text = "Petit-Yves, à la hune, a une longue-vue. Il rêve de tabac de Port-Sablé."
+[[hints]]
+when = "!lu_livre"
+text = "Lisez le livre de bord dans votre sac. Vos besicles aideront."
+[[hints]]
+when = "!vu_gibet"
+text = "Sur l'île, cherchez le rocher du Pendu à la longue-vue."
+[[hints]]
+when = "!coffre !neuf_doigts"
+text = "Fanchon, à la cambuse, a bien connu Kerlouan. Elle sait pourquoi ses calculs boitaient."
+[[hints]]
+when = "!coffre"
+text = "125 + 248 + 389. Posez l'addition. Kerlouan avait neuf doigts et oubliait ses retenues."
+[[hints]]
+text = "Il n'y a plus qu'à ouvrir ce coffre."
+
+# ---------------------------------------------------------------- rooms
+[rooms.pont]
+title = "Le pont"
+text = "Le pont de la Mouette Rieuse. Trente forbans vous acclament : « L'Encre Rouge ! » La capitaine vous attend dans sa cabine."
+art = [
+  ["sky", "day", 32],
+  ["clouds", 7],
+  ["sea", 32],
+  ["house", 4, 24, 10, 8, "W", "R", {when = "bluff_ok"}],
+  ["house", 18, 26, 8, 6, "Y", "r", {when = "bluff_ok"}],
+  ["rect", "O", 0, 36, 79, 49],
+  ["line", "o", 0, 40, 79, 40], ["line", "o", 0, 45, 79, 45],
+  ["rect", "o", 0, 34, 79, 35],
+  ["rect", "o", 54, 0, 56, 35],
+  ["poly", "W", [57, 3, 74, 6, 74, 26, 57, 28]],
+  ["sprite", "skull", 63, 12],
+  ["sprite", "pirate", 4, 22, {when = "!bluff_ok"}],
+  ["sprite", "pirate", 40, 22, {flip = true, tint = {R = "B"}}],
+  ["sprite", "parrot", 66, 26],
+  ["sprite", "aristide", 24, 22],
+]
+[[rooms.pont.texts]]
+when = "bluff_ok !duel_gagne"
+text = "La Mouette est à quai à Port-Sablé. L'équipage vous salue, sauf le bosco Cornebique, qui crache par-dessus bord."
+[[rooms.pont.texts]]
+when = "duel_gagne"
+text = "La Mouette est à quai. L'équipage, désormais, vous appelle « capitaine » sans ricaner. Ou presque."
+[[rooms.pont.actions]]
+label = "Voir la capitaine"
+go = "cabine"
+[[rooms.pont.actions]]
+label = "Écouter Virgule"
+do = ["hint"]
+say = "Le perroquet Monsieur Virgule vous fixe : « Crroa ! »"
+[[rooms.pont.actions]]
+label = "Descendre en cale"
+go = "cale"
+[[rooms.pont.actions]]
+label = "Cambuse"
+go = "cambuse"
+[[rooms.pont.actions]]
+label = "Grimper à la hune"
+go = "hune"
+[[rooms.pont.actions]]
+label = "Descendre à quai"
+when = "bluff_ok"
+go = "quai"
+[[rooms.pont.actions]]
+label = "Avouer la vérité"
+when = "!bluff_ok"
+say = "Vous ouvrez la bouche. Trente sabres brillent au soleil. Vous la refermez. Plus tard, peut-être."
+
+[rooms.cabine]
+title = "La cabine"
+text = "Isaure Mordaigue, capitaine, joue avec un poignard. « Alors c'est vous, l'Encre Rouge ? Asseyez-vous. Parlons. »"
+art = [
+  ["room", "wood", "wood", 38],
+  ["window", 6, 6, 16, 12],
+  ["window", 58, 6, 16, 12],
+  ["rect", "o", 26, 30, 54, 33],
+  ["rect", "o", 28, 33, 30, 42], ["rect", "o", 50, 33, 52, 42],
+  ["sprite", "candle", 38, 22],
+  ["rect", "W", 42, 26, 50, 29], ["dot", "R", 47, 27],
+  ["sprite", "isaure", 56, 26],
+  ["sprite", "aristide", 14, 25],
+]
+[[rooms.cabine.texts]]
+when = "q1"
+text = "« On dit que l'Encre Rouge ne laisse rien derrière lui. Que faites-vous de ceux qui vous doivent ? »"
+[[rooms.cabine.texts]]
+when = "q2"
+text = "Isaure plisse les yeux. « Et les traîtres, Encre Rouge ? Qu'en faites-vous ? »"
+[[rooms.cabine.texts]]
+when = "bluff_ok !duel_gagne"
+text = "Isaure lustre son poignard. « Le livre de Kerlouan reste sous clé tant que l'équipage doute de vous. Et Cornebique doute. »"
+[[rooms.cabine.texts]]
+when = "duel_gagne"
+text = "La cabine est vide. Isaure vous attend sur la plage, avec le livre de bord et le canot."
+[[rooms.cabine.actions]]
+label = "Écouter Isaure"
+when = "!bluff_ok !q1 !q2"
+do = ["set q1"]
+say = "« On dit que l'Encre Rouge ne laisse rien derrière lui. Que faites-vous de ceux qui vous doivent ? »"
+[[rooms.cabine.actions]]
+label = "Faire un reçu"
+when = "q1"
+say = "« Un reçu ? » Le poignard s'arrête. « Vous plaisantez, j'espère. » Vous riez très fort. Elle attend mieux."
+[[rooms.cabine.actions]]
+label = "Je solde tout"
+when = "q1"
+do = ["clear q1", "set q2"]
+say = "« Je solde tous les comptes. Jusqu'au dernier denier. » Un silence. Isaure frissonne, ravie."
+[[rooms.cabine.actions]]
+label = "Je ne suis pas..."
+when = "q1"
+say = "« Pas quoi ? » Le poignard se lève. « ...pas homme à bavarder », achevez-vous. Elle répète sa question."
+[[rooms.cabine.actions]]
+label = "On les rembourse"
+when = "q2"
+say = "Isaure éclate de rire. « Vous êtes drôle. Une fois. » Elle repose la question, sans rire."
+[[rooms.cabine.actions]]
+label = "On les raye"
+when = "q2"
+do = ["clear q2", "set bluff_ok", "give registre"]
+say = "« On les raye du grand livre. » Isaure blêmit d'aise. « Tenez nos comptes, alors. » Elle vous confie le registre."
+[[rooms.cabine.actions]]
+label = "On leur écrit"
+when = "q2"
+say = "« Une lettre ? Bien sentie, alors. » Elle ne semble pas convaincue. « Encore une fois. »"
+[[rooms.cabine.actions]]
+label = "Le trésor ?"
+when = "bluff_ok !duel_gagne"
+say = "« Kerlouan l'a enterré sur l'île du Pendu. Depuis dix ans, on creuse là où dit son livre. Rien. »"
+[[rooms.cabine.actions]]
+label = "Sur le pont"
+when = "!q1 !q2"
+go = "pont"
+
+[rooms.cale]
+title = "La cale"
+text = "Odeur de goudron et de rat. Trois rangées de dix tonneaux de rhum, bien alignées. Une pelle traîne contre la coque."
+art = [
+  ["room", "wood", "wood", 40],
+  ["torch", 40, 6],
+  ["sprite", "barrel", 2, 19], ["sprite", "barrel", 9, 19], ["sprite", "barrel", 16, 19], ["sprite", "barrel", 23, 19], ["sprite", "barrel", 46, 19], ["sprite", "barrel", 53, 19], ["sprite", "barrel", 60, 19], ["sprite", "barrel", 67, 19],
+  ["sprite", "barrel", 2, 26], ["sprite", "barrel", 9, 26], ["sprite", "barrel", 16, 26], ["sprite", "barrel", 23, 26], ["sprite", "barrel", 46, 26], ["sprite", "barrel", 53, 26], ["sprite", "barrel", 60, 26], ["sprite", "barrel", 67, 26],
+  ["sprite", "barrel", 2, 33], ["sprite", "barrel", 9, 33], ["sprite", "barrel", 16, 33], ["sprite", "barrel", 23, 33], ["sprite", "barrel", 46, 33], ["sprite", "barrel", 53, 33], ["sprite", "barrel", 60, 33], ["sprite", "barrel", 67, 33],
+  ["sprite", "shovel", 66, 39, {when = "!pelle_prise"}],
+  ["sprite", "aristide", 34, 30],
+]
+[[rooms.cale.texts]]
+when = "pelle_prise"
+text = "Odeur de goudron et de rat. Trois rangées de dix tonneaux de rhum, bien alignées."
+[[rooms.cale.actions]]
+label = "Compter tonneaux"
+when = "has:registre !manque_rhum"
+do = ["set manque_rhum"]
+say = "Trente. Le registre en inscrit quarante, payés et signés Cornebique. Dix tonneaux ont pris le large... sans le navire."
+[[rooms.cale.actions]]
+label = "Compter tonneaux"
+when = "!has:registre !manque_rhum"
+say = "Trente tonneaux. Votre âme de comptable approuve. Encore faudrait-il savoir combien il devrait y en avoir."
+[[rooms.cale.actions]]
+label = "Prendre la pelle"
+when = "!pelle_prise"
+do = ["set pelle_prise", "give pelle"]
+say = "Vous prenez la pelle. Le manche est usé par dix ans de trous inutiles."
+[[rooms.cale.actions]]
+label = "Remonter"
+go = "pont"
+
+[rooms.cambuse]
+title = "La cambuse"
+text = "Fanchon, la cuisinière, touille une soupe d'un gris inquiétant. « Vous goûtez, capitaine ? »"
+art = [
+  ["room", "stone", "wood", 38],
+  ["rect", "A", 6, 30, 30, 38],
+  ["rect", "F", 10, 34, 26, 37], ["dot", "Y", 14, 35], ["dot", "Y", 22, 35],
+  ["ellipse", "K", 10, 22, 26, 31],
+  ["rect", "A", 11, 20, 25, 22],
+  ["line", "o", 22, 10, 18, 24],
+  ["sprite", "fish", 52, 6],
+  ["sprite", "fanchon", 30, 26],
+  ["sprite", "aristide", 58, 25, {flip = true}],
+]
+[[rooms.cambuse.actions]]
+label = "Parler à Fanchon"
+do = ["set neuf_doigts"]
+say = "« Le vieux Kerlouan ? Un requin lui a mangé un doigt. Depuis, ses additions boitaient. Il lui manquait toujours quelque chose. »"
+[[rooms.cambuse.actions]]
+label = "Goûter la soupe"
+say = "Vous goûtez. Vous inscrivez mentalement la soupe à la colonne des pertes. « Exquise », mentez-vous."
+[[rooms.cambuse.actions]]
+label = "Sur le pont"
+go = "pont"
+
+[rooms.hune]
+title = "La hune"
+text = "Tout là-haut, Petit-Yves, la vigie, scrute l'horizon et soupire. « Un peu de tabac, et je serais l'homme le plus heureux du bord. »"
+art = [
+  ["sky", "day", 49],
+  ["clouds", 3],
+  ["sea", 42],
+  ["rect", "o", 38, 0, 41, 49],
+  ["rect", "O", 20, 30, 60, 34],
+  ["line", "o", 20, 34, 0, 49], ["line", "o", 60, 34, 79, 49],
+  ["sprite", "kid", 26, 19, {tint = {F = "W", o = "R"}}],
+  ["sprite", "aristide", 46, 16],
+  ["sprite", "longuevue", 18, 16, {when = "!yves_aide"}],
+]
+[[rooms.hune.texts]]
+when = "yves_aide"
+text = "Petit-Yves fume sa pipe, béat, les yeux mi-clos. La vigie n'a jamais été si mal tenue."
+[[rooms.hune.actions]]
+label = "Offrir le tabac"
+when = "has:tabac !yves_aide"
+do = ["take tabac", "give longuevue", "set yves_aide"]
+say = "Petit-Yves bourre sa pipe, ému. « Prenez ma longue-vue, capitaine. Je vois très bien sans. » Il ferme les yeux."
+[[rooms.hune.actions]]
+label = "Demander la vue"
+when = "!yves_aide"
+say = "« Ma longue-vue ? Contre du tabac de Port-Sablé, je vous la donne. Sans tabac, je ne vois plus rien de toute façon. »"
+[[rooms.hune.actions]]
+label = "Regarder en bas"
+say = "Vous regardez en bas. Vous regrettez de l'avoir fait. Vous révisez mentalement votre testament."
+[[rooms.hune.actions]]
+label = "Descendre"
+go = "pont"
+
+[rooms.quai]
+title = "Port-Sablé"
+text = "Le quai sent la mélasse et le poisson. Une taverne, un marché, une plage. La Mouette se balance à son amarre."
+art = [
+  ["sky", "day", 26],
+  ["sun", 66, 3],
+  ["house", 4, 18, 14, 10, "Y", "r"],
+  ["house", 24, 16, 12, 12, "W", "R"],
+  ["house", 42, 18, 12, 10, "F", "o"],
+  ["tree", "palm", 60, 30, 16],
+  ["rect", "O", 0, 28, 79, 36],
+  ["line", "o", 0, 32, 79, 32],
+  ["sea", 37],
+  ["sprite", "ship", 46, 26, {scale = 2}],
+  ["sprite", "aristide", 14, 22],
+]
+[[rooms.quai.actions]]
+label = "Taverne"
+go = "taverne"
+[[rooms.quai.actions]]
+label = "Marché"
+go = "marche"
+[[rooms.quai.actions]]
+label = "La plage"
+go = "plage"
+[[rooms.quai.actions]]
+label = "Prendre le canot"
+when = "duel_gagne lu_livre"
+go = "ile"
+[[rooms.quai.actions]]
+label = "Prendre le canot"
+when = "duel_gagne !lu_livre"
+say = "Isaure vous retient : « Lisez d'abord le livre de bord. On ne rame pas pour rien. »"
+[[rooms.quai.actions]]
+label = "Monter à bord"
+go = "pont"
+
+[rooms.taverne]
+title = "Le Rhum Qui Chante"
+text = "Zélie, la patronne, se prend la tête au-dessus d'un cahier. Dans un coin, un chanteur borgne gratte sa guitare."
+art = [
+  ["room", "plaster", "wood", 38],
+  ["window", 30, 6, 14, 10],
+  ["rect", "o", 0, 30, 34, 33],
+  ["rect", "O", 2, 33, 32, 49],
+  ["sprite", "barrel", 4, 22], ["sprite", "barrel", 12, 22],
+  ["sprite", "zelie", 20, 18],
+  ["sprite", "pirate", 62, 26, {flip = true, tint = {R = "g"}}],
+  ["sprite", "aristide", 42, 25],
+]
+[[rooms.taverne.texts]]
+when = "zelie_aidee"
+text = "Zélie chantonne en essuyant ses verres. Le chanteur borgne gratte sa guitare. On vous sert sans vous demander de payer."
+[[rooms.taverne.texts]]
+when = "ardoise"
+text = "Le cahier de Zélie : « Trois tables ont payé 7, 9 et 6 piastres. Total : 32. Caisse : 22. » Qui a pris dix piastres ?"
+[[rooms.taverne.actions]]
+label = "Écouter chanteur"
+when = "!ardoise"
+do = ["set chanson"]
+say = "« Ohé, l'Encre Rouge et son Buvard, / Qui boit la mer et tous les quarts ! » Son navire s'appelait donc le Buvard."
+[[rooms.taverne.actions]]
+label = "Aider Zélie"
+when = "!zelie_aidee !ardoise"
+do = ["set ardoise"]
+say = "Le cahier : « Trois tables ont payé 7, 9 et 6 piastres. Total : 32. Caisse : 22. » « On me vole dix piastres ! »"
+[[rooms.taverne.actions]]
+label = "Le chanteur"
+when = "ardoise"
+say = "Le chanteur pâlit. « Borgne, oui, mais pas voleur ! » Vous refaites le calcul."
+[[rooms.taverne.actions]]
+label = "Une erreur"
+when = "ardoise has:plume"
+do = ["clear ardoise", "set zelie_aidee", "give piastre", "give quittance"]
+say = "7 + 9 + 6 font 22. Personne n'a volé ! Zélie vous embrasse, vous paie, et ajoute : « Tenez, la quittance de votre bosco. »"
+[[rooms.taverne.actions]]
+label = "Une erreur"
+when = "ardoise !has:plume"
+say = "Il faudrait corriger le total à la plume."
+[[rooms.taverne.actions]]
+label = "Le perroquet"
+when = "ardoise"
+say = "Zélie n'a pas de perroquet. Vous refaites le calcul, moins sûr de vous."
+[[rooms.taverne.actions]]
+label = "La quittance ?"
+when = "zelie_aidee"
+say = "« Cornebique m'a vendu dix tonneaux de rhum le mois dernier. Le rhum de votre navire, à ce qu'il semble. »"
+[[rooms.taverne.actions]]
+label = "Vers le quai"
+when = "!ardoise"
+go = "quai"
+
+[rooms.marche]
+title = "Le marché"
+text = "Des étals de fruits, d'épices et de tabac. Un marchand vous agite sous le nez une « véritable carte au trésor »."
+art = [
+  ["sky", "day", 30],
+  ["ground", "sand", 30],
+  ["tree", "palm", 70, 32, 18],
+  ["sprite", "etal", 4, 22],
+  ["sprite", "banana", 6, 22], ["sprite", "apple", 12, 23],
+  ["sprite", "etal", 40, 22],
+  ["sprite", "tabac", 42, 22],
+  ["sprite", "pirate", 26, 26, {tint = {R = "Y", W = "F"}}],
+  ["sprite", "aristide", 58, 28],
+]
+[[rooms.marche.actions]]
+label = "Acheter du tabac"
+when = "has:piastre"
+do = ["take piastre", "give tabac"]
+say = "Une piastre, une blague de tabac. Vous notez la dépense. On ne se refait pas."
+[[rooms.marche.actions]]
+label = "Acheter du tabac"
+when = "!has:piastre !yves_aide !has:tabac"
+say = "« Une piastre, señor. » Votre bourse ne contient qu'un reçu de Saint-Malo et une miette."
+[[rooms.marche.actions]]
+label = "Voir la carte"
+say = "Le X est tracé à l'encre fraîche. Le marchand a de l'encre plein les doigts. Vous déclinez poliment."
+[[rooms.marche.actions]]
+label = "Vers le quai"
+go = "quai"
+
+[rooms.plage]
+title = "La plage"
+text = "Cornebique vous attend, sabre au clair, devant l'équipage. « Imposteur ! Je veux un duel ! » Isaure arbitre, amusée."
+art = [
+  ["sky", "dusk", 28],
+  ["sea", 28],
+  ["ground", "sand", 36],
+  ["tree", "palm", 74, 38, 20],
+  ["sprite", "pirate", 50, 22, {scale = 2, flip = true, tint = {R = "g", W = "Y"}, when = "!duel_gagne"}],
+  ["sprite", "boat", 50, 33, {when = "duel_gagne"}],
+  ["sprite", "isaure", 66, 24],
+  ["sprite", "aristide", 20, 22],
+  ["sprite", "pirate", 2, 23, {tint = {R = "B"}}],
+]
+[[rooms.plage.texts]]
+when = "quiz"
+text = "Cornebique ricane : « Si tu es l'Encre Rouge, dis-nous le nom de ton navire ! » L'équipage retient son souffle."
+[[rooms.plage.texts]]
+when = "quiz_ok !duel_gagne"
+text = "« Soit. Mais je veux un duel. Choisis ton arme, scribouillard ! » Isaure tend une épée, un pistolet... et un registre."
+[[rooms.plage.texts]]
+when = "duel_gagne"
+text = "Cornebique est parti à la nage. Isaure vous a remis le livre de Kerlouan. Le canot vous attend au quai."
+[[rooms.plage.actions]]
+label = "Écouter Cornebique"
+when = "!quiz !quiz_ok"
+do = ["set quiz"]
+say = "Cornebique ricane : « Si tu es l'Encre Rouge, dis-nous le nom de ton navire ! » L'équipage retient son souffle."
+[[rooms.plage.actions]]
+label = "La Sanguine"
+when = "quiz"
+say = "« La Sanguine ? » Cornebique jubile. « Menteur ! » Vous toussez : « ...était son premier nom. Le vrai ? »"
+[[rooms.plage.actions]]
+label = "Le Buvard"
+when = "quiz"
+do = ["clear quiz", "set quiz_ok"]
+say = "« Le Buvard. » Murmure dans l'équipage. Cornebique grince : « Soit. Mais je veux un duel. Choisis ton arme ! »"
+[[rooms.plage.actions]]
+label = "Le Grand Livre"
+when = "quiz"
+say = "Un pirate pouffe. « C'est pas un nom de bateau, ça ! » Vous feignez un trait d'esprit. Mauvaise réponse."
+[[rooms.plage.actions]]
+label = "L'épée"
+when = "quiz_ok !duel_gagne"
+say = "Vous tenez l'épée comme une plume, pointe vers vous. Isaure vous la reprend doucement. « Autre chose ? »"
+[[rooms.plage.actions]]
+label = "Le pistolet"
+when = "quiz_ok !duel_gagne"
+say = "Vous regardez dans le canon pour voir s'il est chargé. L'équipage plonge au sol. « Autre chose ? »"
+[[rooms.plage.actions]]
+label = "Les comptes"
+when = "quiz_ok !duel_gagne manque_rhum has:quittance"
+do = ["set duel_gagne", "take registre", "take quittance", "give livre"]
+say = "Registre : 40 tonneaux. Cale : 30. Quittance : 10 vendus, signé Cornebique. Il fuit à la nage. Isaure vous donne le livre."
+[[rooms.plage.actions]]
+label = "Les comptes"
+when = "quiz_ok !duel_gagne !manque_rhum"
+say = "Vous ouvrez le registre... mais vous n'avez pas encore vérifié la cale. Un comptable ne plaide jamais sans inventaire."
+[[rooms.plage.actions]]
+label = "Les comptes"
+when = "quiz_ok !duel_gagne manque_rhum !has:quittance"
+say = "Dix tonneaux manquent, mais où sont-ils passés ? Sans pièce écrite, Cornebique niera. Il vous faut une preuve."
+[[rooms.plage.actions]]
+label = "Demander un délai"
+when = "quiz_ok !duel_gagne"
+say = "« Alors à la marée haute », grogne Cornebique. Il ne bouge pas d'un pouce."
+[[rooms.plage.actions]]
+label = "Vers le quai"
+when = "!quiz"
+go = "quai"
+
+[rooms.ile]
+title = "L'île du Pendu"
+text = "Une plage criblée de trous, comme un vieux registre plein de ratures. La jungle cache tout. Où est le rocher du Pendu ?"
+art = [
+  ["sky", "day", 24],
+  ["sea", 24],
+  ["ground", "sand", 30],
+  ["tree", "palm", 8, 32, 18], ["tree", "palm", 66, 32, 20],
+  ["tree", "round", 30, 30, 10], ["tree", "round", 46, 30, 12],
+  ["sprite", "trou", 14, 38], ["sprite", "trou", 30, 44], ["sprite", "trou", 48, 39],
+  ["sprite", "trou", 62, 44], ["sprite", "trou", 4, 45],
+  ["sprite", "boat", 60, 26],
+  ["sprite", "aristide", 36, 31],
+]
+[[rooms.ile.texts]]
+when = "vu_gibet"
+text = "Une plage criblée de trous. Par-delà la jungle, vous avez repéré le rocher du Pendu et son vieux gibet."
+[[rooms.ile.actions]]
+label = "Longue-vue"
+when = "has:longuevue !vu_gibet"
+do = ["set vu_gibet"]
+say = "Dans la longue-vue : trois rochers. Un seul porte un gibet vermoulu. Le rocher du Pendu !"
+[[rooms.ile.actions]]
+label = "Chercher sans aide"
+when = "!vu_gibet"
+say = "Palmiers, palmiers, palmiers. Vos besicles sont faites pour les chiffres, pas pour l'horizon."
+[[rooms.ile.actions]]
+label = "Vers le rocher"
+when = "vu_gibet"
+go = "rocher"
+[[rooms.ile.actions]]
+label = "Retour au port"
+go = "quai"
+
+[rooms.rocher]
+title = "Le rocher du Pendu"
+text = "Un rocher noir, un gibet de bois mort. D'ici, cap au couchant, le livre dit de marcher. Mais combien de pas ?"
+art = [
+  ["sky", "day", 36],
+  ["ground", "grass", 36],
+  ["tree", "palm", 70, 38, 22],
+  ["tree", "fern", 6, 40, 10],
+  ["poly", "A", [20, 40, 26, 20, 42, 16, 52, 24, 56, 40]],
+  ["poly", "K", [26, 40, 30, 26, 38, 30, 34, 40]],
+  ["sprite", "gibet", 38, 6],
+  ["sprite", "aristide", 58, 28],
+]
+[[rooms.rocher.actions]]
+label = "662 pas"
+say = "662 pas. Un champ de trous, creusés et recreusés. C'est là que l'équipage cherche depuis dix ans. Vous revenez au rocher."
+[[rooms.rocher.actions]]
+label = "726 pas"
+say = "726 pas. Un marais. Vos souliers malouins n'y survivent pas. Vous revenez au rocher, plus lourd de vase."
+[[rooms.rocher.actions]]
+label = "762 pas"
+go = "clairiere"
+[[rooms.rocher.actions]]
+label = "Retour à la plage"
+go = "ile"
+
+[rooms.clairiere]
+title = "La clairière"
+text = "762 pas : une clairière que personne n'a jamais touchée. Pas un trou. Kerlouan avait oublié une retenue, voilà tout."
+art = [
+  ["sky", "day", 30],
+  ["ground", "grass", 30],
+  ["tree", "palm", 10, 34, 22], ["tree", "palm", 70, 34, 24],
+  ["sprite", "xmark", 38, 40, {when = "!coffre"}],
+  ["sprite", "trou", 28, 38, {when = "coffre"}],
+  ["sprite", "trou", 36, 40, {when = "coffre"}],
+  ["sprite", "chest", 34, 36, {when = "coffre", scale = 1}],
+  ["sprite", "aristide", 50, 28],
+]
+[[rooms.clairiere.texts]]
+when = "coffre"
+text = "Au fond du trou, un coffre de chêne cerclé de fer. Sur le couvercle, gravé au couteau : « K. »"
+[[rooms.clairiere.actions]]
+label = "Creuser"
+when = "has:pelle !coffre"
+do = ["set coffre", "take pelle"]
+say = "Vous creusez. Un comptable ne creuse jamais, mais vous creusez. Tchonk ! Un coffre !"
+[[rooms.clairiere.actions]]
+label = "Creuser"
+when = "!has:pelle !coffre"
+say = "Avec vos mains de bureau ? Il faudrait une pelle. Il y en avait une dans la cale de la Mouette."
+[[rooms.clairiere.actions]]
+label = "Ouvrir le coffre"
+when = "coffre"
+do = ["end fin"]
+[[rooms.clairiere.actions]]
+label = "Retour au rocher"
+go = "rocher"
+
+[rooms.fin]
+title = "Le compte est bon"
+final = true
+text = "Des doublons à ras bord. L'équipage vous porte en triomphe. Vous faites les parts, au denier près, à l'encre rouge. Fin."
+art = [
+  ["sky", "dusk", 30],
+  ["sea", 30],
+  ["ground", "sand", 38],
+  ["sprite", "ship", 44, 12, {scale = 2}],
+  ["ellipse", "o", 12, 34, 68, 52],
+  ["sprite", "chest_open", 28, 30, {scale = 2}],
+  ["sprite", "coins", 18, 40], ["sprite", "coins", 55, 40],
+  ["sprite", "aristide", 10, 24],
+  ["sprite", "isaure", 64, 30],
+]
