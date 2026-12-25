@@ -1,0 +1,482 @@
+# Sprout and the Floaty Garden: a short space adventure for children (English).
+# Sprout, a little robot gardener, must find 4 seedlings that floated away when
+# the station's gravity got the hiccups, then replant the garden before a school
+# class visits. Comet the floating cat gives hints.
+
+[meta]
+title = "Sprout's Floaty Garden"
+lang = "en"
+audience = "kids"
+start = "garden"
+intro = "Hic! The station's gravity hiccupped and all your seedlings floated away! Find 4 before the school class visits. Comet the cat can help."
+counter = { label = "Seedlings", total = 4 }
+walkthrough = [
+  "Ask Comet", "Hallway", "Kitchen", "Grab the seedling", "Read the note", "Open the fridge", "Fill a cup",
+  "Back to hallway", "Store cupboard", "Press Moon", "Press Sun", "Press Star",
+  "Take the grabber", "Take the oil can", "item:oil", "Back to hallway",
+  "Gym", "Use the grabber", "Climb the ladder", "Give Comet a fish", "Back down",
+  "Back to hallway", "Sleep pods", "Sneak to the bed", "Back to hallway",
+  "Control room", "Give it water", "Back to hallway", "Garden",
+  "Plant seedlings", "Water the garden",
+]
+
+[sprites]
+seedling = ["G...G", ".G.G.", "..G..", "..g..", "..g.."]
+bigleaf = ["GG.GG", "GGGGG", ".GgG.", "..g..", "..g.."]
+pot = ["FFFFFFF", ".FFFFF.", ".FFFFF.", "..FFF.."]
+zzz = ["WWW.....", "..W.....", ".W..WWW.", "WWW...W.", ".....W..", "....WWW."]
+moonbtn = [".WW.", "W...", "W...", ".WW."]
+sunbtn = ["Y.Y.", ".YY.", ".YY.", "Y..Y"]
+starbtn = ["..Y..", "YYYYY", ".YYY.", "Y...Y"]
+hic = ["W.W.W.WWW", "W.W.W.W..", "WWW.W.W..", "W.W.W.W..", "W.W.W.WWW"]
+
+[icons]
+oilcan = [
+  "............",
+  "...........A",
+  "..........A.",
+  "....AA...A..",
+  "...AFFA.A...",
+  "..AFFFFAA...",
+  ".AFFFFFFA...",
+  ".AFFFFFFA...",
+  ".AFFFFFFA...",
+  ".AAAAAAAA...",
+]
+grabber = [
+  "..A...A.....",
+  "..A...A.....",
+  "...A.A......",
+  "....A.......",
+  "....A.......",
+  "....A.......",
+  "....A.......",
+  "....A.......",
+  "...RRR......",
+  "...RRR......",
+]
+cup = [
+  "............",
+  "............",
+  "..WWWWWW....",
+  "..WSSSSW.W..",
+  "..WSSSSWW.W.",
+  "..WSSSSW..W.",
+  "..WSSSSWWW..",
+  "..WSSSSW....",
+  "...WWWW.....",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.grabber]
+icon = "grabber"
+text = "A long grabber claw. Squeeze it to pinch things far away."
+
+[items.oil]
+icon = "oilcan"
+text = "A little oil can. Tap it to oil your squeaky wheels!"
+[[items.oil.use]]
+do = ["set oiled", "take oil"]
+say = "Drip, drip on each wheel. You roll around: not one squeak! Super sneaky."
+
+[items.fish]
+icon = "fish"
+text = "A crunchy fish snack. Comet's favourite!"
+
+[items.cup]
+icon = "cup"
+text = "A cup of water with a lid, so it can't float away."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!seed_kitchen"
+text = "Comet: «Mew! I saw a seedling zoom into the kitchen. Down the hallway!»"
+[[hints]]
+when = "!store_open"
+text = "Comet: «The store cupboard needs a code. Bo always sticks notes on the kitchen fridge.»"
+[[hints]]
+when = "!seed_gym"
+text = "Comet: «A seedling floated up high in the gym. The grabber from the store can reach it!»"
+[[hints]]
+when = "!seed_pods !oiled"
+text = "Comet: «Bo is asleep in the sleep pods. Your wheels squeak! Tap the oil can in your stash.»"
+[[hints]]
+when = "!seed_pods"
+text = "Comet: «Wheels oiled? Now sneak into the sleep pods. Shh!»"
+[[hints]]
+when = "!seed_dome !has:fish"
+text = "Comet: «One flew into the telescope in the star dome. My paws are small... I'd help for a fish snack!»"
+[[hints]]
+when = "!seed_dome"
+text = "Comet: «Climb the gym ladder to the star dome. Give me the fish and I'll help!»"
+[[hints]]
+when = "!gravity_fixed !has:cup"
+text = "Comet: «The gravity engine has the hiccups! A sip of water fixes mine. The kitchen has a tap.»"
+[[hints]]
+when = "!gravity_fixed"
+text = "Comet: «Take your cup of water to the control room and give it to the engine.»"
+[[hints]]
+when = "!planted"
+text = "Comet: «Gravity is fixed and you have 4 seedlings! Go to the garden and plant them!»"
+[[hints]]
+text = "Comet: «Now water the garden. The class is almost here! Mew!»"
+
+# ---------------------------------------------------------------- rooms
+[rooms.garden]
+title = "Garden dome"
+text = "Four empty flower pots float in the air. Soil drifts like brown snow. Comet the cat bobs by the window."
+art = [
+  ["sky", "space", 50],
+  ["planet", 66, 10, 7, "B", true],
+  ["rect", "A", 0, 38, 79, 49],
+  ["line", "W", 0, 38, 79, 38],
+  ["sprite", "pot", 6, 24, {when = "!planted"}],
+  ["sprite", "pot", 24, 18, {when = "!planted"}],
+  ["sprite", "pot", 42, 26, {when = "!planted"}],
+  ["sprite", "pot", 56, 16, {when = "!planted"}],
+  ["dot", "O", 16, 12, {when = "!planted"}], ["dot", "O", 36, 8, {when = "!planted"}],
+  ["dot", "O", 50, 14, {when = "!planted"}], ["dot", "O", 12, 32, {when = "!planted"}],
+  ["sprite", "pot", 4, 34, {when = "planted"}],
+  ["sprite", "pot", 14, 34, {when = "planted"}],
+  ["sprite", "pot", 52, 34, {when = "planted"}],
+  ["sprite", "pot", 62, 34, {when = "planted"}],
+  ["sprite", "bigleaf", 5, 28, {when = "planted"}],
+  ["sprite", "bigleaf", 15, 28, {when = "planted"}],
+  ["sprite", "bigleaf", 53, 28, {when = "planted"}],
+  ["sprite", "bigleaf", 63, 28, {when = "planted"}],
+  ["sprite", "robot", 30, 16, {scale = 2, tint = {A = "G"}}],
+  ["sprite", "cat", 60, 22, {tint = {K = "F"}, when = "!planted"}],
+  ["sprite", "cat", 68, 26, {tint = {K = "F"}, when = "planted"}],
+]
+[[rooms.garden.texts]]
+when = "planted"
+text = "Four seedlings stand neat in their pots, safe on the ground. They look thirsty!"
+[[rooms.garden.texts]]
+when = "count>=4 gravity_fixed"
+text = "The pots have landed with a bump! Gravity works again. Time to plant your 4 seedlings."
+[[rooms.garden.texts]]
+when = "gravity_fixed"
+text = "The pots have landed with a bump! Gravity works again. Now find all the seedlings."
+[[rooms.garden.actions]]
+label = "Ask Comet"
+do = ["hint"]
+[[rooms.garden.actions]]
+label = "Plant seedlings"
+when = "count>=4 gravity_fixed !planted"
+do = ["set planted"]
+say = "Dig, pop, pat! One seedling in each pot. They stay put this time!"
+[[rooms.garden.actions]]
+label = "Plant seedlings"
+when = "count>=4 !gravity_fixed"
+say = "You push one in... Boing! The pot floats off again. Fix the gravity first!"
+[[rooms.garden.actions]]
+label = "Water the garden"
+when = "planted"
+do = ["end visit"]
+[[rooms.garden.actions]]
+label = "Catch a pot"
+when = "!gravity_fixed"
+say = "You grab a pot. It bonks you gently on the head and floats away. Hee hee!"
+[[rooms.garden.actions]]
+label = "Hallway"
+go = "hallway"
+
+[rooms.hallway]
+title = "Long hallway"
+text = "A round white tunnel with doors all along it. Little lights blink. Comet floats behind you, purring."
+art = [
+  ["fill", "A"],
+  ["ellipse", "W", -6, 2, 86, 48],
+  ["ellipse", "I", 14, 12, 66, 40],
+  ["ellipse", "A", 28, 18, 52, 34],
+  ["rect", "N", 34, 21, 46, 31],
+  ["door", 4, 16, 8, 20, "B"],
+  ["door", 68, 16, 8, 20, "R"],
+  ["dot", "G", 20, 8], ["dot", "Y", 40, 5], ["dot", "R", 60, 8],
+  ["sprite", "robot", 18, 30, {tint = {A = "G"}}],
+  ["sprite", "cat", 52, 28, {tint = {K = "F"}}],
+]
+[[rooms.hallway.actions]]
+label = "Ask Comet"
+do = ["hint"]
+[[rooms.hallway.actions]]
+label = "Garden"
+go = "garden"
+[[rooms.hallway.actions]]
+label = "Kitchen"
+go = "kitchen"
+[[rooms.hallway.actions]]
+label = "Store cupboard"
+go = "store"
+[[rooms.hallway.actions]]
+label = "Gym"
+go = "gym"
+[[rooms.hallway.actions]]
+label = "Sleep pods"
+go = "pods"
+[[rooms.hallway.actions]]
+label = "Control room"
+go = "control"
+
+[rooms.kitchen]
+title = "Space kitchen"
+text = "A shiny kitchen with a tap and a big fridge. A note is stuck on the fridge door."
+art = [
+  ["room", "metal", "metal", 38],
+  ["rect", "W", 50, 6, 74, 38], ["box", "A", 50, 6, 74, 38], ["line", "A", 50, 20, 74, 20],
+  ["rect", "Y", 56, 10, 62, 15],
+  ["rect", "A", 4, 26, 40, 38], ["rect", "W", 4, 24, 40, 26],
+  ["line", "A", 10, 14, 10, 24], ["line", "A", 10, 14, 14, 14],
+  ["ellipse", "R", 22, 18, 36, 24],
+  ["sprite", "seedling", 24, 6, {scale = 2, when = "!seed_kitchen"}],
+  ["sprite", "robot", 40, 27, {tint = {A = "G"}}],
+]
+[[rooms.kitchen.extras]]
+when = "!seed_kitchen"
+text = " A seedling wobbles in a bowl of red jelly!"
+[[rooms.kitchen.actions]]
+label = "Grab the seedling"
+when = "!seed_kitchen"
+do = ["set seed_kitchen", "found"]
+say = "Slurp! You pull it out of the jelly. A bit sticky, but happy!"
+[[rooms.kitchen.actions]]
+label = "Read the note"
+say = "The note says: «Store code: MOON, then SUN, then STAR. Love, Bo.»"
+[[rooms.kitchen.actions]]
+label = "Open the fridge"
+when = "!has:fish !seed_dome"
+do = ["give fish"]
+say = "Cold air puffs out. You take a bag of crunchy fish snacks."
+[[rooms.kitchen.actions]]
+label = "Fill a cup"
+when = "!has:cup !gravity_fixed"
+do = ["give cup"]
+say = "Glug glug! You fill a cup and snap on the lid. No floating drips!"
+[[rooms.kitchen.actions]]
+label = "Back to hallway"
+go = "hallway"
+
+[rooms.store]
+title = "Store cupboard"
+text = "A sturdy door with three buttons: a moon, a sun and a star. It's locked."
+art = [
+  ["room", "metal", "metal", 42],
+  ["door", 24, 6, 32, 36, "O", {when = "!store_open"}],
+  ["rect", "K", 24, 6, 56, 42, {when = "store_open"}],
+  ["rect", "O", 26, 16, 54, 18, {when = "store_open"}],
+  ["rect", "O", 26, 30, 54, 32, {when = "store_open"}],
+  ["sprite", "barrel", 44, 23, {when = "store_open"}],
+  ["sprite", "bundle", 30, 11, {when = "store_open"}],
+  ["rect", "N", 60, 14, 72, 34, {when = "!store_open"}],
+  ["sprite", "moonbtn", 64, 16, {when = "!store_open"}],
+  ["sprite", "sunbtn", 64, 23, {when = "!store_open"}],
+  ["sprite", "starbtn", 64, 29, {when = "!store_open"}],
+  ["rect", "G", 61, 17, 62, 19, {when = "k1 !store_open"}],
+  ["rect", "G", 61, 24, 62, 26, {when = "k2 !store_open"}],
+  ["sprite", "grabber", 28, 20, {when = "store_open !has:grabber !seed_gym"}],
+  ["sprite", "oilcan", 40, 6, {when = "store_open !has:oil !oiled"}],
+  ["sprite", "robot", 8, 31, {tint = {A = "G"}}],
+]
+[[rooms.store.texts]]
+when = "store_open"
+text = "The door is open! Shelves full of boxes, tools and spare bolts."
+[[rooms.store.extras]]
+when = "store_open !has:grabber !seed_gym"
+text = " A long grabber claw hangs on a hook."
+[[rooms.store.extras]]
+when = "store_open !has:oil !oiled"
+text = " A little oil can sits on a shelf."
+[[rooms.store.actions]]
+label = "Press Moon"
+when = "!store_open"
+do = ["set k1", "clear k2"]
+say = "Beep! The moon button glows green."
+[[rooms.store.actions]]
+label = "Press Sun"
+when = "!store_open k1 !k2"
+do = ["set k2"]
+say = "Beep! The sun button glows green."
+[[rooms.store.actions]]
+label = "Press Sun"
+when = "!store_open !k1 | !store_open k2"
+do = ["clear k1", "clear k2"]
+say = "Bzzt! All the lights go out. Wrong order. Try again!"
+[[rooms.store.actions]]
+label = "Press Star"
+when = "!store_open k2"
+do = ["set store_open", "clear k1", "clear k2"]
+say = "Beep beep BEEP! Ding! The door slides open."
+[[rooms.store.actions]]
+label = "Press Star"
+when = "!store_open !k2"
+do = ["clear k1", "clear k2"]
+say = "Bzzt! All the lights go out. Wrong order. Try again!"
+[[rooms.store.actions]]
+label = "Take the grabber"
+when = "store_open !has:grabber !seed_gym"
+do = ["give grabber"]
+say = "You take the grabber. Snap, snap! It works."
+[[rooms.store.actions]]
+label = "Take the oil can"
+when = "store_open !has:oil !oiled"
+do = ["give oil"]
+say = "You take the little oil can. Tap it in your stash to use it."
+[[rooms.store.actions]]
+label = "Back to hallway"
+go = "hallway"
+
+[rooms.gym]
+title = "Floaty gym"
+text = "A gym with no gravity on purpose! Balls bounce off the walls. A ladder goes up to the star dome."
+art = [
+  ["room", "plaster", "carpet", 42],
+  ["line", "A", 70, 0, 70, 42], ["line", "A", 76, 0, 76, 42],
+  ["line", "A", 70, 8, 76, 8], ["line", "A", 70, 18, 76, 18],
+  ["line", "A", 70, 28, 76, 28], ["line", "A", 70, 38, 76, 38],
+  ["ellipse", "R", 8, 10, 14, 16], ["ellipse", "B", 52, 24, 58, 30],
+  ["ellipse", "Y", 20, 30, 25, 35],
+  ["sprite", "seedling", 38, 2, {scale = 2, when = "!seed_gym"}],
+  ["sprite", "robot", 34, 31, {tint = {A = "G"}}],
+]
+[[rooms.gym.extras]]
+when = "!seed_gym"
+text = " A seedling spins near the ceiling, way too high."
+[[rooms.gym.actions]]
+label = "Use the grabber"
+when = "has:grabber !seed_gym"
+do = ["set seed_gym", "take grabber", "found"]
+say = "Stretch... snap! You pinch the seedling and pull it down. Got it!"
+[[rooms.gym.actions]]
+label = "Reach up"
+when = "!has:grabber !seed_gym"
+say = "You stretch your arms. Not even close! Something long would help."
+[[rooms.gym.actions]]
+label = "Float a bit"
+say = "You turn off your magnet wheels... and spin like a top! Wheee! Magnets back on."
+[[rooms.gym.actions]]
+label = "Climb the ladder"
+go = "dome"
+[[rooms.gym.actions]]
+label = "Back to hallway"
+go = "hallway"
+
+[rooms.dome]
+title = "Star dome"
+text = "A glass bubble full of stars. A big telescope points at the sky. Something leafy pokes out of it!"
+art = [
+  ["sky", "space", 44],
+  ["planet", 14, 10, 6, "F", true],
+  ["ellipse", "I", -4, 2, 84, 90],
+  ["ellipse", "K", -2, 4, 82, 88],
+  ["stars", 7],
+  ["rect", "A", 0, 44, 79, 49],
+  ["poly", "W", [34, 34, 60, 14, 64, 20, 38, 38]],
+  ["line", "A", 40, 36, 36, 44], ["line", "A", 40, 36, 44, 44],
+  ["sprite", "seedling", 60, 4, {scale = 2, when = "!seed_dome"}],
+  ["sprite", "robot", 10, 33, {tint = {A = "G"}}],
+  ["sprite", "cat", 62, 35, {tint = {K = "F"}}],
+]
+[[rooms.dome.texts]]
+when = "seed_dome"
+text = "A glass bubble full of stars. Comet licks fish crumbs off her paws."
+[[rooms.dome.actions]]
+label = "Look in telescope"
+when = "!seed_dome"
+say = "You peek in. A big green leaf looks back at you! The seedling is stuck inside."
+[[rooms.dome.actions]]
+label = "Reach inside"
+when = "!seed_dome"
+say = "Clunk! Your robot hand is too big for the tube. Small paws would fit..."
+[[rooms.dome.actions]]
+label = "Give Comet a fish"
+when = "has:fish !seed_dome"
+do = ["set seed_dome", "take fish", "found"]
+say = "Crunch! Comet wiggles into the telescope and pushes the seedling out. Pop!"
+[[rooms.dome.actions]]
+label = "Ask Comet"
+do = ["hint"]
+[[rooms.dome.actions]]
+label = "Back down"
+go = "gym"
+
+[rooms.pods]
+title = "Sleep pods"
+text = "Shh! Astronaut Bo snores in a cosy pod. A seedling sits in his hair, going up and down with each snore."
+art = [
+  ["room", "metal", "carpet", 40],
+  ["ellipse", "W", 30, 14, 78, 40],
+  ["ellipse", "B", 34, 20, 74, 38],
+  ["ellipse", "P", 36, 20, 48, 30],
+  ["rect", "o", 36, 18, 48, 22],
+  ["dot", "K", 40, 25], ["dot", "K", 44, 25],
+  ["sprite", "zzz", 52, 4],
+  ["sprite", "seedling", 38, 8, {scale = 2, when = "!seed_pods"}],
+  ["sprite", "robot", 8, 29, {tint = {A = "G"}}],
+]
+[[rooms.pods.texts]]
+when = "seed_pods"
+text = "Astronaut Bo snores away. «Mmm... five more minutes, Mum...»"
+[[rooms.pods.actions]]
+label = "Sneak to the bed"
+when = "oiled !seed_pods"
+do = ["set seed_pods", "found"]
+say = "Not a squeak! You lift the seedling from Bo's hair. He smiles in his sleep."
+[[rooms.pods.actions]]
+label = "Sneak to the bed"
+when = "!oiled !seed_pods"
+say = "SQUEAK squeak! Bo stirs: «Huh? Who's there?» You freeze... He snores again. Phew!"
+[[rooms.pods.actions]]
+label = "Back to hallway"
+go = "hallway"
+
+[rooms.control]
+title = "Control room"
+text = "Screens and buttons everywhere. The big gravity engine shakes and goes: «HIC!» Everything jumps."
+art = [
+  ["room", "metal", "metal", 42],
+  ["rect", "N", 4, 4, 24, 16], ["rect", "G", 6, 8, 14, 10], ["rect", "S", 6, 12, 20, 13],
+  ["rect", "A", 34, 10, 68, 42], ["box", "K", 34, 10, 68, 42],
+  ["ellipse", "R", 44, 18, 58, 32, {when = "!gravity_fixed"}],
+  ["ellipse", "G", 44, 18, 58, 32, {when = "gravity_fixed"}],
+  ["sprite", "hic", 56, 2, {when = "!gravity_fixed"}],
+  ["sprite", "robot", 12, 31, {tint = {A = "G"}}],
+]
+[[rooms.control.texts]]
+when = "gravity_fixed"
+text = "The gravity engine hums softly. Its light is green. No more hiccups!"
+[[rooms.control.actions]]
+label = "Say BOO!"
+when = "!gravity_fixed"
+say = "«BOO!» you shout. The engine goes: «...HIC!» Scaring doesn't work on engines."
+[[rooms.control.actions]]
+label = "Pat the engine"
+when = "!gravity_fixed"
+say = "Pat, pat. «HIC!» Your feet float up and land again. Still hiccupping."
+[[rooms.control.actions]]
+label = "Give it water"
+when = "has:cup !gravity_fixed"
+do = ["set gravity_fixed", "take cup"]
+say = "You pour the water in the funnel. Gulp, gulp... Ahh. The light turns green. Hiccups gone!"
+[[rooms.control.actions]]
+label = "Back to hallway"
+go = "hallway"
+
+[rooms.visit]
+title = "Welcome, class!"
+final = true
+text = "Splish! The seedlings sparkle. Ding-dong: the school class floats in and cheers. «Wow, a space garden!» The end!"
+art = [
+  ["sky", "space", 50],
+  ["planet", 66, 8, 6, "B", true],
+  ["rect", "A", 0, 38, 79, 49],
+  ["line", "W", 0, 38, 79, 38],
+  ["sprite", "pot", 2, 34], ["sprite", "bigleaf", 3, 28],
+  ["sprite", "pot", 12, 34], ["sprite", "bigleaf", 13, 28],
+  ["sprite", "robot", 24, 27, {tint = {A = "G"}}],
+  ["sprite", "kid", 40, 27],
+  ["sprite", "kid", 52, 27, {tint = {F = "R", o = "Y"}}],
+  ["sprite", "kid", 64, 27, {tint = {F = "B", o = "K"}}],
+  ["sprite", "cat", 36, 10, {tint = {K = "F"}}],
+  ["dot", "S", 8, 22], ["dot", "S", 18, 20],
+]

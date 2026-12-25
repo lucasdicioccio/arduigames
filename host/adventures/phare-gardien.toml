@@ -1,0 +1,715 @@
+# Le Gardien de Ker-Avel : une aventure pour grands (français).
+# Vous héritez d'un phare sur une île bretonne. Son vieux gardien, Job, mort
+# en 1953, y monte encore chaque nuit : il se croit coupable du naufrage de
+# l'Étoile-de-Mer. Trouver le câble rompu, le carnet du patron et l'encre
+# réglementaire, pour qu'il finisse enfin sa nuit au registre.
+
+[meta]
+title = "Le Gardien de Ker-Avel"
+lang = "fr"
+audience = "adults"
+start = "cale"
+cover = "lanterne"
+intro = "Votre grand-tante Annaïg vous lègue le phare de Ker-Avel, sur une île au large du Finistère. Le notaire a ajouté, gêné: « Il y a aussi le gardien. »"
+counter = { label = "Paix", total = 3 }
+counter_messages = false
+stash = ["enveloppe"]
+walkthrough = [
+  "item:enveloppe", "Chez Soizic", "Parler à Soizic", "Montrer le mot", "Et le naufrage?",
+  "Vers la cale", "Vers la lande", "Ouvrir la maison", "Maison du gardien",
+  "Prendre la lampe", "Fouiller le buffet", "Lire l'almanach", "Monter au grenier",
+  "Examiner le coffre", "Composer 1953", "Composer 1912", "Redescendre", "Sortir",
+  "La cloche", "Prendre le bidon", "Sonner la cloche", "Vers la lande",
+  "item:bidon", "item:allumettes",
+  "Le phare", "Ouvrir la porte", "Entrer", "Ramasser le câble", "Monter",
+  "Parler à Job", "Lire le registre", "Montrer le câble", "Descendre", "Sortir", "Vers la lande",
+  "Chapelle", "Regarder l'ex-voto", "Cimetière", "Lire la tombe", "Vers la chapelle", "Vers la lande",
+  "La crique", "Attendre la marée", "Vers l'épave", "Prendre la boîte", "item:boite",
+  "Vers la crique", "Vers la lande", "Le phare", "Entrer", "Monter",
+  "Montrer le carnet", "Signer le registre",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+phare = [
+  "...KKKK...", "..KYYYYK..", "..KYWWYK..", "..KYYYYK..", ".AAAAAAAA.",
+  "...WWWW...", "...WWWW...", "...RRRR...", "...RRRR...", "..WWWWWW..",
+  "..WWWWWW..", "..RRRRRR..", "..RRRRRR..", "..WWWWWW..", "..WWWWWW..",
+  ".RRRRRRRR.", ".RRRRRRRR.", ".WWWWWWWW.", ".WWWWWWWW.", "AAAAAAAAAA",
+]
+job = [
+  "..BBBB..", ".BBBBBB.", "..IIII..", "..KIIK..", "..IIII..",
+  ".WWWWWW.", "..WWWW..", ".IIIIII.", "IIIIIIII", "I.IIII.I",
+  "I.IIII.I", "..IIII..", ".I.II.I.", "..I..I..",
+]
+soizic = [
+  "...WW...", "..WWWW..", "..WWWW..", "..PPPP..", "..KPPK..",
+  "..PPPP..", ".KKKKKK.", "KKKKKKKK", "KKWWWWKK", ".KWWWWK.",
+  ".KWWWWK.", ".KKKKKK.", "..o..o..",
+]
+cloche = ["...oo...", "..YYYY..", ".YYYYYY.", ".YYYYYY.", ".YYYYYY.", "YYYYYYYY", "...KK..."]
+croix = [
+  "...A...", ".AAAAA.", "AA.A.AA", "AAAAAAA", "AA.A.AA", ".AAAAA.",
+  "...A...", "...A...", "..AAA..", ".AAAAA.",
+]
+tombe = [".AAAA.", "AAAAAA", "AKKKKA", "AAAAAA", "AKKKAA", "AAAAAA", "oooooo"]
+lentille = [
+  "....YYYY....", "..YYWWWWYY..", ".YWYYYYYYWY.", ".YWYWWWWYWY.",
+  "YWYWYYYYWYWY", "YWYWYWWYWYWY", "YWYWYWWYWYWY", "YWYWYYYYWYWY",
+  ".YWYWWWWYWY.", ".YWYYYYYYWY.", "..YYWWWWYY..", "....YYYY....",
+  "....AAAA....", "...AAAAAA...",
+]
+eteinte = [
+  "....AAAA....", "..AAWWWWAA..", ".AWAAAAAAWA.", ".AWAWWWWAWA.",
+  "AWAWAAAAWAWA", "AWAWAWWAWAWA", "AWAWAWWAWAWA", "AWAWAAAAWAWA",
+  ".AWAWWWWAWA.", ".AWAAAAAAWA.", "..AAWWWWAA..", "....AAAA....",
+  "....AAAA....", "...AAAAAA...",
+]
+jerrican = ["..AA..", ".RRRR.", "RRRRRR", "RARRAR", "RRAARR", "RARRAR", "RRRRRR"]
+poids = ["..AA..", "..AA..", "AAAAAA", "AKAAKA", "AAAAAA", "AAAAAA"]
+
+# ---------------------------------------------------------------- icons
+[icons]
+enveloppe = [
+  "............", "WWWWWWWWWWW.", "WAWWWWWWWAW.", "WWAWWWWWAWW.", "WWWAWWWAWWW.",
+  "WWWWARAWWWW.", "WWWWWWWWWWW.", "WWWWWWWWWWW.", "WWWWWWWWWWW.", "............",
+]
+mot = [
+  "............", "..WWWWWWW...", "..WAAAAAW...", "..WWWWWWW...", "..WAAAAWW...",
+  "..WWWWWWW...", "..WAAAAAW...", "..WWWWWWW...", "..WAAWWWW...", "..WWWWWWW...",
+]
+cle = [
+  "............", "..AAAA......", ".AA..AA.....", ".AA..AA.....", "..AAAAAAAAAA",
+  "........A.A.", "........A.A.", "............", "............", "............",
+]
+allumettes = [
+  "............", "...R.R.R....", "...O.O.O....", "...O.O.O....", "..YYYYYYYY..",
+  "..YRRRRRRY..", "..YRWWWWRY..", "..YRRRRRRY..", "..YYYYYYYY..", "............",
+]
+bidon = [
+  "......AA....", ".....A..A...", "...RRRRRR...", "..RRRRRRRR..", "..RRARRARR..",
+  "..RRRAARRR..", "..RRARRARR..", "..RRRRRRRR..", "..RRRRRRRR..", "............",
+]
+boite = [
+  "............", "............", "..FFFFFFFF..", "..FoFFFFoF..", "..oooooooo..",
+  "..FFFoFFFF..", "..FoFFFFFF..", "..FFFFFoFF..", "..oooooooo..", "............",
+]
+encrier = [
+  "........W...", ".......WW...", "......WW....", ".....WW.....", "....KO......",
+  "..NNNNNN....", ".NNKKKKNN...", ".NNNNNNNN...", ".NNNNNNNN...", "..NNNNNN....",
+]
+
+# ---------------------------------------------------------------- items
+[items.enveloppe]
+icon = "enveloppe"
+text = "L'enveloppe du notaire, épaisse et cachetée. On y sent une clé."
+[[items.enveloppe.use]]
+do = ["take enveloppe", "give trousseau", "give mot"]
+say = "Dedans: la clé de la maison du gardien, et un mot d'Annaïg, d'une écriture penchée. Tapez dessus pour le lire."
+
+[items.trousseau]
+icon = "key"
+text = "La clé de la maison du gardien, sur la lande. Une ficelle rouge, un bouchon de liège: elle flotte."
+
+[items.mot]
+icon = "mot"
+text = "« Le phare est à toi, et Job avec. Il monte chaque soir. Aide-le à finir sa nuit. Soizic, au café, t'expliquera. Annaïg »"
+
+[items.cle]
+icon = "cle"
+text = "La clé du phare, lourde comme un remords. Soizic l'a gardée soixante-treize ans dans un tiroir à torchons."
+
+[items.lampe]
+icon = "lantern"
+text = "Une lampe-tempête en laiton, réservoir vide, mèche intacte."
+[[items.lampe.use]]
+when = "lampe_allumee"
+say = "La flamme tient bon, jaune et têtue."
+[[items.lampe.use]]
+when = "lampe_pleine"
+say = "Le réservoir est plein. Reste à l'allumer."
+[[items.lampe.use]]
+say = "Le réservoir sonne creux. Il faudrait du pétrole."
+
+[items.allumettes]
+icon = "allumettes"
+text = "Une boîte d'allumettes de la Régie. Il en reste trois, l'air de dire: pas une de plus."
+[[items.allumettes.use]]
+when = "has:lampe lampe_pleine !lampe_allumee"
+do = ["set lampe_allumee", "take allumettes"]
+say = "Première allumette: le vent. Deuxième: le vent. Troisième: la mèche prend. Vous voilà une lumière."
+[[items.allumettes.use]]
+when = "has:lampe !lampe_pleine"
+say = "Inutile d'allumer une lampe vide. Elle a besoin de pétrole d'abord."
+[[items.allumettes.use]]
+say = "Trois allumettes, pas une de plus. Gardez-les pour une lampe."
+
+[items.bidon]
+icon = "bidon"
+text = "Un bidon de pétrole, à moitié plein. Ça dégraisse, ça éclaire, ça dégrippe."
+[[items.bidon.use]]
+when = "has:lampe !lampe_pleine has:carnet | has:lampe !lampe_pleine carnet_montre"
+do = ["set lampe_pleine", "take bidon"]
+say = "Vous remplissez la lampe avec le fond du bidon. Il est vide: vous le laissez là."
+[[items.bidon.use]]
+when = "has:lampe !lampe_pleine"
+do = ["set lampe_pleine"]
+say = "Glouglou. La lampe est pleine, et il reste du pétrole au fond du bidon."
+[[items.bidon.use]]
+say = "Du pétrole. Pour une lampe, ou pour dégripper ce qui ne veut pas s'ouvrir."
+
+[items.cable]
+icon = "rope"
+text = "Un bout de câble d'acier, rompu net, effiloché comme un vieux pinceau. Rien d'un homme endormi là-dedans."
+
+[items.boite]
+icon = "boite"
+text = "Une boîte en fer, soudée par la rouille. Quelque chose y glisse quand on la secoue."
+[[items.boite.use]]
+when = "has:bidon lampe_pleine"
+do = ["take boite", "take bidon", "give carnet"]
+say = "Le dernier pétrole du bidon, une minute de patience: le couvercle cède. Dedans, au sec, un carnet de bord."
+[[items.boite.use]]
+when = "has:bidon"
+do = ["take boite", "give carnet"]
+say = "Un filet de pétrole, une minute de patience: le couvercle cède. Dedans, au sec, un carnet de bord."
+[[items.boite.use]]
+say = "Rien à faire, la rouille tient. Un peu de pétrole la dégripperait."
+
+[items.carnet]
+icon = "book"
+text = "Carnet du patron Le Goff. Dernière page: « 2 h, phare éteint. Entendu la cloche de Ker-Avel. Cap dessus. Echoués crique. Tous vivants. »"
+
+[items.encrier]
+icon = "encrier"
+text = "Un encrier d'encre violette « réglementaire, Service des Phares » et un porte-plume. L'encre n'a pas séché. Elle attendait."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!soizic_vue"
+text = "Soizic: « Montrez-moi d'abord ce qu'Annaïg vous a laissé. »"
+[[hints]]
+when = "!maison_ouverte"
+text = "Soizic: « Commencez par la maison de Job, sur la lande. Votre clé flotte, mais elle ouvre. »"
+[[hints]]
+when = "!lampe_allumee !has:lampe"
+text = "Soizic: « L'escalier du phare est noir comme un four. Job avait une lampe-tempête chez lui. »"
+[[hints]]
+when = "!lampe_allumee !lampe_pleine"
+text = "Soizic: « Du pétrole? Il y en a toujours eu à la cabane de la cloche. »"
+[[hints]]
+when = "!lampe_allumee"
+text = "Soizic: « Une lampe pleine, ça s'allume. Job rangeait ses allumettes dans le buffet. »"
+[[hints]]
+when = "!job_parle"
+text = "Soizic: « Montez donc le voir, votre fantôme. Moi je ne le vois pas. Il paraît qu'il faut hériter. »"
+[[hints]]
+when = "!cable_montre"
+text = "Soizic: « Endormi, Job? Jamais. Le feu tournait grâce à un poids. Regardez au pied de la tour. »"
+[[hints]]
+when = "!carnet_montre !has:carnet !has:boite !maree_connue"
+text = "Soizic: « Le carnet de papa est resté dans l'épave. La crique ne se découvre qu'à basse mer: Job avait un almanach. »"
+[[hints]]
+when = "!carnet_montre !has:carnet !has:boite"
+text = "Soizic: « L'épave est à la crique, quand la mer s'en va. Attendez-la. »"
+[[hints]]
+when = "!carnet_montre !has:carnet"
+text = "Soizic: « La boîte de papa, rouillée? Un peu de pétrole, et elle cédera. »"
+[[hints]]
+when = "!carnet_montre"
+text = "Soizic: « Montrez ce carnet à Job. Il ne croit que ce qui est écrit. »"
+[[hints]]
+when = "!has:encrier !coffre_vu"
+text = "Soizic: « Job n'écrivait qu'à l'encre réglementaire. Il la gardait sous clé, au grenier. »"
+[[hints]]
+when = "!has:encrier"
+text = "Soizic: « Ses cadenas? L'année de son arrivée au phare. C'est gravé sur sa tombe, derrière la chapelle. »"
+[[hints]]
+text = "Soizic: « Allez finir sa nuit, mon petit. Et dites-lui que je lui garde un far. »"
+
+# ---------------------------------------------------------------- rooms
+[rooms.cale]
+title = "La cale"
+text = "La vedette du continent repart déjà. Sur la cale, des casiers, une odeur de varech, et là-bas le phare de Ker-Avel, éteint."
+art = [
+  ["sky", "dusk", 28],
+  ["sea", 28],
+  ["sprite", "phare", 68, 9],
+  ["sprite", "boat", 44, 24],
+  ["rect", "A", 0, 34, 40, 49],
+  ["line", "K", 0, 34, 40, 34],
+  ["house", 4, 18, 22, 16, "W", "N"],
+  ["sprite", "barrel", 30, 27],
+  ["sprite", "flag", 32, 20, {tint = {R = "B"}}],
+]
+[[rooms.cale.actions]]
+label = "Chez Soizic"
+go = "cafe"
+[[rooms.cale.actions]]
+label = "Vers la lande"
+go = "lande"
+[[rooms.cale.actions]]
+label = "Regarder la mer"
+say = "La vedette n'est plus qu'un point. Prochain passage: jeudi. Vous voilà insulaire jusqu'à nouvel ordre."
+
+[rooms.cafe]
+title = "Chez Soizic"
+text = "Un café-épicerie-bureau-de-poste. Derrière le comptoir, Soizic, quatre-vingt-dix ans, coiffe blanche et regard de douanier."
+art = [
+  ["room", "wood", "wood", 38],
+  ["window", 6, 8, 14, 12],
+  ["rect", "o", 0, 30, 79, 38],
+  ["rect", "O", 0, 28, 79, 30],
+  ["sprite", "soizic", 34, 4, {scale = 2}],
+  ["rect", "W", 60, 6, 74, 16],
+  ["line", "A", 62, 9, 72, 9], ["line", "A", 62, 12, 70, 12],
+  ["ellipse", "F", 12, 24, 18, 28],
+  ["sprite", "lamp", 58, 21],
+]
+[[rooms.cafe.texts]]
+when = "soizic_vue"
+text = "Soizic essuie un verre déjà sec. Elle vous regarde comme on regarde la météo: avec respect et méfiance."
+[[rooms.cafe.actions]]
+label = "Parler à Soizic"
+when = "!soizic_vue"
+say = "« C'est vous, la famille d'Annaïg? Montrez-moi donc ce qu'elle vous a laissé. Je ne crois que les papiers. »"
+[[rooms.cafe.actions]]
+label = "Montrer le mot"
+when = "has:mot"
+do = ["take mot", "set soizic_vue", "give cle"]
+say = "Elle lit, longtemps. « Annaïg, mon aînée... » Elle sort une grosse clé d'un tiroir à torchons. « Le phare. »"
+[[rooms.cafe.actions]]
+label = "Et le naufrage?"
+when = "soizic_vue"
+say = "« 12 février 53. Le feu s'éteint, l'Étoile-de-Mer s'échoue. Papa, Annaïg, moi, tous à bord. Job s'est cru coupable. »"
+[[rooms.cafe.actions]]
+label = "Et Job, alors?"
+when = "soizic_vue"
+say = "« Il est mort l'hiver d'après sans parler à personne. Il ne croyait que son registre. On n'a jamais pu lui dire. »"
+[[rooms.cafe.actions]]
+label = "Demander conseil"
+do = ["hint"]
+[[rooms.cafe.actions]]
+label = "Commander un far"
+say = "« Le far, c'est le dimanche. » On est mardi. Elle vous en sert quand même une part, l'air de rien."
+[[rooms.cafe.actions]]
+label = "Vers la cale"
+go = "cale"
+
+[rooms.lande]
+title = "La lande"
+text = "Ajoncs, bruyère, un menhir qui penche. Le vent fait le tour de l'île en trois minutes. Le phare veille au bout du sentier."
+art = [
+  ["sky", "dusk", 30],
+  ["ground", "grass", 34],
+  ["hill", "g", 0, 79, 30],
+  ["sprite", "phare", 54, -4, {scale = 2}],
+  ["house", 4, 22, 18, 12, "W", "A"],
+  ["poly", "A", [32, 40, 34, 26, 38, 25, 39, 40]],
+  ["dot", "Y", 26, 42], ["dot", "Y", 44, 44], ["dot", "Y", 14, 46], ["dot", "Y", 70, 45],
+  ["sprite", "sign", 42, 34],
+]
+[[rooms.lande.actions]]
+label = "Ouvrir la maison"
+when = "has:trousseau !maison_ouverte"
+do = ["set maison_ouverte", "take trousseau"]
+say = "La clé au bouchon de liège tourne du premier coup. La porte de la maison du gardien s'ouvre en soupirant."
+[[rooms.lande.actions]]
+label = "Maison du gardien"
+when = "maison_ouverte"
+go = "maison"
+[[rooms.lande.actions]]
+label = "Maison du gardien"
+when = "!maison_ouverte"
+say = "Volets clos, porte fermée à clé. Sur le linteau, gravé: « J. K. 1912 »."
+[[rooms.lande.actions]]
+label = "Le phare"
+go = "phare"
+[[rooms.lande.actions]]
+label = "La cloche"
+go = "cabane"
+[[rooms.lande.actions]]
+label = "Chapelle"
+go = "chapelle"
+[[rooms.lande.actions]]
+label = "La crique"
+go = "crique"
+[[rooms.lande.actions]]
+label = "Vers la cale"
+go = "cale"
+
+[rooms.maison]
+title = "Chez Job"
+text = "Une pièce, un poêle, une table cirée. Tout est rangé comme pour une inspection qui ne viendra plus. Une échelle mène au grenier."
+art = [
+  ["room", "stone", "wood", 38],
+  ["window", 54, 8, 14, 12],
+  ["rect", "K", 4, 22, 16, 38], ["rect", "A", 6, 18, 8, 22],
+  ["rect", "F", 8, 30, 12, 34],
+  ["rect", "o", 24, 30, 48, 32], ["line", "o", 26, 32, 26, 40], ["line", "o", 46, 32, 46, 40],
+  ["sprite", "lamp", 34, 24, {when = "!has:lampe !lampe_pleine !lampe_allumee"}],
+  ["rect", "W", 30, 8, 42, 20], ["line", "R", 32, 11, 40, 11], ["line", "A", 32, 14, 40, 14], ["line", "A", 32, 17, 38, 17],
+  ["line", "O", 72, 0, 72, 38], ["line", "O", 78, 0, 78, 38],
+  ["line", "O", 72, 8, 78, 8], ["line", "O", 72, 18, 78, 18], ["line", "O", 72, 28, 78, 28],
+]
+[[rooms.maison.actions]]
+label = "Prendre la lampe"
+when = "!has:lampe !lampe_pleine !lampe_allumee"
+do = ["give lampe"]
+say = "Une lampe-tempête en laiton, astiquée de frais. Par qui, voilà la question. Le réservoir est vide."
+[[rooms.maison.actions]]
+label = "Fouiller le buffet"
+when = "!buffet_vu"
+do = ["set buffet_vu", "give allumettes"]
+say = "Des bols à prénom (« Job », « Job », « Job »), un jeu de cartes, et une boîte d'allumettes. Vous la prenez."
+[[rooms.maison.actions]]
+label = "Lire l'almanach"
+do = ["set maree_connue"]
+say = "Almanach des marées, toujours à la bonne page. Ce soir, grande marée: « basse mer à minuit ». La crique sera à sec."
+[[rooms.maison.actions]]
+label = "S'asseoir"
+say = "La chaise est tiède. Vous vous relevez assez vite, par politesse."
+[[rooms.maison.actions]]
+label = "Monter au grenier"
+go = "grenier"
+[[rooms.maison.actions]]
+label = "Sortir"
+go = "lande"
+
+[rooms.grenier]
+title = "Le grenier"
+text = "Des filets, des cirés, une malle de marin. Et sous la lucarne, un coffre de la Compagnie, fermé d'un cadenas à quatre chiffres."
+art = [
+  ["room", "wood", "wood", 40],
+  ["poly", "o", [0, 0, 40, 0, 0, 20]],
+  ["poly", "o", [40, 0, 79, 0, 79, 20]],
+  ["ellipse", "N", 34, 4, 46, 14],
+  ["sprite", "chest", 28, 26, {scale = 2, when = "!coffre_ouvert"}],
+  ["sprite", "chest_open", 28, 26, {scale = 2, when = "coffre_ouvert"}],
+  ["rect", "Y", 6, 22, 14, 38],
+  ["line", "A", 60, 20, 76, 38], ["line", "A", 64, 20, 76, 32],
+]
+[[rooms.grenier.texts]]
+when = "coffre_ouvert"
+text = "Des filets, des cirés, une malle de marin. Le coffre est ouvert, vide à part une photo: Job, deux fillettes et un chien, sur la cale."
+[[rooms.grenier.actions]]
+label = "Examiner le coffre"
+when = "!coffre_ouvert"
+do = ["set coffre_vu"]
+say = "Un cadenas à quatre molettes. Job choisissait ses chiffres avec soin: une date qui comptait pour lui."
+[[rooms.grenier.actions]]
+label = "Composer 1953"
+when = "coffre_vu !coffre_ouvert"
+say = "L'année du naufrage. Le cadenas ne bouge pas. Job n'aurait pas mis son malheur sous clé avec ses affaires."
+[[rooms.grenier.actions]]
+label = "Composer 1912"
+when = "coffre_vu !coffre_ouvert"
+do = ["set coffre_ouvert", "give encrier"]
+say = "Clac. L'année où il est arrivé au phare. Dedans, un encrier d'encre violette réglementaire, et un porte-plume."
+[[rooms.grenier.actions]]
+label = "Composer 1889"
+when = "coffre_vu !coffre_ouvert"
+say = "Rien. Une date au hasard, ça ne marche que dans les romans."
+[[rooms.grenier.actions]]
+label = "Redescendre"
+go = "maison"
+
+[rooms.cabane]
+title = "La cabane"
+text = "Une cabane de planches au bord de la falaise. Dedans pend la cloche de brume, grosse comme un veau. Ça sent le pétrole."
+art = [
+  ["room", "wood", "dirt", 40],
+  ["line", "O", 0, 4, 79, 4],
+  ["line", "A", 38, 4, 38, 8],
+  ["sprite", "cloche", 26, 8, {scale = 3}],
+  ["line", "F", 40, 29, 40, 44],
+  ["sprite", "jerrican", 62, 33, {when = "!bidon_pris"}],
+  ["window", 4, 10, 12, 10],
+]
+[[rooms.cabane.actions]]
+label = "Prendre le bidon"
+when = "!bidon_pris"
+do = ["set bidon_pris", "give bidon"]
+say = "Un bidon de pétrole à moitié plein. Il fait floc floc, un bruit rassurant."
+[[rooms.cabane.actions]]
+label = "Sonner la cloche"
+when = "!job_parle"
+say = "DONG. Le son roule sur toute l'île. Un mouton répond, vexé. Tout là-haut, dans le phare éteint, une lueur s'allume."
+[[rooms.cabane.actions]]
+label = "Sonner la cloche"
+when = "job_parle"
+say = "DONG. Là-haut, une silhouette pâle s'arrête et écoute. Elle ne sait pas encore ce que cette cloche a fait."
+[[rooms.cabane.actions]]
+label = "Vers la lande"
+go = "lande"
+
+[rooms.phare]
+title = "Au pied du phare"
+text = "Le phare de Ker-Avel, blanc et rouge, écaillé par soixante-dix hivers. La porte de fer est fermée à clé."
+art = [
+  ["sky", "night", 42],
+  ["ground", "rock", 42],
+  ["moon", 8, 6],
+  ["sprite", "phare", 30, 2, {scale = 2}],
+  ["rect", "K", 36, 32, 43, 41, {when = "phare_ouvert"}],
+  ["rect", "A", 36, 32, 43, 41, {when = "!phare_ouvert"}],
+  ["dot", "Y", 41, 37, {when = "!phare_ouvert"}],
+  ["dot", "W", 38, 4],
+]
+[[rooms.phare.texts]]
+when = "phare_ouvert"
+text = "Le phare de Ker-Avel, blanc et rouge, écaillé par soixante-dix hivers. La porte de fer est entrouverte."
+[[rooms.phare.actions]]
+label = "Ouvrir la porte"
+when = "has:cle !phare_ouvert"
+do = ["set phare_ouvert", "take cle"]
+say = "La clé de Soizic grince, résiste, cède. Un souffle froid sort de la tour, avec une odeur de cuivre et de mer."
+[[rooms.phare.actions]]
+label = "Frapper"
+when = "!phare_ouvert"
+say = "Toc toc. Très loin au-dessus, quelqu'un répond: « Repassez demain, je suis de quart! »"
+[[rooms.phare.actions]]
+label = "Entrer"
+when = "phare_ouvert"
+go = "tour"
+[[rooms.phare.actions]]
+label = "Vers la lande"
+go = "lande"
+
+[rooms.tour]
+title = "Dans la tour"
+text = "Le noir complet. Quelque part en haut, des pas lents montent, marche après marche. Sans lumière, vous n'irez nulle part."
+art = [
+  ["fill", "K"],
+  ["room", "plaster", "stone", 44, {when = "lampe_allumee"}],
+  ["rect", "O", 8, 40, 30, 44, {when = "lampe_allumee"}],
+  ["rect", "O", 14, 32, 36, 36, {when = "lampe_allumee"}],
+  ["rect", "O", 8, 24, 30, 28, {when = "lampe_allumee"}],
+  ["rect", "O", 14, 16, 36, 20, {when = "lampe_allumee"}],
+  ["rect", "O", 8, 8, 30, 12, {when = "lampe_allumee"}],
+  ["rect", "O", 14, 0, 36, 4, {when = "lampe_allumee"}],
+  ["line", "o", 22, 0, 22, 44, {when = "lampe_allumee"}],
+  ["line", "K", 54, 0, 54, 34, {when = "lampe_allumee !has:cable !cable_montre"}],
+  ["sprite", "poids", 48, 34, {scale = 2, tint = {A = "K", K = "A"}, when = "lampe_allumee"}],
+  ["ellipse", "Y", 64, 32, 76, 44, {when = "lampe_allumee"}],
+  ["sprite", "lamp", 68, 35, {when = "lampe_allumee"}],
+  ["dot", "I", 30, 6, {when = "!lampe_allumee"}], ["dot", "I", 33, 6, {when = "!lampe_allumee"}],
+  ["line", "A", 20, 49, 40, 44, {when = "!lampe_allumee"}],
+]
+[[rooms.tour.texts]]
+when = "lampe_allumee !has:cable !cable_montre"
+text = "Un escalier en colimaçon. Au centre, au fond du puits, gît un gros poids de fonte, son câble rompu enroulé autour."
+[[rooms.tour.texts]]
+when = "lampe_allumee"
+text = "Un escalier en colimaçon, cent douze marches. Au fond du puits central, le vieux poids de fonte dort dans la poussière."
+[[rooms.tour.actions]]
+label = "Ramasser le câble"
+when = "lampe_allumee !has:cable !cable_montre"
+do = ["give cable"]
+say = "Le câble qui faisait tourner le feu. Rompu net, usé jusqu'à l'âme. Ce n'est pas un homme qui s'est endormi, c'est l'acier."
+[[rooms.tour.actions]]
+label = "Monter"
+when = "lampe_allumee"
+go = "lanterne"
+[[rooms.tour.actions]]
+label = "Monter"
+when = "!lampe_allumee"
+say = "Trois marches, un tibia, un juron. Vous redescendez. Il vous faut une lumière."
+[[rooms.tour.actions]]
+label = "Sortir"
+go = "phare"
+
+[rooms.lanterne]
+title = "La lanterne"
+text = "Au sommet, la grande lentille de verre. Un vieil homme pâle, en vareuse, l'astique en grommelant. Vous voyez la lune au travers de lui."
+art = [
+  ["sky", "night", 49],
+  ["stars", 7],
+  ["line", "A", 0, 36, 79, 36],
+  ["line", "A", 0, 42, 79, 42],
+  ["line", "A", 10, 36, 10, 42], ["line", "A", 70, 36, 70, 42],
+  ["sprite", "eteinte", 4, 8, {scale = 2, when = "!cable_montre"}],
+  ["sprite", "lentille", 4, 8, {scale = 2, when = "cable_montre"}],
+  ["line", "Y", 30, 20, 79, 10, {when = "cable_montre"}],
+  ["sprite", "job", 50, 12, {scale = 2}],
+  ["rect", "o", 34, 38, 48, 49], ["rect", "W", 36, 36, 46, 38],
+]
+[[rooms.lanterne.texts]]
+when = "carnet_montre"
+text = "La lentille tourne, lente et dorée. Job a posé le carnet sur le registre ouvert. Il attend, la plume en l'air, l'encre qui manque."
+[[rooms.lanterne.texts]]
+when = "cable_montre"
+text = "La lentille tourne de nouveau, doucement. Job ne la quitte pas des yeux. « Le câble... et l'Étoile? Qui me dira? »"
+[[rooms.lanterne.actions]]
+label = "Parler à Job"
+when = "!job_parle"
+do = ["set job_parle"]
+say = "« Vous êtes de l'Administration? Mon rapport n'est pas fini. Cette nuit-là, je me suis endormi. Le feu s'est éteint. L'Étoile... »"
+[[rooms.lanterne.actions]]
+label = "Parler à Job"
+when = "job_parle !cable_montre"
+say = "« Chaque nuit j'allume, et chaque nuit elle ne tourne pas. Je dormais, voilà tout. Un gardien qui dort, c'est un bateau perdu. »"
+[[rooms.lanterne.actions]]
+label = "Parler à Job"
+when = "cable_montre !carnet_montre"
+say = "« Je n'ai pas dormi, soit. Mais l'Étoile-de-Mer s'est perdue quand même. J'ai sonné la cloche jusqu'au jour. Pour rien. »"
+[[rooms.lanterne.actions]]
+label = "Parler à Job"
+when = "carnet_montre"
+say = "« Il faut l'écrire, au registre. Mais mon encre a séché en 53. Un gardien n'écrit qu'au violet réglementaire, vous pensez bien. »"
+[[rooms.lanterne.actions]]
+label = "Lire le registre"
+when = "!carnet_montre"
+say = "« 12 février 1953. Brume. 22 h, feu allumé. 2 h, ... » La suite est blanche. Soixante-treize ans de blanc."
+[[rooms.lanterne.actions]]
+label = "Montrer le câble"
+when = "job_parle has:cable"
+do = ["take cable", "set cable_montre", "found"]
+say = "Job tourne le câble dans ses mains qui n'en sont plus. « Rompu... Alors je ne dormais pas. » Il raccroche le feu, qui se remet à tourner."
+[[rooms.lanterne.actions]]
+label = "Montrer le carnet"
+when = "cable_montre has:carnet"
+do = ["take carnet", "set carnet_montre", "found"]
+say = "« Entendu la cloche... Tous vivants. » Job s'assoit sur la marche. « Le petit Le Goff, et ses filles. Tous. » Il rit, ou il pleure."
+[[rooms.lanterne.actions]]
+label = "Montrer le carnet"
+when = "!cable_montre has:carnet job_parle"
+say = "Job ne regarde même pas. « Inutile. Je dormais, je vous dis. Prouvez-moi le contraire, et après on verra pour les bateaux. »"
+[[rooms.lanterne.actions]]
+label = "Signer le registre"
+when = "carnet_montre has:encrier"
+do = ["take encrier", "found", "end aube"]
+say = "Job trempe la plume, écrit, souffle sur l'encre. Il vous tend la main, et pour une fois vous la sentez: froide, ferme, merci."
+[[rooms.lanterne.actions]]
+label = "Descendre"
+go = "tour"
+
+[rooms.chapelle]
+title = "La chapelle"
+text = "Notre-Dame-des-Flots, granit et chaux. Au-dessus de l'autel pend un ex-voto: une maquette de bateau, voiles grises de poussière."
+art = [
+  ["room", "stone", "stone", 40],
+  ["window", 8, 8, 10, 16],
+  ["window", 62, 8, 10, 16],
+  ["line", "A", 40, 0, 40, 6],
+  ["sprite", "ship", 32, 6],
+  ["rect", "W", 26, 30, 54, 40], ["rect", "A", 26, 28, 54, 30],
+  ["sprite", "candle", 30, 20], ["sprite", "candle", 46, 20],
+  ["sprite", "croix", 37, 18],
+]
+[[rooms.chapelle.actions]]
+label = "Regarder l'ex-voto"
+say = "L'Étoile-de-Mer, en modèle réduit. Sur la coque, en lettres blanches: « Merci à la cloche de Ker-Avel. 13 février 1953. »"
+[[rooms.chapelle.actions]]
+label = "Allumer un cierge"
+say = "Il n'y a plus de cierges, seulement un écriteau: « Commande passée en 1987 ». La patience est une vertu insulaire."
+[[rooms.chapelle.actions]]
+label = "Cimetière"
+go = "cimetiere"
+[[rooms.chapelle.actions]]
+label = "Vers la lande"
+go = "lande"
+
+[rooms.cimetiere]
+title = "Le cimetière"
+text = "Derrière la chapelle, des croix de granit face à la mer. Deux tombes se tiennent compagnie: Job, et Annaïg, toute fraîche."
+art = [
+  ["sky", "dusk", 26],
+  ["sea", 26],
+  ["ground", "grass", 34],
+  ["sprite", "croix", 14, 20, {scale = 2}],
+  ["sprite", "tombe", 40, 28, {scale = 2}],
+  ["sprite", "tombe", 60, 30, {scale = 2}],
+  ["dot", "R", 62, 44], ["dot", "Y", 64, 44], ["dot", "R", 66, 43],
+]
+[[rooms.cimetiere.actions]]
+label = "Lire la tombe"
+say = "« Job Kerhervé, gardien de Ker-Avel de 1912 à 1953. La lumière d'abord. » Quelqu'un a gratté le lichen, récemment."
+[[rooms.cimetiere.actions]]
+label = "Tombe d'Annaïg"
+say = "« Annaïg Le Goff, 1931-2026. » Des bruyères, et un galet peint: « Tu lui diras merci. » C'est donc vous, le facteur."
+[[rooms.cimetiere.actions]]
+label = "Vers la chapelle"
+go = "chapelle"
+
+[rooms.crique]
+title = "La crique"
+text = "Une anse étroite entre deux bras de rochers. La mer est haute et bat les galets. Quelque chose de noir affleure, puis disparaît."
+art = [
+  ["sky", "night", 26],
+  ["moon", 60, 4],
+  ["sea", 26, {when = "!basse_mer"}],
+  ["sea", 26, {when = "basse_mer"}],
+  ["ground", "sand", 32, {when = "basse_mer"}],
+  ["poly", "A", [0, 49, 0, 18, 16, 26, 22, 49]],
+  ["poly", "A", [79, 49, 79, 16, 62, 24, 58, 49]],
+  ["line", "o", 32, 40, 34, 30, {when = "basse_mer"}],
+  ["line", "o", 38, 40, 39, 28, {when = "basse_mer"}],
+  ["line", "o", 44, 40, 44, 28, {when = "basse_mer"}],
+  ["line", "o", 50, 40, 49, 30, {when = "basse_mer"}],
+  ["line", "o", 32, 40, 50, 40, {when = "basse_mer"}],
+  ["dot", "o", 40, 32, {when = "!basse_mer"}], ["dot", "o", 44, 32, {when = "!basse_mer"}],
+]
+[[rooms.crique.texts]]
+when = "basse_mer"
+text = "Minuit. La mer s'est retirée loin, laissant à nu les côtes noires d'une épave, couchée sur le sable comme un grand chien."
+[[rooms.crique.actions]]
+label = "Attendre la marée"
+when = "!basse_mer maree_connue"
+do = ["set basse_mer"]
+say = "L'almanach avait raison. Minuit pile: la mer recule, recule, et rend la crique. Une épave apparaît."
+[[rooms.crique.actions]]
+label = "Attendre la marée"
+when = "!basse_mer !maree_connue"
+say = "Vous attendez. La mer aussi. Au bout d'une heure, vous convenez qu'il vous faudrait l'horaire des marées."
+[[rooms.crique.actions]]
+label = "Vers l'épave"
+when = "basse_mer"
+go = "epave"
+[[rooms.crique.actions]]
+label = "Vers la lande"
+go = "lande"
+
+[rooms.epave]
+title = "L'épave"
+text = "Les membrures de l'Étoile-de-Mer, noires de varech. Sous un bordage, coincée entre deux pierres, une boîte en fer."
+art = [
+  ["sky", "night", 22],
+  ["stars", 3],
+  ["sea", 22],
+  ["ground", "sand", 30],
+  ["poly", "o", [6, 44, 74, 44, 66, 36, 14, 36]],
+  ["line", "o", 16, 36, 10, 10], ["line", "o", 28, 36, 24, 6], ["line", "o", 40, 36, 40, 4],
+  ["line", "o", 52, 36, 56, 6], ["line", "o", 64, 36, 70, 10],
+  ["sprite", "boite", 34, 38, {when = "!boite_prise"}],
+  ["sprite", "crab", 60, 40, {tint = {R = "F"}}],
+]
+[[rooms.epave.texts]]
+when = "boite_prise"
+text = "Les membrures de l'Étoile-de-Mer, noires de varech. Un crabe vous surveille. La mer revient déjà, sans se presser."
+[[rooms.epave.actions]]
+label = "Prendre la boîte"
+when = "!boite_prise"
+do = ["set boite_prise", "give boite"]
+say = "Une boîte en fer, rouillée comme un vieux souvenir. Gravé dessus: « Y. Le Goff, patron ». Le couvercle ne veut rien savoir."
+[[rooms.epave.actions]]
+label = "Toucher la coque"
+say = "Le bois est froid et doux. Soixante-treize ans de marées, et il tient encore debout. Il y a de l'entêtement, sur cette île."
+[[rooms.epave.actions]]
+label = "Vers la crique"
+go = "crique"
+
+[rooms.aube]
+title = "Le petit jour"
+final = true
+text = "« 2 h, câble rompu. Cloche sonnée jusqu'au jour. Tous rentrés. Rien à signaler. » Job signe. Au petit jour, il n'y a plus que vous, et le phare."
+art = [
+  ["sky", "dawn", 30],
+  ["sun", 64, 24],
+  ["sea", 30],
+  ["ground", "rock", 40],
+  ["sprite", "phare", 20, 0, {scale = 2}],
+  ["line", "Y", 30, 6, 0, 0], ["line", "Y", 30, 6, 79, 2],
+  ["sprite", "job", 48, 6, {tint = {I = "W", B = "I"}}],
+  ["dot", "W", 56, 12], ["dot", "W", 60, 10], ["dot", "W", 70, 14],
+]

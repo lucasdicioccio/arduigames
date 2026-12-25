@@ -1,0 +1,681 @@
+# Le concert de Lulu : une aventure dans la jungle pour enfants (français).
+# Le vent de la nuit a abîmé la guitare de Lulu la paresseuse. Ce soir, c'est
+# le grand concert de la jungle : il faut retrouver trois morceaux, chacun
+# contre un petit service rendu à un animal. Plume, le perroquet bleu, aide.
+
+[meta]
+title = "Le concert de Lulu"
+lang = "fr"
+audience = "kids"
+start = "arbre"
+cover = "arbre"
+intro = "Ce soir, c'est le grand concert de la jungle ! Mais le vent de la nuit a abîmé la guitare de Lulu la paresseuse. Aide-la !"
+counter = { label = "Morceaux", total = 3, left = "Il en manque encore {n}.", done = "Tu as tous les morceaux !" }
+walkthrough = [
+  "Parler à Lulu", "Fouiller le panier", "Descendre",
+  "Les fougères", "Ouvrir la lanterne", "La grotte",
+  "Montrer la lumière", "Demander un fil", "Sortir", "Retour au sentier",
+  "La rivière", "Parler à la tortue", "Vers la cascade",
+  "Voir ce qui brille", "Redescendre", "Voici tes lunettes", "Retour au sentier",
+  "La bananeraie", "Donner la noix", "Retour au sentier",
+  "Le grand fromager", "Écouter Zaza", "Un piano", "Tendre le pot", "Redescendre",
+  "La rivière", "Monter sur Tortue", "Donner le miel", "Retour sur Tortue", "Retour au sentier",
+  "Chez Lulu", "Réparer la guitare", "Descendre", "La clairière", "Jouer !",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+sloth = [
+  ".KK......KK.",
+  ".OO......OO.",
+  "..OO....OO..",
+  "..OOOOOOOO..",
+  ".OOPPPPPPOO.",
+  ".OPoKPPKoPO.",
+  ".OPPPKKPPPO.",
+  ".OOPPPPPPOO.",
+  "..OOOOOOOO..",
+  ".OOOOOOOOOO.",
+  ".OOOOOOOOOO.",
+  "..OOOOOOOO..",
+  "..OO....OO..",
+  "..KK....KK..",
+]
+turtle = [
+  "...GgGgG....",
+  "..GgGgGgG...",
+  ".GgGgGgGgGPP",
+  ".gggggggggPK",
+  "..PP...PP.PP",
+]
+turtle_specs = [
+  "...GgGgG....",
+  "..GgGgGgG...",
+  ".GgGgGgGgKKK",
+  ".gggggggggPK",
+  "..PP...PP.PP",
+]
+frog = [
+  "..WW..WW..",
+  ".GKWGGWKG.",
+  ".GGGGGGGG.",
+  "GGGKKKKGGG",
+  ".GGGGGGGG.",
+  "GG.GGGG.GG",
+  "G........G",
+]
+spider = [
+  "K..K.K..K",
+  ".K.KKK.K.",
+  "..KKKKK..",
+  "KKKWKWKKK",
+  "..KKKKK..",
+  ".K.K.K.K.",
+  "K..K.K..K",
+]
+bee = [
+  "..WW...",
+  ".YKYKY.",
+  "YYKYKYK",
+  ".YKYKY.",
+]
+guitar = [
+  "..oo...",
+  "..oo...",
+  "...O...",
+  "...O...",
+  "...O...",
+  "...O...",
+  "..FFF..",
+  ".FFFFF.",
+  ".FFKFF.",
+  ".FFFFF.",
+  "FFFFFFF",
+  ".FFFFF.",
+  "..FFF..",
+]
+coconut = [
+  ".oooo.",
+  "oooooo",
+  "oKooKo",
+  "oooooo",
+  ".oooo.",
+]
+banana = ["Y..", "YY.", ".YY"]
+
+# ---------------------------------------------------------------- icons
+[icons]
+lanterne = [
+  "....AAAA....",
+  ".....AA.....",
+  "...KKKKKK...",
+  "...KAAAAK...",
+  "...KANAAK...",
+  "...KAAAAK...",
+  "...KAAAAK...",
+  "...KKKKKK...",
+  "....KKKK....",
+  "............",
+]
+pot = [
+  "............",
+  "..FFFFFFFF..",
+  "...FFFFFF...",
+  "..FFFFFFFF..",
+  ".FFFFFFFFFF.",
+  ".FFFFFFFFFF.",
+  ".FFFFFFFFFF.",
+  "..FFFFFFFF..",
+  "...FFFFFF...",
+  "............",
+]
+miel = [
+  "............",
+  "..FYYYYYYF..",
+  "...FFYFFF...",
+  "..FFFFFFFF..",
+  ".FFFFFFFFFF.",
+  ".FFFYYYYFFF.",
+  ".FFFFFFFFFF.",
+  "..FFFFFFFF..",
+  "...FFFFFF...",
+  "............",
+]
+lunettes = [
+  "............",
+  "............",
+  "............",
+  "KKKKK..KKKKK",
+  "KIIIKKKKIIIK",
+  "KIIIK..KIIIK",
+  "KKKKK..KKKKK",
+  "............",
+  "............",
+  "............",
+]
+coco = [
+  "............",
+  "....oooo....",
+  "..oooooooo..",
+  ".ooOooooOoo.",
+  ".oooooooooo.",
+  ".oooKooKooo.",
+  ".ooooKKoooo.",
+  "..oooooooo..",
+  "....oooo....",
+  "............",
+]
+corde = [
+  "............",
+  "..........WI",
+  ".........WI.",
+  "........WI..",
+  ".......WI...",
+  "......WI....",
+  ".....WI.....",
+  "...WWI......",
+  ".WWI........",
+  "............",
+]
+cheville = [
+  "............",
+  "..oooo......",
+  ".oOOOOo.....",
+  ".oOYOOo.....",
+  ".oOOOOo.....",
+  "..ooooOOOOO.",
+  "......OOOOO.",
+  "............",
+  "............",
+  "............",
+]
+mediator = [
+  "............",
+  "..WWWWWWWW..",
+  "..WIIIIIIW..",
+  "...WIIIIW...",
+  "...WIIIIW...",
+  "....WIIW....",
+  "....WIIW....",
+  ".....WW.....",
+  "............",
+  "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.lanterne]
+icon = "lanterne"
+text = "Une petite lanterne, toute vide et toute noire. Il faudrait quelque chose de lumineux dedans."
+
+[items.lanterne_allumee]
+icon = "lantern"
+text = "Ta lanterne, pleine de lucioles ! Elle brille comme une étoile."
+
+[items.pot]
+icon = "pot"
+text = "Un petit pot en terre, vide. Parfait pour le miel !"
+
+[items.miel]
+icon = "miel"
+text = "Un pot de miel doré, offert par les abeilles. Très bon pour la gorge !"
+
+[items.lunettes]
+icon = "lunettes"
+text = "Des lunettes rondes, toutes mouillées. À qui sont-elles ?"
+
+[items.coco]
+icon = "coco"
+text = "Une noix de coco avec deux yeux dessinés dessus. C'est un ballon !"
+
+[items.corde]
+icon = "corde"
+text = "Un fil d'araignée solide et brillant. Une corde neuve pour la guitare !"
+
+[items.cheville]
+icon = "cheville"
+text = "Une cheville en bois. Elle sert à tendre les cordes de la guitare."
+
+[items.mediator]
+icon = "mediator"
+text = "Un médiator en nacre, tout lisse. On gratte la guitare avec !"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!basket"
+text = "Plume : « Lulu a un panier plein de choses utiles. Regarde dedans ! »"
+[[hints]]
+when = "has:lanterne"
+text = "Plume : « Une lanterne vide ne sert à rien. Les lucioles vivent dans les fougères... »"
+[[hints]]
+when = "has:lanterne_allumee"
+text = "Plume : « Ta lanterne brille ! Va vite dans la grotte, derrière les fougères. »"
+[[hints]]
+when = "has:lunettes"
+text = "Plume : « Des lunettes ? Mamie Tortue, à la rivière, n'y voit rien sans elles ! »"
+[[hints]]
+when = "has:coco"
+text = "Plume : « Bobo le singe a perdu son ballon. Il est à la bananeraie. »"
+[[hints]]
+when = "has:miel"
+text = "Plume : « Porte le miel à Rainette ! Mamie Tortue peut t'emmener à la mare. »"
+[[hints]]
+when = "spider_lit !got_corde"
+text = "Plume : « L'araignée n'a plus peur. Demande-lui un fil ! »"
+[[hints]]
+when = "!got_corde"
+text = "Plume : « Il faut une corde. L'araignée de la grotte tisse les plus beaux fils ! »"
+[[hints]]
+when = "!got_cheville !tortue_ok"
+text = "Plume : « Bobo le singe a la cheville. Mais il est triste... Va voir à la bananeraie. »"
+[[hints]]
+when = "!got_mediator !bees_ok"
+text = "Plume : « Rainette a mal à la gorge. Les abeilles du grand fromager ont du miel ! »"
+[[hints]]
+when = "!got_mediator"
+text = "Plume : « Les abeilles t'aiment bien. Tends-leur ton pot vide ! »"
+[[hints]]
+when = "!guitar_fixed"
+text = "Plume : « Tu as les trois morceaux ! Retourne vite chez Lulu. »"
+[[hints]]
+text = "Plume : « La guitare est réparée ! Tout le monde t'attend à la clairière ! »"
+
+# ---------------------------------------------------------------- rooms
+[rooms.arbre]
+title = "Chez Lulu"
+text = "Lulu la paresseuse est accrochée à sa branche. Sa guitare n'a plus de corde, plus de cheville, plus de médiator !"
+art = [
+  ["sky", "day", 34],
+  ["ground", "grass", 42],
+  ["rect", "o", 52, 4, 59, 49],
+  ["ellipse", "g", 36, -10, 79, 14],
+  ["ellipse", "G", 44, -8, 79, 10],
+  ["rect", "o", 14, 12, 56, 14],
+  ["sprite", "sloth", 14, 11, {scale = 2, when = "!guitar_fixed"}],
+  ["sprite", "guitar", 42, 30, {when = "!guitar_fixed"}],
+  ["sprite", "parrot", 64, 30, {tint = {R = "B", B = "S"}}],
+  ["rect", "O", 4, 42, 14, 48],
+  ["line", "o", 4, 44, 14, 44],
+  ["box", "o", 4, 42, 14, 48],
+]
+[[rooms.arbre.texts]]
+when = "guitar_fixed"
+text = "La branche de Lulu est vide : Lulu est sur ton dos, sa guitare toute neuve dans les bras. Vite, à la clairière !"
+[[rooms.arbre.texts]]
+when = "count>=3"
+text = "Lulu ouvre de grands yeux : « Tu as tout trouvé ? La corde, la cheville et le médiator ? »"
+[[rooms.arbre.actions]]
+label = "Parler à Lulu"
+when = "!guitar_fixed"
+say = "Lulu bâille : « Le vent a tout emporté... et moi, je suis si lente ! Tu m'aides ? Plume connaît bien la jungle. »"
+[[rooms.arbre.actions]]
+label = "Fouiller le panier"
+when = "!basket"
+do = ["set basket", "give lanterne", "give pot"]
+say = "Dans le panier de Lulu : une lanterne vide et un petit pot en terre. Tu les prends."
+[[rooms.arbre.actions]]
+label = "Réparer la guitare"
+when = "count>=3 !guitar_fixed"
+do = ["take corde", "take cheville", "take mediator", "set guitar_fixed"]
+say = "Hop, la cheville ! Hop, la corde ! Lulu gratte avec le médiator : « Ding ! » Elle grimpe sur ton dos."
+[[rooms.arbre.actions]]
+label = "Appeler Plume"
+do = ["hint"]
+[[rooms.arbre.actions]]
+label = "Descendre"
+go = "sentier"
+
+[rooms.sentier]
+title = "Le sentier"
+text = "Un petit chemin au milieu des grandes feuilles. Un panneau montre toutes les directions."
+art = [
+  ["fill", "g"],
+  ["ellipse", "G", -10, -6, 30, 16],
+  ["ellipse", "G", 50, -8, 90, 14],
+  ["ground", "dirt", 36],
+  ["tree", "palm", 8, 36, 22],
+  ["tree", "palm", 70, 36, 24],
+  ["tree", "fern", 22, 40, 10],
+  ["tree", "fern", 60, 42, 10],
+  ["sprite", "sign", 36, 26, {scale = 2}],
+  ["sprite", "parrot", 56, 16, {tint = {R = "B", B = "S"}}],
+]
+[[rooms.sentier.actions]]
+label = "Appeler Plume"
+do = ["hint"]
+[[rooms.sentier.actions]]
+label = "Chez Lulu"
+go = "arbre"
+[[rooms.sentier.actions]]
+label = "Les fougères"
+go = "fougeres"
+[[rooms.sentier.actions]]
+label = "La bananeraie"
+go = "bananeraie"
+[[rooms.sentier.actions]]
+label = "La rivière"
+go = "riviere"
+[[rooms.sentier.actions]]
+label = "Le grand fromager"
+go = "fromager"
+[[rooms.sentier.actions]]
+label = "La clairière"
+go = "clairiere"
+
+[rooms.fougeres]
+title = "Les fougères"
+text = "Il fait sombre sous les fougères. Des centaines de lucioles clignotent. Au fond, l'entrée d'une grotte."
+art = [
+  ["fill", "N"],
+  ["ground", "grass", 40],
+  ["cave", 54, 18, 24, 24],
+  ["tree", "fern", 8, 46, 22],
+  ["tree", "fern", 24, 48, 18],
+  ["tree", "fern", 44, 46, 20],
+  ["tree", "fern", 74, 48, 14],
+  ["dot", "Y", 10, 8, {when = "!lucioles"}], ["dot", "Y", 20, 14, {when = "!lucioles"}],
+  ["dot", "Y", 32, 6, {when = "!lucioles"}], ["dot", "Y", 40, 18, {when = "!lucioles"}],
+  ["dot", "Y", 48, 10, {when = "!lucioles"}], ["dot", "Y", 16, 24, {when = "!lucioles"}],
+  ["dot", "Y", 28, 20, {when = "!lucioles"}], ["dot", "Y", 60, 6, {when = "!lucioles"}],
+  ["dot", "Y", 70, 12, {when = "!lucioles"}], ["dot", "Y", 36, 28, {when = "!lucioles"}],
+  ["dot", "Y", 6, 30, {when = "lucioles"}], ["dot", "Y", 46, 4, {when = "lucioles"}],
+]
+[[rooms.fougeres.texts]]
+when = "lucioles"
+text = "Il fait sombre sous les fougères. Au fond, l'entrée d'une grotte toute noire."
+[[rooms.fougeres.actions]]
+label = "Voir les lucioles"
+when = "!lucioles"
+say = "Les lucioles chuchotent : « On veut voir le concert, mais on ne connaît pas le chemin ! »"
+[[rooms.fougeres.actions]]
+label = "Ouvrir la lanterne"
+when = "has:lanterne !lucioles"
+do = ["set lucioles", "take lanterne", "give lanterne_allumee"]
+say = "« Une maison qui va au concert ? Super ! » Les lucioles entrent dans ta lanterne. Elle brille !"
+[[rooms.fougeres.actions]]
+label = "La grotte"
+go = "grotte"
+[[rooms.fougeres.actions]]
+label = "Appeler Plume"
+do = ["hint"]
+[[rooms.fougeres.actions]]
+label = "Retour au sentier"
+go = "sentier"
+
+[rooms.grotte]
+title = "La grotte"
+text = "Il fait tout noir. Une petite voix tremble : « Qui est là ? J'ai peur du noir... »"
+art = [
+  ["fill", "K"],
+  ["ellipse", "N", -10, -10, 90, 64, {when = "spider_lit"}],
+  ["web", 0, 0, {when = "spider_lit"}],
+  ["web", 64, 0, {when = "spider_lit"}],
+  ["poly", "A", [0, 49, 8, 30, 18, 49], {when = "spider_lit"}],
+  ["poly", "A", [62, 49, 72, 32, 80, 49], {when = "spider_lit"}],
+  ["line", "W", 40, 0, 40, 14, {when = "spider_lit"}],
+  ["sprite", "spider", 32, 14, {scale = 2, when = "spider_lit"}],
+  ["sprite", "lantern", 20, 36, {when = "spider_lit"}],
+  ["dot", "W", 37, 21, {when = "!spider_lit"}],
+  ["dot", "W", 43, 21, {when = "!spider_lit"}],
+]
+[[rooms.grotte.texts]]
+when = "spider_lit"
+text = "Ta lanterne éclaire toute la grotte. Fifi l'araignée danse sur sa toile, toute contente."
+[[rooms.grotte.actions]]
+label = "Montrer la lumière"
+when = "has:lanterne_allumee !spider_lit"
+do = ["set spider_lit", "take lanterne_allumee"]
+say = "La grotte s'illumine ! « Oh, que c'est joli ! » dit Fifi l'araignée. Tu lui laisses la lanterne."
+[[rooms.grotte.actions]]
+label = "Avancer à tâtons"
+when = "!spider_lit"
+say = "Il fait trop noir, tu n'y vois rien ! « Si seulement il y avait un peu de lumière... » dit la voix."
+[[rooms.grotte.actions]]
+label = "Demander un fil"
+when = "spider_lit !got_corde"
+do = ["set got_corde", "give corde", "found"]
+say = "« Une corde de guitare ? Facile ! » Fifi tisse un long fil brillant et te le donne."
+[[rooms.grotte.actions]]
+label = "Sortir"
+go = "fougeres"
+
+[rooms.bananeraie]
+title = "La bananeraie"
+text = "Bobo le singe pleure sous un bananier : « Mon ballon est tombé dans la rivière ! »"
+art = [
+  ["sky", "day", 30],
+  ["ground", "grass", 38],
+  ["tree", "palm", 10, 40, 28],
+  ["tree", "palm", 66, 40, 30],
+  ["sprite", "banana", 10, 14], ["sprite", "banana", 14, 15],
+  ["sprite", "banana", 66, 12], ["sprite", "banana", 70, 13],
+  ["sprite", "monkey", 30, 20, {scale = 2}],
+  ["sprite", "coconut", 52, 36, {when = "bobo_ok"}],
+  ["sprite", "cheville", 50, 38, {when = "!bobo_ok"}],
+]
+[[rooms.bananeraie.texts]]
+when = "bobo_ok"
+text = "Bobo jongle avec son ballon de coco. « Je chanterai au concert ce soir ! Hou hou ! »"
+[[rooms.bananeraie.actions]]
+label = "Parler à Bobo"
+when = "!bobo_ok"
+say = "« J'ai trouvé une cheville en bois, mais je préfère mon ballon ! Une noix de coco avec des yeux. »"
+[[rooms.bananeraie.actions]]
+label = "Donner la noix"
+when = "has:coco !bobo_ok"
+do = ["set bobo_ok", "take coco", "set got_cheville", "give cheville", "found"]
+say = "« Mon ballon ! » Bobo fait trois culbutes. « Tiens, la cheville, c'est pour toi ! »"
+[[rooms.bananeraie.actions]]
+label = "Manger une banane"
+say = "Miam ! Une banane bien sucrée. Bobo rigole."
+[[rooms.bananeraie.actions]]
+label = "Retour au sentier"
+go = "sentier"
+
+[rooms.riviere]
+title = "La rivière"
+text = "Une large rivière. Sur la rive, Mamie Tortue tient une noix de coco et plisse les yeux."
+art = [
+  ["sky", "day", 18],
+  ["tree", "palm", 70, 22, 14],
+  ["ground", "grass", 18],
+  ["sea", 30],
+  ["line", "I", 4, 36, 14, 36], ["line", "I", 40, 42, 52, 42], ["line", "I", 60, 34, 70, 34],
+  ["sprite", "turtle", 12, 18, {scale = 2, when = "!tortue_ok"}],
+  ["sprite", "turtle_specs", 12, 18, {scale = 2, when = "tortue_ok"}],
+  ["sprite", "coconut", 40, 22, {when = "!tortue_ok"}],
+]
+[[rooms.riviere.texts]]
+when = "tortue_ok"
+text = "Mamie Tortue, ses lunettes sur le nez, attend au bord de l'eau. « On traverse ? »"
+[[rooms.riviere.actions]]
+label = "Parler à la tortue"
+when = "!tortue_ok"
+say = "« Qu'est-ce que c'est que ce caillou poilu ? Je n'y vois rien ! J'ai perdu mes lunettes à la cascade... »"
+[[rooms.riviere.actions]]
+label = "Voici tes lunettes"
+when = "has:lunettes !tortue_ok"
+do = ["set tortue_ok", "take lunettes", "give coco"]
+say = "« Je vois tout ! Une noix de coco avec des yeux ! Prends-la. Et monte sur mon dos quand tu veux. »"
+[[rooms.riviere.actions]]
+label = "Nager"
+when = "!tortue_ok"
+say = "Brr, l'eau est profonde et le courant est fort. Il te faudrait un bon nageur..."
+[[rooms.riviere.actions]]
+label = "Monter sur Tortue"
+when = "tortue_ok"
+go = "mare"
+say = "Plouf, plouf ! Mamie Tortue nage doucement jusqu'à l'autre rive."
+[[rooms.riviere.actions]]
+label = "Vers la cascade"
+go = "cascade"
+[[rooms.riviere.actions]]
+label = "Appeler Plume"
+do = ["hint"]
+[[rooms.riviere.actions]]
+label = "Retour au sentier"
+go = "sentier"
+
+[rooms.cascade]
+title = "La cascade"
+text = "L'eau tombe des rochers en faisant « splash ». Quelque chose brille sur une pierre plate."
+art = [
+  ["sky", "day", 12],
+  ["rect", "A", 0, 4, 28, 40],
+  ["rect", "A", 52, 4, 79, 40],
+  ["rect", "K", 0, 4, 2, 40],
+  ["rect", "S", 29, 4, 51, 40],
+  ["line", "W", 33, 4, 33, 40], ["line", "W", 40, 4, 40, 40], ["line", "W", 47, 4, 47, 40],
+  ["tree", "fern", 12, 4, 8],
+  ["tree", "fern", 66, 4, 8],
+  ["sea", 40],
+  ["ellipse", "W", 26, 37, 54, 44],
+  ["rect", "A", 58, 36, 74, 40],
+  ["sprite", "lunettes", 60, 33, {when = "!got_lunettes"}],
+]
+[[rooms.cascade.texts]]
+when = "got_lunettes"
+text = "L'eau tombe des rochers en faisant « splash ». De petits arcs-en-ciel dansent dans les gouttes."
+[[rooms.cascade.actions]]
+label = "Voir ce qui brille"
+when = "!got_lunettes"
+do = ["set got_lunettes", "give lunettes"]
+say = "Des lunettes rondes, toutes mouillées ! Tu les essuies et tu les ranges."
+[[rooms.cascade.actions]]
+label = "Boire un peu d'eau"
+say = "Glou glou ! L'eau est fraîche. Une goutte te chatouille le nez."
+[[rooms.cascade.actions]]
+label = "Redescendre"
+go = "riviere"
+
+[rooms.mare]
+title = "La mare"
+text = "Une mare pleine de nénuphars. Rainette la grenouille essaie de chanter : « Croa... kof kof ! »"
+art = [
+  ["sky", "day", 14],
+  ["ground", "grass", 14],
+  ["ellipse", "B", 2, 22, 78, 50],
+  ["ellipse", "G", 10, 30, 22, 36], ["ellipse", "G", 56, 40, 70, 46],
+  ["ellipse", "g", 46, 26, 58, 32],
+  ["dot", "R", 62, 42], ["dot", "W", 16, 32],
+  ["ellipse", "G", 22, 34, 48, 44],
+  ["sprite", "frog", 25, 26, {scale = 2}],
+  ["sprite", "mediator", 50, 27, {when = "!got_mediator"}],
+  ["tree", "fern", 6, 22, 10],
+  ["tree", "fern", 74, 22, 10],
+]
+[[rooms.mare.texts]]
+when = "got_mediator"
+text = "Rainette chante à tue-tête sur son nénuphar : « Croa-croa-croa ! » Quelle belle voix !"
+[[rooms.mare.actions]]
+label = "Parler à Rainette"
+when = "!got_mediator"
+say = "« Kof ! J'ai trouvé un médiator dans l'eau. Mais ma voix... kof ! Il me faudrait du miel. »"
+[[rooms.mare.actions]]
+label = "Donner le miel"
+when = "has:miel !got_mediator"
+do = ["take miel", "set got_mediator", "give mediator", "found"]
+say = "Glup ! « Croaaa ! Ma voix est revenue ! » Rainette te donne le médiator."
+[[rooms.mare.actions]]
+label = "Retour sur Tortue"
+go = "riviere"
+
+[rooms.fromager]
+title = "En haut du fromager"
+text = "Tout en haut du grand arbre, une ruche dorée bourdonne. Zaza, la reine des abeilles, te regarde."
+art = [
+  ["sky", "day", 49],
+  ["clouds", 3],
+  ["rect", "o", 0, 38, 79, 42],
+  ["rect", "o", 60, 0, 66, 49],
+  ["ellipse", "G", 0, 40, 20, 49],
+  ["ellipse", "G", 66, 30, 79, 46],
+  ["line", "o", 44, 38, 44, 32],
+  ["ellipse", "Y", 34, 12, 54, 32],
+  ["line", "O", 36, 18, 52, 18], ["line", "O", 35, 23, 53, 23], ["line", "O", 36, 28, 52, 28],
+  ["dot", "K", 44, 26],
+  ["sprite", "bee", 18, 12, {scale = 2}],
+  ["sprite", "bee", 6, 28],
+  ["sprite", "bee", 24, 30],
+]
+[[rooms.fromager.texts]]
+when = "riddle_open"
+text = "Zaza : « J'ai des touches blanches et des touches noires, mais je ne suis pas un zèbre. Qui suis-je ? »"
+[[rooms.fromager.texts]]
+when = "bees_ok"
+text = "Les abeilles bourdonnent gaiement autour de leur ruche. « Bzz ! Reviens quand tu veux ! »"
+[[rooms.fromager.actions]]
+label = "Écouter Zaza"
+when = "!bees_ok !riddle_open"
+do = ["set riddle_open"]
+say = "« Bzz ! Notre miel, c'est pour qui trouve ma devinette. J'ai des touches blanches et noires... Qui suis-je ? »"
+[[rooms.fromager.actions]]
+label = "Un zèbre"
+when = "riddle_open"
+say = "« Bzz ! Non, j'ai dit que je n'étais pas un zèbre ! Je fais de la musique... Essaie encore ! »"
+[[rooms.fromager.actions]]
+label = "Un piano"
+when = "riddle_open"
+do = ["clear riddle_open", "set bees_ok"]
+say = "« Bzz-bravo ! Un piano ! » Toutes les abeilles font une petite danse."
+[[rooms.fromager.actions]]
+label = "Une banane"
+when = "riddle_open"
+say = "Zaza rit : « Bzz ! Une banane n'a pas de touches ! Essaie encore ! »"
+[[rooms.fromager.actions]]
+label = "Tendre le pot"
+when = "bees_ok has:pot"
+do = ["take pot", "give miel"]
+say = "Les abeilles remplissent ton pot de miel doré. « Bzz ! Pour la gorge, c'est le meilleur ! »"
+[[rooms.fromager.actions]]
+label = "Redescendre"
+when = "!riddle_open"
+go = "sentier"
+
+[rooms.clairiere]
+title = "La clairière"
+text = "Les toucans installent une scène en bambou. « Le concert commence bientôt ! Où est Lulu ? »"
+art = [
+  ["sky", "dusk", 30],
+  ["ground", "grass", 34],
+  ["tree", "palm", 6, 34, 20],
+  ["tree", "palm", 72, 34, 22],
+  ["rect", "O", 20, 30, 60, 38],
+  ["line", "o", 20, 30, 60, 30],
+  ["rect", "o", 22, 38, 24, 44], ["rect", "o", 56, 38, 58, 44],
+  ["sprite", "parrot", 8, 38, {tint = {R = "K", Y = "F", B = "K"}}],
+  ["sprite", "parrot", 66, 38, {tint = {R = "K", Y = "F", B = "K"}, flip = true}],
+  ["sprite", "sloth", 28, 2, {scale = 2, when = "guitar_fixed"}],
+  ["sprite", "guitar", 50, 16, {when = "guitar_fixed"}],
+]
+[[rooms.clairiere.texts]]
+when = "guitar_fixed"
+text = "Lulu descend de ton dos et monte sur la scène. Tous les animaux arrivent. Prête ?"
+[[rooms.clairiere.actions]]
+label = "Jouer !"
+when = "guitar_fixed"
+do = ["end fin"]
+[[rooms.clairiere.actions]]
+label = "Aider les toucans"
+when = "!guitar_fixed"
+say = "Tu portes un bambou. « Merci ! Mais sans la guitare de Lulu, pas de concert... »"
+[[rooms.clairiere.actions]]
+label = "Retour au sentier"
+go = "sentier"
+
+[rooms.fin]
+title = "Le grand concert"
+final = true
+text = "Ding ding ! Lulu joue, Rainette chante, Bobo danse et les lucioles brillent. Toute la jungle applaudit ! Fin."
+art = [
+  ["sky", "night", 49],
+  ["moon", 66, 4],
+  ["ground", "grass", 40],
+  ["rect", "O", 14, 34, 66, 40],
+  ["sprite", "sloth", 28, 6, {scale = 2}],
+  ["sprite", "guitar", 46, 20],
+  ["sprite", "frog", 16, 27],
+  ["sprite", "monkey", 56, 24],
+  ["sprite", "parrot", 4, 30, {tint = {R = "B", B = "S"}}],
+  ["dot", "Y", 10, 8], ["dot", "Y", 24, 4], ["dot", "Y", 54, 10], ["dot", "Y", 40, 6],
+  ["dot", "Y", 6, 20], ["dot", "Y", 74, 22],
+]

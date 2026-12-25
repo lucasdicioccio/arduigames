@@ -1,0 +1,726 @@
+# The Cartographer's Mutiny: a medium-long pirate whodunnit for grown-ups (English).
+# The captain's treasure map was stolen in the night. The only copy left is in
+# your head, and the crew of the Prudent Gannet have noticed. Check alibis,
+# find the liar, follow him ashore, and swap the map for a better one.
+
+[meta]
+title = "Cartographer's Mutiny"
+lang = "en"
+audience = "adults"
+start = "deck"
+cover = "deck"
+intro = "You are Ambrose Penhallow, cartographer of the brig Prudent Gannet. The captain's treasure map was stolen last night. The only copy is in your head. The crew have noticed."
+counter = { label = "Proof", total = 3, left = "Proof enough to hang a hat on. {n} more needed.", done = "That's all the proof you need." }
+walkthrough = [
+  "Talk to Varga", "Captain's cabin", "Talk to captain", "Take the cocoa cup", "Back on deck",
+  "Galley", "Show Brine the cup", "Ask for sugar", "Borrow a lantern", "Back on deck",
+  "Sick bay", "Ask about 3 bells", "Back on deck",
+  "Climb the rigging", "Offer the sugar", "Use the spyglass", "Take the Reverend", "Climb down",
+  "Fo'c'sle", "Return the teeth", "Ask of toothache", "Ask for the dinghy", "Back on deck",
+  "Captain's cabin", "Report on Pike", "Back on deck",
+  "The hold", "Open sea chest", "Back on deck",
+  "Row ashore", "Fogg's charts", "Study his chart", "It's mirrored", "Draw a decoy", "Seal the decoy", "Back to quay",
+  "Quarrelsome Oyster", "Let the parrot go", "Back to quay",
+  "Row back", "Call the crew", "Accuse Pike",
+]
+
+# ---------------------------------------------------------------- sprites
+[sprites]
+captain = [
+  "...KKKK...", ".KKKKKKKK.", "KYKKKKKKYK", "..PPPPPP..", "..PKPPKP..", "..PPPPPP..",
+  "...PRRP...", "..rrrrrr..", ".rrrYrrrr.", ".rrrrrrrr.", ".PrrYrrrP.", "..rrrrrr..",
+  "..KK..KK..", "..KK..KK..",
+]
+varga = [
+  "...BBBB...", "..BBBBBB..", ".oBBBBBBo.", ".oPPPPPPo.", ".oPKPPKPo.", ".oPPPPPPo.",
+  "...PPPP...", "..gggggg..", ".gggggggg.", ".PRRRRRRP.", ".PggggggP.", "..AAAAAA..",
+  "..AA..AA..", "..KK..KK..",
+]
+brine = [
+  "...WWWW...", "..WWWWWW..", "..WWWWWW..", "..PPPPPP..", "..PKPPKP..", ".PPPPPPPP.",
+  "..PPRRPP..", ".FFWWWWFF.", "FFFWWWWFFF", "PFFWWWWFFP", ".FFWWWWFF.", ".FFFFFFFF.",
+  "..oo..oo..", "..KK..KK..",
+]
+harrow = [
+  "..........", "...PPPP...", "..PPPPPP..", "..PKPPKP..", "..PPPPPP..", "..oooooo..",
+  "...oooo...", ".BWBWBWBW.", "BWBWBWBWBW", "PWBWBWBWBP", ".WBWBWBWB.", "..AAAAAA..",
+  "..AA..AA..", "..KK..KK..",
+]
+harrow_gummy = [
+  "..........", "...PPPP...", "..PPPPPP..", "..PKPPKP..", "..PPPPPP..", "..ooKKoo..",
+  "...oooo...", ".BWBWBWBW.", "BWBWBWBWBW", "PWBWBWBWBP", ".WBWBWBWB.", "..AAAAAA..",
+  "..AA..AA..", "..KK..KK..",
+]
+pike = [
+  "...KKKK...", "...KKKK...", "..KKKKKK..", "..PPPPPP..", "..IKIIKI..", "..PPPPPP..",
+  "...PPPP...", "..NNWWNN..", ".NNNWWNNN.", ".NNNNNNNN.", ".PNNNNNNP.", "..NNNNNN..",
+  "..NN..NN..", "..KK..KK..",
+]
+sallow = [
+  "..AAAAAA..", ".AAAAAAAA.", ".APPPPPPA.", ".APKPPKPA.", ".APPPPPPA.", "...PPPP...",
+  "..oooooo..", ".oooYYooo.", ".oooooooo.", ".PooooooP.", "..oooooo..", "..BB..BB..",
+  "..BB..BB..", "..KK..KK..",
+]
+quist = [
+  "......RR..", "...NNNRR..", "..NNNNNNR.", "NNNNNNNNNN", "..PPPPPP..", "..PKPPKP..",
+  "..PPPPPP..", "..WWWWWW..", ".NNNWWNNN.", ".NYNNNNYN.", ".PNNNNNNP.", "..NNNNNN..",
+  "..KK..KK..", "..KK..KK..",
+]
+fogg = [
+  "..........", ".W.PPPP.W.", ".WPPPPPPW.", ".WIKIIKIW.", "..PPPPPP..", "..PWWWWP..",
+  "...WWWW...", "..OOOOOO..", ".OOOOOOOO.", ".OOOOOOOO.", ".POOOOOOP.", "..OOOOOO..",
+  "..AA..AA..", "..KK..KK..",
+]
+quince = [
+  "....oo....", "...oooo...", "..oooooo..", "..oPPPPo..", "..PKPPKP..", "..PPPPPP..",
+  "...PPPP...", "..GGGGGG..", ".GGWWWWGG.", ".GGWWWWGG.", ".PGWWWWGP.", ".GGWWWWGG.",
+  "GGGGGGGGGG", "..KK..KK..",
+]
+phial = [".W.", "BBB", "BBB"]
+phial_red = [".W.", "RRR", "RRR"]
+phial_empty = [".W.", "AWA", "AAA"]
+cup = ["WWWW.", "WooWW", "WWWW.", ".WW.."]
+teeth_cup = ["WRWRW", "AWWWA", "AAAAA", ".AAA."]
+hammock = ["A..........A", ".A........A.", "..FFFFFFFF..", "..FWFWFWFW..", "...FFFFFF..."]
+mug = ["AAA.", "AYAA", "AAA."]
+
+# ---------------------------------------------------------------- icons
+[icons]
+cup = [
+  "............", "....W..W....", "...W..W.....", "..WWWWWWWW..", "..WooooooWWW",
+  "..WWWWWWWW.W", "..WWWWWWWWWW", "...WWWWWW...", "..AAAAAAAA..", "............",
+]
+sugar = [
+  "............", "............", "....WWWW....", "...WWWWWW...", "..WWWWWWWI..",
+  "..WWWWWWII..", "..WWWWWWII..", "..IIIIIII...", "............", "............",
+]
+teeth = [
+  "............", "............", "..RRRRRRRR..", ".RWWWWWWWWR.", "..KKKKKKKK..",
+  ".RWWWWWWWWR.", "..RRRRRRRR..", "............", "............", "............",
+]
+parrot = [
+  "....RRR.....", "...RRWKR....", "...RRRRYY...", "...RRRRY....", "..RRRRR.....",
+  "..RGGRR.....", "..RGGGR.....", "...GGGB.....", "....BB......", "....BBB.....",
+]
+kit = [
+  "..........W.", ".........WW.", "........WW..", ".......WW...", "......WW....",
+  ".....K......", "..BBBBBB....", ".BBBBBBBB...", ".BBBBBBBB...", "..BBBBBB....",
+]
+vellum = [
+  "............", "..YYYYYYYY..", ".YWWWWWWWWY.", "..WWWWWWWW..", "..WWWWWWWW..",
+  "..WWWWWWWW..", "..WWWWWWWW..", ".YWWWWWWWWY.", "..YYYYYYYY..", "............",
+]
+decoy = [
+  "............", "..YYYYYYYY..", ".YWWWWWWWWY.", "..WBBWWAWW..", "..WWBWRWRW..",
+  "..WAWWWRWW..", "..WWWBRWRW..", ".YWWWWWRRWY.", "..YYYYYYYY..", "............",
+]
+
+# ---------------------------------------------------------------- items
+[items.cup]
+icon = "cup"
+text = "The captain's cocoa cup. The dregs smell powerfully of cloves, which is not how cocoa smells."
+
+[items.sugar]
+icon = "sugar"
+text = "A lump of sugar from Brine's locked tin. Currency, aboard a ship with a parrot."
+
+[items.lantern]
+icon = "lantern"
+text = "A galley lantern, smelling faintly of bacon. It lights the dark."
+
+[items.teeth]
+icon = "teeth"
+text = "Bosun Harrow's false teeth, slightly beaked. You hold them at arm's length."
+
+[items.parrot]
+icon = "parrot"
+text = "The Reverend, ship's parrot. He knows one phrase, learned in his smuggling days, and he knows it loudly."
+
+[items.ring]
+icon = "ring"
+text = "Captain Thrale's signet ring. Pressed into wax, it says: this is mine, and I mean it."
+
+[items.kit]
+icon = "kit"
+text = "Your drawing kit: quills, inks, rulers, and a steadier hand than the crew deserve."
+
+[items.vellum]
+icon = "vellum"
+text = "A clean sheet of good vellum from Fogg. It wants a lie drawing on it."
+
+[items.decoy]
+icon = "decoy"
+text = "A handsome, convincing map leading to a sandbar that floods twice a day. Your finest work."
+[[items.decoy.use]]
+when = "decoy_sealed"
+say = "Sealed with the captain's own crest. Even you would believe it."
+[[items.decoy.use]]
+say = "Lovely work, but no buyer trusts a treasure map without the captain's seal."
+
+[items.map]
+icon = "map"
+text = "The real map, in its oilskin, seal unbroken. It looks exactly like the one in your head. Phew."
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!talked_varga"
+text = "Varga is the one holding the match. Hear her out first."
+[[hints]]
+when = "!cup_shown !has:cup"
+text = "The captain slept far too well. Her cabin may tell you why."
+[[hints]]
+when = "!cup_shown"
+text = "Cloves in the cocoa. Whoever made the cocoa would know whether cloves belong in it."
+[[hints]]
+when = "!pike_alibi"
+text = "Clove oil is a toothache cure. Who aboard keeps physic? Ask him where he was at 3 bells."
+[[hints]]
+when = "!bosun_teeth !has:teeth !has:sugar"
+text = "Harrow can't testify without his teeth. Kit, up the mast, knows who took them. Parrots like sugar; Brine has some."
+[[hints]]
+when = "!bosun_teeth !has:teeth"
+text = "The Reverend took Harrow's teeth to the crow's nest. Offer him your sugar."
+[[hints]]
+when = "!bosun_teeth"
+text = "Give Harrow back his teeth in the fo'c'sle."
+[[hints]]
+when = "!pike_lied"
+text = "Pike says he nursed Harrow's toothache all night. Ask Harrow about that."
+[[hints]]
+when = "!dinghy"
+text = "Pike has gone ashore. Harrow can lower the dinghy for you."
+[[hints]]
+when = "!ring_given"
+text = "Tell the captain what Harrow said. She may lend you something useful."
+[[hints]]
+when = "!has:kit !has:decoy !has:map"
+text = "Your drawing kit is in your sea chest, in the dark hold. Brine lends lanterns."
+[[hints]]
+when = "!has:vellum !has:decoy !has:map"
+text = "You need vellum. Fogg has some, and wants his chart corrected. Kit's spyglass shows the harbour as it really is."
+[[hints]]
+when = "!has:decoy !has:map"
+text = "At Fogg's desk: draw the map again, but wrong."
+[[hints]]
+when = "!decoy_sealed"
+text = "Quist will only pay for Thrale's seal. Seal the decoy with the captain's ring."
+[[hints]]
+when = "!has:parrot !has:map"
+text = "You need a distraction in the Oyster. The Reverend, up the mast, clears rooms."
+[[hints]]
+when = "!has:map"
+text = "In the Oyster, let the Reverend loose and make the swap."
+[[hints]]
+text = "Row back, call the crew to the mast, and name the thief."
+
+# ---------------------------------------------------------------- the ship
+[rooms.deck]
+title = "Main deck"
+text = "The Prudent Gannet rides at anchor off Port Gallimaufry. The crew mutter by the mast and look at you the way gulls look at chips."
+art = [
+  ["sky", "day", 24],
+  ["clouds", 4],
+  ["sea", 24],
+  ["mountains", 26],
+  ["rect", "o", 0, 28, 79, 31],
+  ["rect", "O", 0, 32, 79, 49],
+  ["line", "o", 0, 38, 79, 38], ["line", "o", 0, 44, 79, 44],
+  ["rect", "o", 44, 0, 46, 32],
+  ["line", "A", 30, 3, 60, 3],
+  ["rect", "W", 32, 4, 58, 20],
+  ["line", "I", 32, 12, 58, 12],
+  ["sprite", "varga", 8, 14, {scale = 2}],
+  ["sprite", "pirate", 54, 24],
+  ["sprite", "pirate", 66, 26, {flip = true, tint = {R = "B"}}],
+]
+[[rooms.deck.texts]]
+when = "has:map count>=3"
+text = "The crew sharpen their grievances by the mast. Varga eyes the oilskin under your arm. Time to call them together."
+[[rooms.deck.texts]]
+when = "talked_varga"
+text = "The crew mutter by the mast. Varga leans on the rail, counting the hours to sunset on her fingers, slowly, so you notice."
+[[rooms.deck.actions]]
+label = "Talk to Varga"
+when = "!talked_varga"
+do = ["set talked_varga"]
+say = "First Mate Varga: «Map back by sunset, or we vote. New captain. You stay, of course. We'd keep you very safe.» She smiles. You don't."
+[[rooms.deck.actions]]
+label = "Ask about 3 bells"
+when = "talked_varga !varga_alibi"
+do = ["set varga_alibi"]
+say = "«3 bells? At the wheel, all watch, singing. Ask the boy aloft. He'll complain about it.»"
+[[rooms.deck.actions]]
+label = "Think it over"
+do = ["hint"]
+say = "You open your notebook."
+[[rooms.deck.actions]]
+label = "Call the crew"
+when = "has:map count>=3"
+go = "reckoning"
+[[rooms.deck.actions]]
+label = "Captain's cabin"
+go = "cabin"
+[[rooms.deck.actions]]
+label = "Galley"
+go = "galley"
+[[rooms.deck.actions]]
+label = "Sick bay"
+go = "sickbay"
+[[rooms.deck.actions]]
+label = "Fo'c'sle"
+go = "focsle"
+[[rooms.deck.actions]]
+label = "Climb the rigging"
+go = "nest"
+[[rooms.deck.actions]]
+label = "The hold"
+go = "hold"
+[[rooms.deck.actions]]
+label = "Row ashore"
+when = "dinghy"
+go = "quay"
+[[rooms.deck.actions]]
+label = "Dinghy"
+when = "!dinghy"
+say = "The dinghy hangs from its davits, lashed tight. Only the bosun knows those knots, and he's not saying anything."
+
+[rooms.cabin]
+title = "Captain's cabin"
+text = "Captain Morwenna Thrale glowers at an empty map case. «Opened with my key, round my neck. I slept like a stone. I never do.»"
+art = [
+  ["room", "wood", "wood", 38],
+  ["window", 6, 6, 12, 10], ["window", 22, 6, 12, 10],
+  ["line", "o", 12, 6, 12, 16], ["line", "o", 28, 6, 28, 16],
+  ["rect", "o", 40, 28, 74, 30],
+  ["line", "o", 42, 30, 42, 38], ["line", "o", 72, 30, 72, 38],
+  ["rect", "Y", 50, 23, 64, 27],
+  ["box", "o", 50, 23, 64, 27],
+  ["sprite", "cup", 66, 24, {when = "!has:cup !cup_shown"}],
+  ["sprite", "captain", 8, 16, {scale = 2}],
+]
+[[rooms.cabin.texts]]
+when = "ring_given"
+text = "The captain paces, twisting a bare finger. «Bring it back, Penhallow. And bring me Pike, in front of everyone.»"
+[[rooms.cabin.extras]]
+when = "!has:cup !cup_shown"
+text = " Her cocoa cup sits by the case, unwashed."
+[[rooms.cabin.actions]]
+label = "Talk to captain"
+when = "!ring_given"
+say = "«They think I lost it. I never lose things. I mislaid a husband once, but that was deliberate.» She sniffs. «My cocoa tasted odd.»"
+[[rooms.cabin.actions]]
+label = "Take the cocoa cup"
+when = "!has:cup !cup_shown"
+do = ["give cup"]
+say = "You sniff the dregs. Cloves, strong enough to make your eyes water. Somebody dosed the captain's nightcap."
+[[rooms.cabin.actions]]
+label = "Examine the case"
+say = "Brass, unscratched, unforced. Whoever opened it borrowed the key from a sleeping captain and put it back. Steady hands. Professional hands."
+[[rooms.cabin.actions]]
+label = "Report on Pike"
+when = "pike_lied !ring_given"
+do = ["set ring_given", "give ring"]
+say = "«Pike? My own surgeon?» She pulls off her signet ring. «Do whatever it is cartographers do. Lie beautifully.»"
+[[rooms.cabin.actions]]
+label = "Back on deck"
+go = "deck"
+
+[rooms.galley]
+title = "The galley"
+text = "Mother Brine, the cook, stirs something that might be stew. «Made the captain's cocoa at eight bells, same as always. Then bed, dearie.»"
+art = [
+  ["room", "wood", "wood", 38],
+  ["rect", "A", 50, 20, 76, 38],
+  ["rect", "K", 54, 28, 72, 36],
+  ["rect", "F", 56, 31, 70, 36], ["rect", "R", 58, 33, 68, 36],
+  ["ellipse", "K", 56, 13, 70, 21],
+  ["line", "A", 4, 12, 40, 12],
+  ["sprite", "mug", 6, 9], ["sprite", "mug", 14, 9], ["sprite", "mug", 22, 9],
+  ["sprite", "lamp", 32, 6, {when = "!has:lantern"}],
+  ["sprite", "brine", 18, 16, {scale = 2}],
+]
+[[rooms.galley.actions]]
+label = "Show Brine the cup"
+when = "has:cup"
+do = ["take cup", "set cup_shown", "found"]
+say = "«Cloves? In cocoa? I'm a cook, not a heathen.» She sniffs. «That's clove oil, dearie. The medicinal stuff.» She keeps the cup to wash."
+[[rooms.galley.actions]]
+label = "Ask about 3 bells"
+when = "!brine_alibi"
+do = ["set brine_alibi"]
+say = "«Asleep in my nook from four bells to dawn, sound as a bell.» She says it a little too firmly, and does not look at the hold hatch."
+[[rooms.galley.actions]]
+label = "Mention the rum"
+when = "rum_found !rum_told"
+do = ["set rum_told"]
+say = "«All right! A nip in the hold. Purely medicinal.» She lowers her voice. «I saw lantern-light go aft from the sick bay, mind.»"
+[[rooms.galley.actions]]
+label = "Ask for sugar"
+when = "!has:sugar !bosun_teeth !has:teeth"
+do = ["give sugar"]
+say = "She unlocks a tin with three keys. «One lump. If that bird gets it, you never saw me.»"
+[[rooms.galley.actions]]
+label = "Borrow a lantern"
+when = "!has:lantern"
+do = ["give lantern"]
+say = "«Bring it back with the glass on.» You promise. Cooks are owed a great deal of promises."
+[[rooms.galley.actions]]
+label = "Back on deck"
+go = "deck"
+
+[rooms.sickbay]
+title = "Sick bay"
+text = "Dr Absalom Pike, ship's surgeon, wipes his spectacles. A shelf of phials and a rack of things you'd rather not name."
+art = [
+  ["room", "plaster", "wood", 38],
+  ["rect", "o", 44, 14, 76, 15], ["rect", "o", 44, 24, 76, 25],
+  ["sprite", "phial", 48, 11], ["sprite", "phial_red", 54, 11], ["sprite", "phial", 60, 11],
+  ["sprite", "phial_empty", 68, 11],
+  ["sprite", "phial_red", 50, 21], ["sprite", "phial", 58, 21], ["sprite", "phial_red", 66, 21],
+  ["rect", "W", 46, 34, 76, 37], ["line", "o", 48, 38, 48, 44], ["line", "o", 74, 38, 74, 44],
+  ["sprite", "pike", 10, 14, {scale = 2, when = "!pike_alibi"}],
+]
+[[rooms.sickbay.texts]]
+when = "pike_alibi"
+text = "Pike's gone ashore. His shelf of phials remains: one bottle labelled OIL OF CLOVES is nearly empty, still sticky at the neck."
+[[rooms.sickbay.actions]]
+label = "Ask about 3 bells"
+when = "!pike_alibi"
+do = ["set pike_alibi", "set pike_ashore"]
+say = "«Up all night with Harrow's toothache. Clove oil, poor man.» He picks up his bag. «Now I must go ashore for physic.» He's gone."
+[[rooms.sickbay.actions]]
+label = "Look at the shelf"
+when = "pike_alibi"
+say = "Laudanum, salts, oil of cloves (almost gone). A small wax box holds the shape of a key. Someone has been practising."
+[[rooms.sickbay.actions]]
+label = "Back on deck"
+go = "deck"
+
+[rooms.focsle]
+title = "The fo'c'sle"
+text = "Hammocks, damp socks, and Bosun Harrow, who glares and says «Mmf hrmf nngh!» Without his teeth, he is all gums and grievance."
+art = [
+  ["room", "wood", "wood", 40],
+  ["sprite", "hammock", 4, 2, {scale = 2}],
+  ["sprite", "hammock", 30, 4, {scale = 2}],
+  ["sprite", "hammock", 56, 8, {scale = 2}],
+  ["rect", "o", 54, 34, 74, 40],
+  ["sprite", "teeth_cup", 62, 30, {when = "bosun_teeth"}],
+  ["sprite", "harrow_gummy", 6, 16, {scale = 2, when = "!bosun_teeth"}],
+  ["sprite", "harrow", 6, 16, {scale = 2, when = "bosun_teeth"}],
+  ["sprite", "sallow", 34, 24],
+]
+[[rooms.focsle.texts]]
+when = "bosun_teeth"
+text = "Hammocks, damp socks, and Bosun Harrow, fully toothed and ready to tell anyone anything. Purser Sallow audits a biscuit."
+[[rooms.focsle.extras]]
+when = "!bosun_teeth"
+text = " Purser Sallow audits a biscuit."
+[[rooms.focsle.actions]]
+label = "Return the teeth"
+when = "has:teeth"
+do = ["take teeth", "set bosun_teeth"]
+say = "Harrow rinses them in grog and clacks them in. «Bless you, Penhallow. That bird's a menace to dentistry.»"
+[[rooms.focsle.actions]]
+label = "Talk to Harrow"
+when = "!bosun_teeth"
+say = "«Nngh mmf, hrrf!» It might be thanks, a sea shanty, or a threat. You'd need his teeth to know."
+[[rooms.focsle.actions]]
+label = "Ask of toothache"
+when = "bosun_teeth pike_alibi !pike_lied"
+do = ["set pike_lied", "found"]
+say = "«Toothache? My teeth sleep in a cup! Haven't ached since '09. Never saw the doctor all night.» So Pike lied."
+[[rooms.focsle.actions]]
+label = "About last night"
+when = "bosun_teeth !pike_alibi"
+say = "«Slept like a baby, teeth in their cup. Woke up, no teeth. That bird.» Nothing about anyone else, then."
+[[rooms.focsle.actions]]
+label = "Ask for the dinghy"
+when = "bosun_teeth pike_ashore !dinghy"
+do = ["set dinghy"]
+say = "«Doctor took the jolly boat at dawn.» Harrow unpicks his knots. «Dinghy's yours. Mind the oars, they bite.»"
+[[rooms.focsle.actions]]
+label = "Ask for the dinghy"
+when = "bosun_teeth !pike_ashore"
+say = "«Dinghy? Nobody's gone ashore. What would you want ashore?» Fair question."
+[[rooms.focsle.actions]]
+label = "Ask Sallow"
+when = "!sallow_alibi"
+do = ["set sallow_alibi"]
+say = "«3 bells? Alone in my bunk with the ledger.» He blinks. «I appreciate how that sounds.»"
+[[rooms.focsle.actions]]
+label = "Look at the chests"
+say = "Varga's sea chest is padlocked. Peering through a crack: socks, a hymn book, and forty verses of a song about a leaky bucket."
+[[rooms.focsle.actions]]
+label = "Back on deck"
+go = "deck"
+
+[rooms.nest]
+title = "Crow's nest"
+text = "Kit, the lookout, sits with a spyglass. Beside him the Reverend, a red parrot of no fixed morals, guards a set of false teeth."
+art = [
+  ["sky", "day", 49],
+  ["clouds", 7],
+  ["rect", "o", 38, 34, 41, 49],
+  ["rect", "O", 20, 30, 60, 40],
+  ["line", "o", 20, 34, 60, 34],
+  ["line", "A", 0, 49, 39, 20], ["line", "A", 79, 49, 41, 20],
+  ["sprite", "kid", 26, 8, {scale = 2}],
+  ["sprite", "parrot", 48, 20, {when = "!has:parrot !parrot_gone"}],
+  ["sprite", "teeth", 58, 26, {when = "!has:teeth !bosun_teeth"}],
+]
+[[rooms.nest.texts]]
+when = "has:parrot | parrot_gone"
+text = "Kit sits with his spyglass, enjoying the silence where a parrot used to be."
+[[rooms.nest.texts]]
+when = "has:teeth | bosun_teeth"
+text = "Kit, the lookout, sits with a spyglass. The Reverend preens, sticky with sugar and smug about it."
+[[rooms.nest.actions]]
+label = "Offer the sugar"
+when = "has:sugar"
+do = ["take sugar", "give teeth"]
+say = "The Reverend weighs teeth against sugar, as a theologian might. Sugar wins. You collect the teeth, gingerly."
+[[rooms.nest.actions]]
+label = "Grab the teeth"
+when = "!has:sugar !has:teeth !bosun_teeth"
+say = "The Reverend bites you, using his beak and, horribly, the teeth. Kit: «He'll swap. He likes sugar.»"
+[[rooms.nest.actions]]
+label = "Ask about Varga"
+say = "«She was at the wheel all watch, singing about a leaky bucket. Forty verses. She never left. I'd have noticed: silence.»"
+[[rooms.nest.actions]]
+label = "Use the spyglass"
+say = "The harbour mouth: a reef breaking white to its EAST, a windmill on the WEST hill, a wreck's mast to the SOUTH. You file it away."
+[[rooms.nest.actions]]
+label = "Take the Reverend"
+when = "has:teeth !has:parrot !parrot_gone | bosun_teeth !has:parrot !parrot_gone"
+do = ["give parrot"]
+say = "«Take him ashore. He only says one thing, from his smuggling days.» The Reverend shrieks «CUSTOMS MEN!» and climbs your arm."
+[[rooms.nest.actions]]
+label = "Climb down"
+go = "deck"
+
+[rooms.hold]
+title = "The hold"
+text = "Pitch dark and smelling of tar. Something drips. Something else scuttles. Your sea chest is down here, somewhere, with your drawing kit."
+art = [
+  ["fill", "K"],
+  ["ellipse", "N", 30, 16, 50, 32, {when = "!has:lantern"}],
+  ["rect", "o", 0, 0, 79, 49, {when = "has:lantern"}],
+  ["rect", "O", 0, 38, 79, 49, {when = "has:lantern"}],
+  ["sprite", "barrel", 4, 26, {scale = 2, when = "has:lantern"}],
+  ["sprite", "barrel", 18, 24, {scale = 2, when = "has:lantern"}],
+  ["sprite", "barrel", 10, 12, {scale = 2, when = "has:lantern"}],
+  ["sprite", "chest", 50, 30, {scale = 2, when = "has:lantern !has:kit"}],
+  ["sprite", "chest_open", 50, 30, {scale = 2, when = "has:lantern has:kit"}],
+  ["sprite", "lamp", 38, 20, {when = "has:lantern"}],
+  ["dot", "Y", 34, 24, {when = "!has:lantern"}], ["dot", "Y", 40, 24, {when = "!has:lantern"}],
+]
+[[rooms.hold.texts]]
+when = "has:lantern"
+text = "Barrels, tar, coils of rope, and your sea chest wedged between two casks of salt pork. One rum barrel has a suspiciously fresh tap."
+[[rooms.hold.actions]]
+label = "Open sea chest"
+when = "has:lantern !has:kit !has:decoy !has:map"
+do = ["give kit"]
+say = "Quills, inks, rulers, set-squares. You feel better at once. A cartographer without ink is just a man with opinions."
+[[rooms.hold.actions]]
+label = "Look at the rum"
+when = "has:lantern !rum_found"
+do = ["set rum_found"]
+say = "A tapped barrel, a tin cup, and a cook's white cap-string snagged on the hoop. Someone was down here last night."
+[[rooms.hold.actions]]
+label = "Feel around"
+when = "!has:lantern"
+say = "You find a barrel, a rope and a rat, in that order. The rat is the least pleased. You need a light."
+[[rooms.hold.actions]]
+label = "Back on deck"
+go = "deck"
+
+# ---------------------------------------------------------------- ashore
+[rooms.quay]
+title = "Gallimaufry quay"
+text = "Fish, rope and gossip. A windmill turns on the western hill. Out in the bay the Gilded Eel, Captain Quist's ship, waits with an empty hold."
+art = [
+  ["sky", "day", 22],
+  ["hill", "g", 0, 30, 10],
+  ["rect", "A", 14, 6, 17, 20],
+  ["line", "W", 8, 4, 24, 12], ["line", "W", 8, 12, 24, 4],
+  ["sea", 22],
+  ["sprite", "ship", 50, 12],
+  ["house", 52, 24, 14, 10, "W", "R"],
+  ["house", 66, 22, 14, 12, "I", "r"],
+  ["rect", "O", 0, 36, 79, 49],
+  ["line", "o", 0, 42, 79, 42],
+  ["sprite", "boat", 4, 32],
+  ["sprite", "barrel", 70, 30],
+  ["sprite", "sign", 30, 30],
+]
+[[rooms.quay.actions]]
+label = "Quarrelsome Oyster"
+go = "tavern"
+[[rooms.quay.actions]]
+label = "Fogg's charts"
+go = "charts"
+[[rooms.quay.actions]]
+label = "Apothecary"
+go = "apothecary"
+[[rooms.quay.actions]]
+label = "Read the sign"
+say = "«PORT GALLIMAUFRY. No spitting. No duels. No parrots.» Someone has crossed out «No duels» and written «Not before lunch.»"
+[[rooms.quay.actions]]
+label = "Row back"
+go = "deck"
+
+[rooms.tavern]
+title = "Quarrelsome Oyster"
+text = "Low beams, loud dice. In a corner Pike sits with Captain Quist, an oilskin packet between them. «Thrale's seal,» Pike purrs. Quist reaches for her purse."
+art = [
+  ["room", "wood", "wood", 38],
+  ["sprite", "barrel", 2, 28, {scale = 2}],
+  ["rect", "o", 30, 30, 58, 32],
+  ["line", "o", 32, 32, 32, 40], ["line", "o", 56, 32, 56, 40],
+  ["rect", "Y", 40, 27, 48, 29],
+  ["sprite", "candle", 52, 23],
+  ["sprite", "pike", 14, 14, {scale = 2, when = "!has:map"}],
+  ["sprite", "quist", 58, 14, {scale = 2, when = "!has:map"}],
+  ["sprite", "quist", 58, 14, {scale = 2, flip = true, when = "has:map"}],
+]
+[[rooms.tavern.texts]]
+when = "has:map"
+text = "The Oyster has refilled. Quist pays Pike for a gorgeous, sealed, utterly fictional map. Pike pockets the gold and heads for the jolly boat."
+[[rooms.tavern.actions]]
+label = "Let the parrot go"
+when = "has:parrot decoy_sealed has:decoy"
+do = ["take parrot", "set parrot_gone", "take decoy", "give map", "found"]
+say = "«CUSTOMS MEN!» Half the Oyster leaves by the windows. In the stampede, one oilskin packet becomes another. The Reverend flies home."
+[[rooms.tavern.actions]]
+label = "Let the parrot go"
+when = "has:parrot !decoy_sealed"
+say = "Not yet. In the chaos you'd grab the map and leave an empty table. Pike would notice. You need something to leave behind."
+[[rooms.tavern.actions]]
+label = "Grab the packet"
+when = "!has:map"
+say = "Pike's hand rests on it. Quist's hand rests on her sword. Your hand rests, wisely, in your pocket."
+[[rooms.tavern.actions]]
+label = "Eavesdrop"
+when = "!has:map"
+say = "Quist: «Is it Thrale's seal? I'll pay for nothing else.» Pike: «Her own crest.» The packet is sealed. A copy would need sealing too."
+[[rooms.tavern.actions]]
+label = "Back to quay"
+go = "quay"
+
+[rooms.charts]
+title = "Fogg's charts"
+text = "Old Fogg, chartmaker, peers at you over three pairs of spectacles. «Vellum? Costs money. Or flattery. I prefer flattery about my harbour chart.»"
+art = [
+  ["room", "plaster", "wood", 38],
+  ["rect", "W", 6, 6, 30, 22], ["box", "o", 6, 6, 30, 22],
+  ["rect", "S", 8, 8, 28, 20],
+  ["poly", "g", [10, 12, 18, 10, 20, 18, 12, 19]],
+  ["dot", "R", 16, 14],
+  ["rect", "Y", 50, 6, 70, 18], ["line", "o", 52, 10, 68, 10], ["line", "o", 52, 14, 66, 14],
+  ["rect", "o", 4, 30, 40, 32],
+  ["line", "o", 6, 32, 6, 40], ["line", "o", 38, 32, 38, 40],
+  ["sprite", "fogg", 50, 18, {scale = 2}],
+]
+[[rooms.charts.texts]]
+when = "fogg_fixed"
+text = "Fogg is redrawing his harbour the right way round, humming. «Use my desk, young man. Anything for a fellow sufferer.»"
+[[rooms.charts.actions]]
+label = "Study his chart"
+when = "!fogg_fixed"
+do = ["set chart_seen"]
+say = "Fogg's chart: the reef WEST of the harbour mouth, the windmill on the EAST hill, a wreck to the SOUTH. Something's off. What?"
+[[rooms.charts.actions]]
+label = "It's upside down"
+when = "chart_seen !fogg_fixed"
+say = "«Upside down? Then the wreck would be north, and it's south, as any fool can see.» He's right. Think again."
+[[rooms.charts.actions]]
+label = "The wreck's wrong"
+when = "chart_seen !fogg_fixed"
+say = "«The wreck's exactly where I left it.» Fogg bristles. Look at the reef and the windmill instead."
+[[rooms.charts.actions]]
+label = "It's mirrored"
+when = "chart_seen !fogg_fixed"
+do = ["set fogg_fixed", "give vellum"]
+say = "«East for west... I traced it from the back of the paper!» Fogg is delighted and appalled. He gives you his best vellum."
+[[rooms.charts.actions]]
+label = "Draw a decoy"
+when = "has:kit has:vellum"
+do = ["take kit", "take vellum", "give decoy"]
+say = "You draw the map you know, with one small change: the treasure now lies under a sandbar that floods twice a day. It's gorgeous."
+[[rooms.charts.actions]]
+label = "Seal the decoy"
+when = "has:decoy has:ring !decoy_sealed"
+do = ["set decoy_sealed"]
+say = "Fogg lends red wax. You press Thrale's ring into it. Anyone would swear the captain sealed it herself."
+[[rooms.charts.actions]]
+label = "Back to quay"
+go = "quay"
+
+[rooms.apothecary]
+title = "The apothecary"
+text = "Mrs Quince, apothecary, smells of liquorice and suspicion. «Ship's surgeon was in at dawn. Didn't buy a thing. Just asked who in port buys treasure maps.»"
+art = [
+  ["room", "plaster", "stone", 38],
+  ["rect", "O", 4, 12, 40, 13], ["rect", "O", 4, 24, 40, 25],
+  ["sprite", "phial", 8, 9], ["sprite", "phial_red", 14, 9], ["sprite", "phial", 20, 9],
+  ["sprite", "phial_red", 28, 9], ["sprite", "phial", 34, 9],
+  ["sprite", "phial_red", 10, 21], ["sprite", "phial", 18, 21], ["sprite", "phial_red", 26, 21],
+  ["rect", "O", 0, 32, 46, 38],
+  ["sprite", "quince", 52, 14, {scale = 2}],
+]
+[[rooms.apothecary.actions]]
+label = "Ask about cloves"
+say = "«Oil of cloves? For toothache, and two drops in a hot drink will fell a horse. A small horse. A captain, certainly.»"
+[[rooms.apothecary.actions]]
+label = "Ask about maps"
+say = "«I told him Captain Quist of the Gilded Eel buys anything shiny. She drinks at the Oyster. Mind, she pays for seals, not stories.»"
+[[rooms.apothecary.actions]]
+label = "Back to quay"
+go = "quay"
+
+# ---------------------------------------------------------------- the end
+[rooms.reckoning]
+title = "All hands"
+text = "Dusk. The whole crew stands by the mast, Pike among them, smug and clinking. You hold up the oilskin. «The thief is aboard,» you say. «It was...»"
+art = [
+  ["sky", "dusk", 24],
+  ["sea", 24],
+  ["rect", "o", 0, 28, 79, 31],
+  ["rect", "O", 0, 32, 79, 49],
+  ["line", "o", 0, 40, 79, 40],
+  ["rect", "o", 38, 0, 40, 32],
+  ["sprite", "varga", 2, 22],
+  ["sprite", "brine", 13, 24],
+  ["sprite", "sallow", 24, 23],
+  ["sprite", "harrow", 46, 24],
+  ["sprite", "pike", 58, 22],
+  ["sprite", "captain", 69, 23],
+]
+[[rooms.reckoning.actions]]
+label = "Accuse Varga"
+say = "Varga laughs. «I sang forty verses at the wheel. Kit will testify, sadly.» The crew groan in agreement. Not her."
+[[rooms.reckoning.actions]]
+label = "Accuse Brine"
+say = "«I was in the rum, not the map case!» Brine bellows. The crew cheer her honesty. And why poison her own cocoa? Not her."
+[[rooms.reckoning.actions]]
+label = "Accuse Sallow"
+say = "Sallow goes grey. «I was auditing biscuits!» Nobody has ever doubted that Sallow audits biscuits. Not him."
+[[rooms.reckoning.actions]]
+label = "Accuse Pike"
+do = ["take ring", "end fairwinds"]
+say = "Clove oil in the cocoa. A wax key. A lie about Harrow's teeth. Quist's gold in his pocket. Pike's spectacles fog. The crew turn as one."
+
+[rooms.fairwinds]
+title = "Fair winds"
+final = true
+text = "Pike is put ashore with his gold and Quist's address. The captain gets her ring, the crew their map, and you a cabin with a window. Far off, Quist digs."
+art = [
+  ["sky", "dusk", 30],
+  ["sun", 60, 24],
+  ["sea", 30],
+  ["sprite", "ship", 10, 14, {scale = 2}],
+  ["sprite", "parrot", 56, 6],
+  ["line", "Y", 58, 36, 70, 36], ["line", "F", 56, 40, 72, 40], ["line", "Y", 60, 44, 68, 44],
+]
