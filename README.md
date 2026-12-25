@@ -11,13 +11,15 @@ tap another card. The end screen shows your tries, the time, and your best
 | Level | Grid | Pairs |
 |---|---|---|
 | EASY | 3x4 | 6 |
-| MEDIUM | 4x4 | 8 |
-| HARD | 4x5 | 10 |
+| MEDIUM | 4x5 | 10 |
+| HARD | 6x6 | 18 |
 
-The 10 pictures (heart, star, sun, moon, tree, house, fish, flower, mushroom,
-cherries) are drawn with shapes in `drawIcon()` in `game/game.ino`.
+There are 10 pictures (heart, star, sun, moon, tree, house, fish, flower,
+mushroom, cherries), drawn with shapes in `drawIcon()` in `game/game.ino`.
+HARD also uses a colour variant of each picture (purple heart, goldfish,
+blue-roofed house, plums, ...), so some pairs differ only by colour.
 
-The sketch uses about 94% of the Uno's flash, mostly for floating-point maths
+The sketch uses about 95% of the Uno's flash, mostly for floating-point maths
 in the drawings. Trim there first before adding features.
 
 | Path | What |

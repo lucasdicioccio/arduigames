@@ -18,10 +18,11 @@ struct Level { const char *name; uint8_t cols, rows; uint16_t color; };
 const char N_EASY[] PROGMEM = "EASY", N_MED[] PROGMEM = "MEDIUM", N_HARD[] PROGMEM = "HARD";
 const Level LEVELS[3] = {
   {N_EASY, 3, 4, 0x2DC5},   // 6 pairs
-  {N_MED, 4, 4, 0xFC60},    // 8 pairs
-  {N_HARD, 4, 5, 0xE8E4},   // 10 pairs
+  {N_MED, 4, 5, 0xFC60},    // 10 pairs
+  {N_HARD, 6, 6, 0xE8E4},   // 18 pairs: also uses the colour variants
 };
-const uint8_t MAX_CARDS = 20, NUM_ICONS = 10;
+// 10 shapes; ids 10-19 are the same shapes in other colours (HARD only)
+const uint8_t MAX_CARDS = 36, NUM_SHAPES = 10, NUM_ICONS = 20;
 const unsigned long PEEK_MS = 900;   // how long a mismatched pair stays visible
 
 // ---- Layout ----
@@ -68,17 +69,18 @@ void star(int cx, int cy, float r, uint16_t col) {
 }
 
 void drawIcon(uint8_t id, int cx, int cy, float s) {
-  switch (id) {
+  bool alt = id >= NUM_SHAPES;  // colour variant of the same shape
+  switch (id % NUM_SHAPES) {
     case 0: {  // heart
-      uint16_t c = 0xE8E4;
+      uint16_t c = alt ? 0x901F : 0xE8E4;          // red / purple
       tft.fillCircle(cx - s * 0.46, cy - s * 0.3, s * 0.5, c);
       tft.fillCircle(cx + s * 0.46, cy - s * 0.3, s * 0.5, c);
       tft.fillTriangle(cx - s * 0.94, cy - s * 0.15, cx + s * 0.94, cy - s * 0.15, cx, cy + s * 0.9, c);
       break;
     }
-    case 1: star(cx, cy + s * 0.08, s, 0xFE60); break;
+    case 1: star(cx, cy + s * 0.08, s, alt ? 0x07FF : 0xFE60); break;  // yellow / cyan
     case 2: {  // sun
-      uint16_t c = 0xFC60;
+      uint16_t c = alt ? 0xF800 : 0xFC60;          // orange / red rays
       for (uint8_t i = 0; i < 8; i++) {
         float a = i * PI / 4;
         int x0 = cx + s * 0.62 * cos(a), y0 = cy + s * 0.62 * sin(a);
@@ -87,40 +89,40 @@ void drawIcon(uint8_t id, int cx, int cy, float s) {
         tft.drawLine(x0 + 1, y0, x1 + 1, y1, c);
         tft.drawLine(x0, y0 + 1, x1, y1 + 1, c);
       }
-      tft.fillCircle(cx, cy, s * 0.52, 0xFE60);
+      tft.fillCircle(cx, cy, s * 0.52, alt ? 0xFC60 : 0xFE60);
       break;
     }
     case 3:  // moon
-      tft.fillCircle(cx - s * 0.1, cy, s * 0.82, 0xFF0C);
+      tft.fillCircle(cx - s * 0.1, cy, s * 0.82, alt ? 0x9E7F : 0xFF0C);  // pale yellow / pale blue
       tft.fillCircle(cx + s * 0.32, cy - s * 0.22, s * 0.7, C_FACE);
       break;
     case 4:  // tree
       tft.fillRect(cx - s * 0.14, cy + s * 0.5, s * 0.28 + 1, s * 0.45, 0x8A22);
-      tft.fillTriangle(cx, cy - s * 0.45, cx - s * 0.85, cy + s * 0.55, cx + s * 0.85, cy + s * 0.55, 0x1C82);
-      tft.fillTriangle(cx, cy - s, cx - s * 0.62, cy - s * 0.05, cx + s * 0.62, cy - s * 0.05, 0x2D45);
+      tft.fillTriangle(cx, cy - s * 0.45, cx - s * 0.85, cy + s * 0.55, cx + s * 0.85, cy + s * 0.55, alt ? 0x0A69 : 0x1C82);  // green / teal
+      tft.fillTriangle(cx, cy - s, cx - s * 0.62, cy - s * 0.05, cx + s * 0.62, cy - s * 0.05, alt ? 0x13B0 : 0x2D45);
       break;
     case 5:  // house
       tft.fillRect(cx - s * 0.7, cy - s * 0.1, s * 1.4, s, 0xEDCD);
-      tft.fillTriangle(cx - s * 0.92, cy - s * 0.08, cx + s * 0.92, cy - s * 0.08, cx, cy - s, 0xC104);
+      tft.fillTriangle(cx - s * 0.92, cy - s * 0.08, cx + s * 0.92, cy - s * 0.08, cx, cy - s, alt ? 0x2B7F : 0xC104);  // red / blue roof
       tft.fillRect(cx - s * 0.15, cy + s * 0.4, s * 0.3 + 1, s * 0.5, 0x8A22);
       tft.fillRect(cx + s * 0.3, cy + s * 0.1, s * 0.25 + 1, s * 0.25 + 1, 0x5D1F);
       break;
     case 6:  // fish
-      tft.fillTriangle(cx + s * 0.3, cy, cx + s, cy - s * 0.5, cx + s, cy + s * 0.5, 0x033F);
-      tft.fillCircle(cx - s * 0.12, cy, s * 0.58, 0x2B9F);
+      tft.fillTriangle(cx + s * 0.3, cy, cx + s, cy - s * 0.5, cx + s, cy + s * 0.5, alt ? 0xC300 : 0x033F);  // blue fish / goldfish
+      tft.fillCircle(cx - s * 0.12, cy, s * 0.58, alt ? 0xFC60 : 0x2B9F);
       tft.fillCircle(cx - s * 0.38, cy - s * 0.15, s * 0.14 + 1, 0xFFFF);
       tft.fillCircle(cx - s * 0.38, cy - s * 0.15, s * 0.06 + 1, 0x0000);
       break;
     case 7:  // flower
       for (uint8_t i = 0; i < 5; i++) {
         float a = -PI / 2 + i * 2 * PI / 5;
-        tft.fillCircle(cx + s * 0.52 * cos(a), cy + s * 0.52 * sin(a), s * 0.38, 0xF8F9);
+        tft.fillCircle(cx + s * 0.52 * cos(a), cy + s * 0.52 * sin(a), s * 0.38, alt ? 0x5D1F : 0xF8F9);  // pink / blue petals
       }
       tft.fillCircle(cx, cy, s * 0.3, 0xFE60);
       break;
     case 8: {  // mushroom
       int capY = cy - s * 0.05;
-      tft.fillCircle(cx, capY, s * 0.88, 0xE8E4);
+      tft.fillCircle(cx, capY, s * 0.88, alt ? 0xCBE0 : 0xE8E4);  // red / golden cap
       tft.fillRect(cx - s - 1, capY, 2 * s + 3, s + 2, C_FACE);   // keep the top half
       tft.fillRoundRect(cx - s * 0.3, capY, s * 0.6 + 1, s * 0.9, 3, 0xDEB6);
       tft.fillCircle(cx - s * 0.4, capY - s * 0.38, s * 0.14 + 1, 0xFFFF);
@@ -136,8 +138,9 @@ void drawIcon(uint8_t id, int cx, int cy, float s) {
         tft.drawLine(bx + d, by, tx + d, ty, 0x2D45);
       }
       tft.fillTriangle(tx, ty, tx + s * 0.6, ty - s * 0.1, tx + s * 0.25, ty + s * 0.3, 0x2D45);
-      tft.fillCircle(ax, ay, s * 0.36, 0xD8A3);
-      tft.fillCircle(bx, by, s * 0.36, 0xD8A3);
+      uint16_t fruit = alt ? 0x780F : 0xD8A3;  // cherries / plums
+      tft.fillCircle(ax, ay, s * 0.36, fruit);
+      tft.fillCircle(bx, by, s * 0.36, fruit);
       break;
     }
   }
@@ -162,7 +165,8 @@ void drawFace(uint8_t i) {
     tft.drawRoundRect(x, y, cardW, cardH, 6, C_MATCH);
     tft.drawRoundRect(x + 1, y + 1, cardW - 2, cardH - 2, 5, C_MATCH);
   }
-  drawIcon(icon[i], x + cardW / 2, y + cardH / 2, min(cardW, cardH) / 2 - 7);
+  uint8_t m = min(cardW, cardH);
+  drawIcon(icon[i], x + cardW / 2, y + cardH / 2, m / 2 - (m < 40 ? 3 : 7));
 }
 
 void drawCard(uint8_t i) {
@@ -259,9 +263,9 @@ void startGame(uint8_t l) {
   cardW = (AREA_W - (cols - 1) * GAP) / cols;
   cardH = (AREA_H - (rows - 1) * GAP) / rows;
   // pick nCards/2 different pictures, two of each, then shuffle
-  uint8_t pics[NUM_ICONS];
-  for (uint8_t i = 0; i < NUM_ICONS; i++) pics[i] = i;
-  for (uint8_t i = NUM_ICONS - 1; i > 0; i--) { uint8_t j = random(i + 1); uint8_t t = pics[i]; pics[i] = pics[j]; pics[j] = t; }
+  uint8_t pics[NUM_ICONS], pool = l == 2 ? NUM_ICONS : NUM_SHAPES;
+  for (uint8_t i = 0; i < pool; i++) pics[i] = i;
+  for (uint8_t i = pool - 1; i > 0; i--) { uint8_t j = random(i + 1); uint8_t t = pics[i]; pics[i] = pics[j]; pics[j] = t; }
   for (uint8_t i = 0; i < nCards; i++) { icon[i] = pics[i / 2]; cs[i] = DOWN; }
   for (uint8_t i = nCards - 1; i > 0; i--) { uint8_t j = random(i + 1); uint8_t t = icon[i]; icon[i] = icon[j]; icon[j] = t; }
   first = second = -1;
