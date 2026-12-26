@@ -31,6 +31,21 @@ adventures (`adventure`, `noel` on the `story.py` engine) and two dashboards
 (`buckette`, `projectz_dash`). Next possibilities: sound on the PC, saving
 progress, more stories, a webcam game.
 
+### Plan: HostLink as its own project (later)
+
+Extract HostLink (the board sketch, the protocol and the Python client) into
+a separate repository, as a small display-terminal system that several
+projects use. Planned uses:
+
+- **Arcade games:** the adventures, the `story.py` engine and the menu (these
+  stay here and depend on HostLink).
+- **Monitors:** the buckette and projectz dashboards.
+- **A tramaj fold renderer.**
+
+What would move: `games/hostlink/`, `host/hostlink.py` and the protocol
+description (protocol 2: hello, boot id, keepalive, "PC lost" banner,
+reconnect). What would stay: everything built on top of it.
+
 ### What HostLink is today
 
 A small display protocol, not a VM: the board is a dumb touch terminal.
