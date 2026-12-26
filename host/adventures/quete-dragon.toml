@@ -1,0 +1,792 @@
+# La fête des lampions: a little role-playing quest for children (French).
+# The dragon took all the paper lanterns of the village festival. Cross the
+# forest, the troll's bridge and the cave up to its tower... and find out why.
+# Uses heroes, d20 checks and gentle fights (see docs/ADVENTURES.md).
+
+[meta]
+title = "La fête des lampions"
+lang = "fr"
+audience = "kids"
+start = "auberge"
+cover = "sommet"
+intro = "Ce soir, c'est la fête des lumières au Bourg-Luciole... mais un dragon a emporté tous les lampions ! Qui va les retrouver ?"
+stash = ["plume"]
+walkthrough = [
+  "L'épée", "item:plume", "Sortir au village", "Parler à Lila", "Chez l'herboriste", "Prendre une potion",
+  "Retour à la place", "Vers la forêt", "Avancer", "Attaquer", "Attaquer",
+  "Vers la clairière", "Couper les ronces", "Vers la rivière",
+  "Traverser", "Le chatouiller", "Sauter le trou", "Vers la montagne",
+  "Dans la grotte", "Avancer", "La rassurer", "Escalader la paroi", "Sortir en haut",
+  "Approcher", "Une berceuse", "Déchiffrer", "Entrer",
+  "Voir les dessins", "Se reposer", "Monter au sommet", "Offrir la carte", "Voler au village", "Atterrir",
+]
+
+# ---------------------------------------------------------------- hero
+[hero]
+hp = 6
+stats = {force = 0, magie = 0, ruse = 0}
+levels = [2, 4]
+inn = "auberge"
+ko = "Pouf ! Après un bon dodo, te revoilà en pleine forme."
+
+[classes.epee]
+stats = {force = 3, ruse = 1}
+hp = 9
+stash = ["epee"]
+
+[classes.magie]
+stats = {magie = 3, ruse = 1}
+hp = 7
+stash = ["grimoire"]
+
+[classes.ruse]
+stats = {ruse = 3, force = 1}
+hp = 8
+stash = ["corde"]
+
+# ---------------------------------------------------------------- monsters
+[monsters.gobelin]
+name = "Le gobelin"
+title = "Un gobelin !"
+text = "Grognon le gobelin croise les bras. « Personne ne passe ! Je suis de très mauvaise humeur ! »"
+art = [
+  ["sky", "day", 26], ["ground", "grass", 40],
+  ["tree", "pine", 8, 42, 34], ["tree", "pine", 70, 42, 30],
+  ["sprite", "gobelin", 31, 14, {scale = 2}],
+]
+hp = 3
+armor = 10
+to_hit = 13
+damage = 1
+xp = 1
+talk = 10
+talk_label = "Lui dire bonjour"
+win = {say = "Le gobelin file dans les buissons en boudant : « Même pas mal ! »", do = ["set gobelin_parti"]}
+friend = {say = "Le gobelin rougit. « Bonjour... Personne ne me dit jamais bonjour ! » Il te laisse passer.", do = ["set gobelin_parti", "set gobelin_ami"]}
+
+[monsters.troll]
+name = "Le troll"
+title = "Un troll !"
+text = "Gloussard le troll bloque le pont. « Pour passer, il faut me battre ! Et surtout... ne me chatouille pas ! »"
+art = [
+  ["sky", "day", 24], ["ground", "grass", 30], ["sea", 38],
+  ["rect", "O", 0, 30, 79, 33], ["rect", "o", 0, 34, 79, 35],
+  ["sprite", "troll", 28, 2, {scale = 2}],
+]
+hp = 4
+armor = 11
+to_hit = 13
+damage = 1
+xp = 1
+talk = 11
+talk_label = "Le chatouiller"
+win = {say = "Le troll plonge sous le pont et boude dans l'eau.", do = ["set troll_parti"]}
+friend = {say = "Guili-guili ! Le troll rit si fort qu'il roule dans l'herbe. « Hi hi ! Passe, passe ! »", do = ["set troll_parti", "set troll_ami"]}
+
+[monsters.chauve]
+name = "La chauve-souris"
+title = "Une chauve-souris !"
+text = "Une chauve-souris fonce sur toi en couinant. Elle tremble de partout... On dirait qu'elle a peur."
+art = [
+  ["fill", "K"], ["ellipse", "o", 4, 4, 75, 52],
+  ["sprite", "crystal", 8, 38, {tint = {I = "F"}}], ["sprite", "crystal", 66, 40],
+  ["sprite", "bat", 28, 14, {scale = 2, tint = {K = "N"}}],
+]
+hp = 2
+armor = 10
+to_hit = 13
+damage = 1
+xp = 1
+talk = 8
+talk_label = "La rassurer"
+win = {say = "La chauve-souris s'envole en couinant : « Pas juste ! »", do = ["set chauve_partie"]}
+friend = {say = "« Merci ! J'ai peur du noir », chuchote la chauve-souris. Elle s'envole, toute contente.", do = ["set chauve_partie"]}
+
+[monsters.golem]
+name = "Le golem"
+title = "Le golem de pierre"
+text = "Un énorme golem garde la porte de la tour. Il bâille, il se frotte les yeux... Il a bien sommeil."
+art = [
+  ["sky", "dusk", 40], ["ground", "rock", 42],
+  ["rect", "A", 54, 4, 79, 42], ["door", 60, 22, 14, 20, "o"],
+  ["sprite", "golem", 18, 8, {scale = 2}],
+]
+hp = 4
+armor = 11
+to_hit = 12
+damage = 1
+xp = 1
+talk = 11
+talk_label = "Une berceuse"
+win = {say = "Le golem s'assoit dans un coin et boude, le nez contre le mur.", do = ["set golem_parti"]}
+friend = {say = "« Fais dodo... » Le golem bâille, s'allonge et ronfle. Ron... pschitt !", do = ["set golem_parti", "set golem_dort"]}
+
+[monsters.dragon]
+name = "Le dragon"
+title = "Le dragon Braisou"
+text = "« Ces lampions sont à moi ! » gronde le dragon. Mais une grosse larme brille au bout de son nez..."
+art = [
+  ["room", "stone", "stone", 40], ["window", 8, 8, 12, 14],
+  ["sprite", "lampion", 64, 34], ["sprite", "lampion", 70, 36, {tint = {R = "F"}}],
+  ["sprite", "dragon", 20, 6, {scale = 2}],
+]
+hp = 5
+armor = 11
+to_hit = 12
+damage = 2
+xp = 2
+talk = 13
+talk_label = "Lui parler"
+win = {say = "Le dragon s'assoit et pleure : « Bouh ! Personne ne m'aime ! » Il te rend les lampions.", do = ["set dragon_ok", "set dragon_boude"]}
+friend = {say = "« Tu... tu veux bien me parler ? » Le dragon renifle et sourit. Il te rend les lampions.", do = ["set dragon_ok", "set dragon_ami"]}
+
+# ---------------------------------------------------------------- items
+[items.plume]
+icon = "feather"
+text = "Une plume rousse de Plume, la chouette de l'auberge. Touche-la pour un conseil !"
+[[items.plume.use]]
+do = ["hint"]
+say = "Plume hulule :"
+
+[items.epee]
+icon = "epee"
+text = "L'épée de bois de Papi Jo. Elle coupe les ronces comme du beurre !"
+
+[items.grimoire]
+icon = "book"
+text = "Un grimoire plein de sorts. Il sait lire les runes et faire de la lumière."
+
+[items.corde]
+icon = "rope"
+text = "Une longue corde avec un crochet. Pratique pour passer au-dessus d'un trou !"
+
+[items.potion]
+icon = "potion"
+text = "Une potion verte de Mère Thym. Touche-la pour la boire : +3 PV."
+[[items.potion.use]]
+do = ["heal 3", "take potion"]
+say = "Glou glou ! Ça pétille. +3 PV !"
+
+[items.carte]
+icon = "card"
+text = "Une invitation pour la fête des lumières. Lila a dit : « Pour quelqu'un qui est tout seul. »"
+
+# ---------------------------------------------------------------- hints
+[[hints]]
+when = "!epee !magie !ruse"
+text = "« Choisis ton talent : l'épée, la magie ou la ruse. »"
+[[hints]]
+when = "hp<3"
+text = "« Tu n'as presque plus de PV ! Bois une potion ou va te reposer. »"
+[[hints]]
+when = "!carte_prise"
+text = "« Lila, sur la place du village, a quelque chose pour toi. »"
+[[hints]]
+when = "!gobelin_parti"
+text = "« Un gobelin grognon garde la forêt. Et si tu lui disais bonjour ? »"
+[[hints]]
+when = "!ronces epee"
+text = "« Des ronces dans la clairière ! Ton épée peut les couper. »"
+[[hints]]
+when = "!ronces"
+text = "« Des ronces dans la clairière ! Faufile-toi, et si ça pique, réessaie. »"
+[[hints]]
+when = "!troll_parti"
+text = "« Le troll du pont est très, très chatouilleux... »"
+[[hints]]
+when = "!pont_ok ruse"
+text = "« Il manque des planches au pont. Lance ta corde ! »"
+[[hints]]
+when = "!pont_ok magie"
+text = "« Il manque des planches au pont. Un sort de plume te ferait flotter... ou saute ! »"
+[[hints]]
+when = "!pont_ok"
+text = "« Il manque des planches au pont. Prends ton élan et saute ! »"
+[[hints]]
+when = "!chauve_partie"
+text = "« Dans la grotte vit une chauve-souris. Elle a peur du noir, la pauvre. »"
+[[hints]]
+when = "!grimpe magie"
+text = "« Une lumière magique montrerait le chemin dans la grotte ! »"
+[[hints]]
+when = "!grimpe"
+text = "« Escalade la paroi de la grotte, ou tâte la roche pour trouver des prises. »"
+[[hints]]
+when = "!golem_parti"
+text = "« Le golem de la tour a tellement sommeil... Une berceuse ? »"
+[[hints]]
+when = "!porte magie"
+text = "« Ton grimoire sait lire les runes de la porte. »"
+[[hints]]
+when = "!porte"
+text = "« Les portes magiques aiment les mots polis... Essaie de lire les runes. »"
+[[hints]]
+when = "!journal"
+text = "« Regarde les dessins sur les murs de l'escalier. »"
+[[hints]]
+when = "!dragon_ok has:carte"
+text = "« Le dragon est tout seul. L'invitation de Lila lui ferait tellement plaisir ! »"
+[[hints]]
+when = "!dragon_ok"
+text = "« Le dragon est triste, pas méchant. Parle-lui ! Et repose-toi avant. »"
+[[hints]]
+text = "« Tu as les lampions ! Vite, rentre au village pour la fête ! »"
+
+# ---------------------------------------------------------------- art
+[sprites]
+gobelin = [
+  "...RRR...",
+  "..RRRRR..",
+  "G.GGGGG.G",
+  "GGKGGGKGG",
+  ".GGGGGGG.",
+  "..GWWWG..",
+  "..OOOOO..",
+  ".GOOOOOG.",
+  "..O...O..",
+  ".oo...oo.",
+]
+troll = [
+  "...oooooo...",
+  "..GGGGGGGG..",
+  ".GGKGGGGKGG.",
+  ".GGGGGGGGGG.",
+  ".GGWGGGGWGG.",
+  "..GGGGGGGG..",
+  ".OOOOOOOOOO.",
+  "GOOOOOOOOOOG",
+  "GGOOOOOOOOGG",
+  "G.OOOOOOOO.G",
+  "..gggggggg..",
+  "..gg....gg..",
+  "..gg....gg..",
+  ".ggg....ggg.",
+]
+golem = [
+  "...AAAAAA...",
+  "..AgAAAAgA..",
+  "..AYAAAAYA..",
+  "..AAAAAAAA..",
+  "...AKKKKA...",
+  ".AAAAAAAAAA.",
+  "AAAAgAAAAAAA",
+  "AAAAAAAAgAAA",
+  "AA.AAAAAA.AA",
+  "AA.AAAAAA.AA",
+  "...AAAAAA...",
+  "..AAA..AAA..",
+  "..AAA..AAA..",
+]
+dragon = [
+  "............Y..Y....",
+  "...........RRRRR....",
+  "..........RRWKRRR...",
+  "..........RRRRRRRRR.",
+  "....F.F...RRRRRRR...",
+  "...FFFFF..RRRR......",
+  "..FFFFFF.RRRR.......",
+  ".FFFFFRRRRRRRR......",
+  "R....RRRYYYRRR......",
+  "RR..RRRRYYYRRR......",
+  ".RRRRRRRYYYRR.......",
+  "..RRRRRRRRRR........",
+  "....RR....RR........",
+  "....rr....rr........",
+]
+lampion = [
+  "..K..",
+  ".RRR.",
+  "RYRYR",
+  "RYRYR",
+  ".RRR.",
+  "..Y..",
+]
+mamie = [
+  "...WWWW...",
+  "..WWWWWW..",
+  "..PPPPPP..",
+  "..PKPPKP..",
+  "...PPPP...",
+  "..RRRRRR..",
+  ".PRWWWWRP.",
+  ".PRWWWWRP.",
+  "..RRRRRR..",
+  "..RRRRRR..",
+  "..KK..KK..",
+]
+lila = [
+  "..YYYYYY..",
+  ".YYYYYYYY.",
+  ".YPPPPPPY.",
+  ".YPKPPKPY.",
+  "..PPPPPP..",
+  "..BBBBBB..",
+  ".PBBBBBBP.",
+  ".PBBBBBBP.",
+  ".BBBBBBBB.",
+  "BBBBBBBBBB",
+  "..PP..PP..",
+]
+ronces = [
+  "..g...g.g...g..",
+  ".gRg.gggRg.gRg.",
+  "ggggggRgggggggg",
+  "gRggggggggRgggg",
+  "ggggRggggggggRg",
+  "ggggggggRgggggg",
+]
+feu = [
+  "..F..",
+  ".FYF.",
+  "FYYYF",
+  "oFoFo",
+  "ooooo",
+]
+
+[icons]
+epee = [
+  "............",
+  "..........W.",
+  ".........WA.",
+  "........WA..",
+  ".......WA...",
+  "..Y...WA....",
+  "...Y.WA.....",
+  "....YY......",
+  "...OoY......",
+  "..Oo........",
+]
+
+# ---------------------------------------------------------------- rooms
+[rooms.auberge]
+title = "L'auberge"
+text = "L'auberge sent la soupe chaude. Mamie Brioche soupire : « Le dragon a pris nos lampions ! Qui va partir les chercher ? »"
+art = [
+  ["room", "wood", "wood", 38],
+  ["window", 8, 8, 14, 12],
+  ["rect", "A", 54, 18, 76, 38], ["rect", "K", 58, 26, 72, 38], ["sprite", "feu", 63, 32],
+  ["rect", "o", 0, 4, 79, 6],
+  ["sprite", "owl", 30, 7],
+  ["sprite", "mamie", 34, 26],
+  ["sprite", "knight", 16, 26, {when = "epee"}],
+  ["sprite", "witch", 16, 26, {tint = {K = "B"}, when = "magie"}],
+  ["sprite", "kid", 16, 27, {when = "ruse"}],
+]
+[[rooms.auberge.texts]]
+when = "!epee !magie !ruse"
+text = "Mamie Brioche soupire : « Le dragon a pris nos lampions ! » Plume la chouette hulule. Choisis ton talent pour partir à l'aventure."
+[[rooms.auberge.actions]]
+label = "L'épée"
+when = "!epee !magie !ruse"
+do = ["class epee"]
+say = "Tu prends l'épée de bois de Papi Jo. Force +3 ! Plume te donne une plume : touche-la pour un conseil."
+[[rooms.auberge.actions]]
+label = "La magie"
+when = "!epee !magie !ruse"
+do = ["class magie"]
+say = "Tu ouvres le vieux grimoire de l'auberge. Magie +3 ! Plume te donne une plume : touche-la pour un conseil."
+[[rooms.auberge.actions]]
+label = "La ruse"
+when = "!epee !magie !ruse"
+do = ["class ruse"]
+say = "Tu enroules une corde à crochet sur ton épaule. Ruse +3 ! Plume te donne une plume : touche-la pour un conseil."
+[[rooms.auberge.actions]]
+label = "Sortir au village"
+when = "epee | magie | ruse"
+go = "place"
+[[rooms.auberge.actions]]
+label = "Dormir"
+when = "epee | magie | ruse"
+do = ["rest"]
+say = "Zzz... Un petit dodo près du feu. Tes PV sont au maximum !"
+[[rooms.auberge.actions]]
+label = "Demander à Plume"
+when = "epee | magie | ruse"
+do = ["hint"]
+say = "Plume hulule :"
+
+[rooms.place]
+title = "La place"
+text = "Sur la place, les fils des lampions pendent, tout vides. Lila prépare la fête quand même. La forêt commence au bout du chemin."
+art = [
+  ["sky", "dusk", 30], ["ground", "dirt", 36],
+  ["house", 2, 16, 22, 20, "W", "r"], ["house", 58, 18, 20, 18, "O", "o"],
+  ["line", "K", 24, 14, 58, 18], ["line", "K", 24, 14, 40, 22], ["line", "K", 40, 22, 58, 18],
+  ["sprite", "lila", 36, 25],
+]
+[[rooms.place.actions]]
+label = "Parler à Lila"
+when = "!carte_prise"
+do = ["give carte", "set carte_prise"]
+say = "Lila : « Tiens, une invitation pour la fête. Donne-la à quelqu'un qui est tout seul ! »"
+[[rooms.place.actions]]
+label = "Parler à Lila"
+when = "carte_prise"
+say = "Lila : « Sans lampions, la fête sera toute noire... Je compte sur toi ! »"
+[[rooms.place.actions]]
+label = "Chez l'herboriste"
+go = "herboriste"
+[[rooms.place.actions]]
+label = "Vers la forêt"
+go = "foret"
+[[rooms.place.actions]]
+label = "Auberge"
+go = "auberge"
+
+[rooms.herboriste]
+title = "L'herboriste"
+text = "Ça sent la menthe et le miel. Mère Thym remue un chaudron. « Mes potions guérissent les bobos. Une à la fois, hein ! »"
+art = [
+  ["room", "plaster", "wood", 38],
+  ["rect", "o", 4, 10, 30, 11], ["rect", "o", 4, 22, 30, 23],
+  ["sprite", "bottle", 6, 1], ["sprite", "bottle", 16, 1], ["sprite", "bottle", 22, 13],
+  ["ellipse", "K", 46, 32, 70, 44], ["ellipse", "G", 48, 32, 68, 36],
+  ["sprite", "witch", 34, 26, {tint = {K = "g"}}],
+]
+[[rooms.herboriste.actions]]
+label = "Prendre une potion"
+when = "!has:potion"
+do = ["give potion"]
+say = "Mère Thym : « Une potion verte. Touche-la dans ton sac pour la boire : +3 PV ! »"
+[[rooms.herboriste.actions]]
+label = "Retour à la place"
+go = "place"
+
+[rooms.foret]
+title = "L'orée du bois"
+text = "Le chemin entre dans la forêt. Grognon le gobelin est planté au milieu, les bras croisés."
+art = [
+  ["sky", "day", 26], ["ground", "grass", 40],
+  ["tree", "pine", 6, 42, 34], ["tree", "round", 22, 42, 26], ["tree", "pine", 64, 42, 34], ["tree", "round", 76, 42, 24],
+  ["rect", "O", 34, 40, 50, 49],
+  ["sprite", "gobelin", 38, 26, {scale = 2, when = "!gobelin_parti"}],
+  ["sprite", "gobelin", 66, 36, {when = "gobelin_ami"}],
+]
+[[rooms.foret.texts]]
+when = "gobelin_ami"
+text = "Grognon le gobelin te fait coucou. « Bonjour ! Bonjour ! » Il adore ça, maintenant. Le chemin file vers la clairière."
+[[rooms.foret.texts]]
+when = "gobelin_parti"
+text = "Le chemin est libre. On entend Grognon bougonner dans un buisson. Le chemin file vers la clairière."
+[[rooms.foret.actions]]
+label = "Avancer"
+when = "!gobelin_parti"
+do = ["fight gobelin"]
+[[rooms.foret.actions]]
+label = "Vers la clairière"
+when = "gobelin_parti"
+go = "clairiere"
+[[rooms.foret.actions]]
+label = "Retour au village"
+go = "place"
+
+[rooms.clairiere]
+title = "La clairière"
+text = "Un petit feu de camp brûle au milieu des champignons. Au fond, un mur de ronces cache le chemin de la rivière."
+art = [
+  ["sky", "day", 22], ["ground", "grass", 30],
+  ["tree", "round", 8, 32, 22], ["tree", "pine", 72, 32, 26],
+  ["sprite", "ronces", 50, 24, {scale = 2, when = "!ronces"}],
+  ["sprite", "feu", 20, 38, {scale = 2}],
+  ["dot", "R", 40, 44], ["dot", "R", 44, 46], ["dot", "W", 41, 44],
+  ["sprite", "knight", 32, 30, {when = "epee"}],
+  ["sprite", "witch", 32, 30, {tint = {K = "B"}, when = "magie"}],
+  ["sprite", "kid", 32, 31, {when = "ruse"}],
+]
+[[rooms.clairiere.texts]]
+when = "ronces"
+text = "Le petit feu de camp crépite au milieu des champignons. Un passage traverse les ronces vers la rivière."
+[[rooms.clairiere.actions]]
+label = "Couper les ronces"
+when = "!ronces has:epee"
+do = ["set ronces"]
+say = "Zip ! Zap ! Ton épée ouvre un beau passage dans les ronces."
+[[rooms.clairiere.actions]]
+label = "Se faufiler"
+when = "!ronces"
+roll = "ruse 9"
+win = {say = "Tu te glisses entre les épines sans une égratignure ! Le passage est ouvert.", do = ["set ronces"]}
+fail = {say = "Aïe, ça pique ! Tu recules. Essaie encore."}
+[[rooms.clairiere.actions]]
+label = "Faire une sieste"
+do = ["rest"]
+say = "Tu fais une sieste près du feu. PV au maximum ! Si tu tombes, tu te réveilleras ici."
+[[rooms.clairiere.actions]]
+label = "Vers la rivière"
+when = "ronces"
+go = "pont"
+[[rooms.clairiere.actions]]
+label = "Retour à l'orée"
+go = "foret"
+
+[rooms.pont]
+title = "Le vieux pont"
+text = "Un vieux pont de bois passe la rivière. Il lui manque des planches au milieu ! Gloussard le troll est assis dessus."
+art = [
+  ["sky", "day", 22], ["ground", "grass", 28], ["sea", 36],
+  ["rect", "O", 0, 30, 30, 33], ["rect", "O", 50, 30, 79, 33, {when = "!pont_ok"}],
+  ["rect", "O", 31, 30, 49, 33, {when = "pont_ok"}],
+  ["rect", "O", 50, 30, 79, 33, {when = "pont_ok"}],
+  ["line", "o", 0, 26, 30, 26], ["line", "o", 50, 26, 79, 26],
+  ["sprite", "troll", 8, 16, {when = "!troll_parti"}],
+  ["sprite", "troll", 58, 38, {when = "troll_ami"}],
+]
+[[rooms.pont.texts]]
+when = "pont_ok"
+text = "Le vieux pont est réparé : Gloussard a posé des planches neuves. De l'autre côté, la montagne t'attend."
+[[rooms.pont.texts]]
+when = "troll_parti"
+text = "Plus de troll sur le pont ! Mais il manque toujours des planches au milieu. Comment passer de l'autre côté ?"
+[[rooms.pont.actions]]
+label = "Traverser"
+when = "!troll_parti"
+do = ["fight troll"]
+[[rooms.pont.actions]]
+label = "Lancer la corde"
+when = "troll_parti !pont_ok has:corde"
+do = ["set pont_ok", "take corde"]
+say = "Ton crochet s'accroche de l'autre côté. Hop, tu passes ! Gloussard, épaté, pose des planches neuves pour le retour."
+[[rooms.pont.actions]]
+label = "Sort de plume"
+when = "troll_parti !pont_ok magie"
+roll = "magie 7"
+win = {say = "Pouf ! Tu flottes comme une bulle de savon jusqu'à l'autre côté ! Gloussard pose des planches pour le retour.", do = ["set pont_ok"]}
+fail = {say = "Pfff... Le sort fait juste voler ton chapeau. Essaie encore !"}
+[[rooms.pont.actions]]
+label = "Sauter le trou"
+when = "troll_parti !pont_ok"
+roll = "force 9"
+win = {say = "Hop ! Tu atterris de l'autre côté. Gloussard, épaté, pose des planches neuves pour le retour.", do = ["set pont_ok"]}
+fail = {say = "Tu prends ton élan... et tu t'arrêtes au bord. Trop loin ! Respire et réessaie."}
+[[rooms.pont.actions]]
+label = "Vers la montagne"
+when = "pont_ok"
+go = "montagne"
+[[rooms.pont.actions]]
+label = "Retour"
+go = "clairiere"
+
+[rooms.montagne]
+title = "La montagne"
+text = "Au pied de la montagne, une grotte ouvre sa grande bouche noire. Tout là-haut, une tour fume... C'est la tour du dragon !"
+art = [
+  ["sky", "dusk", 34], ["mountains", 38],
+  ["rect", "A", 58, 4, 64, 16], ["poly", "r", [56, 4, 61, 0, 66, 4]], ["dot", "A", 62, 1],
+  ["ground", "rock", 38],
+  ["cave", 26, 22, 28, 20],
+  ["sprite", "sign", 60, 36],
+]
+[[rooms.montagne.actions]]
+label = "Dans la grotte"
+go = "grotte"
+[[rooms.montagne.actions]]
+label = "Lire le panneau"
+say = "Le panneau dit : « Tour du dragon : par la grotte, puis tout en haut. Défense de chatouiller les trolls. »"
+[[rooms.montagne.actions]]
+label = "Retour au pont"
+go = "pont"
+
+[rooms.grotte]
+title = "La grotte"
+text = "Il fait sombre. Des cristaux brillent un peu. Tout au fond, une paroi monte vers la tour. Quelque chose couine là-haut..."
+art = [
+  ["fill", "K"], ["ellipse", "o", 2, 4, 77, 54],
+  ["ellipse", "K", 62, 4, 78, 14],
+  ["sprite", "crystal", 8, 38, {tint = {I = "F"}}], ["sprite", "crystal", 66, 40], ["sprite", "crystal", 14, 20],
+  ["sprite", "bat", 34, 6, {tint = {K = "N"}, when = "!chauve_partie"}],
+  ["line", "Y", 54, 46, 70, 10, {when = "grimpe"}], ["line", "Y", 58, 46, 74, 10, {when = "grimpe"}],
+  ["sprite", "knight", 24, 36, {when = "epee"}],
+  ["sprite", "witch", 24, 36, {tint = {K = "B"}, when = "magie"}],
+  ["sprite", "kid", 24, 37, {when = "ruse"}],
+]
+[[rooms.grotte.texts]]
+when = "grimpe"
+text = "Les cristaux brillent doucement. Un chemin monte le long de la paroi jusqu'à la sortie, là-haut."
+[[rooms.grotte.texts]]
+when = "chauve_partie"
+text = "Les cristaux brillent un peu. La paroi du fond monte tout droit vers la sortie. Comment grimper là-haut ?"
+[[rooms.grotte.actions]]
+label = "Avancer"
+when = "!chauve_partie"
+do = ["fight chauve"]
+[[rooms.grotte.actions]]
+label = "Lumière magique"
+when = "chauve_partie !grimpe has:grimoire"
+do = ["set grimpe"]
+say = "« Lumi-lumette ! » Une boule de lumière éclaire la grotte... et un escalier caché dans la roche !"
+[[rooms.grotte.actions]]
+label = "Escalader la paroi"
+when = "chauve_partie !grimpe"
+roll = "force 9"
+win = {say = "Tu grimpes, tu grimpes... et tu attaches une échelle de lianes pour la suite !", do = ["set grimpe"]}
+fail = {say = "Oups, tu glisses ! Tu te retrouves sur les fesses. Essaie encore."}
+[[rooms.grotte.actions]]
+label = "Tâter la roche"
+when = "chauve_partie !grimpe"
+roll = "ruse 9"
+win = {say = "Tu trouves des trous dans la roche, comme une échelle cachée. Tu montes sans peine !", do = ["set grimpe"]}
+fail = {say = "La roche est toute lisse par ici. Cherche encore !"}
+[[rooms.grotte.actions]]
+label = "Sortir en haut"
+when = "grimpe"
+go = "tour"
+[[rooms.grotte.actions]]
+label = "Retour dehors"
+go = "montagne"
+
+[rooms.tour]
+title = "La tour"
+text = "Te voilà en haut de la montagne, devant la tour du dragon. Un énorme golem de pierre garde la porte."
+art = [
+  ["sky", "dusk", 40], ["ground", "rock", 42],
+  ["rect", "A", 46, 2, 76, 42], ["poly", "r", [42, 4, 61, 0, 80, 4]],
+  ["door", 54, 22, 14, 20, "o", {when = "!porte"}],
+  ["rect", "Y", 54, 22, 67, 41, {when = "porte"}],
+  ["dot", "Y", 56, 18], ["dot", "Y", 60, 17], ["dot", "Y", 64, 18],
+  ["sprite", "golem", 14, 16, {scale = 2, when = "!golem_parti"}],
+  ["sprite", "golem", 12, 30, {when = "golem_parti"}],
+]
+[[rooms.tour.texts]]
+when = "porte"
+text = "La porte de la tour est grande ouverte. Une lumière dorée descend l'escalier."
+[[rooms.tour.texts]]
+when = "golem_dort"
+text = "Le golem ronfle comme un orage. Sur la porte, des runes brillent : on dirait une formule magique."
+[[rooms.tour.texts]]
+when = "golem_parti"
+text = "Le golem boude dans son coin. Sur la porte, des runes brillent : on dirait une formule magique."
+[[rooms.tour.actions]]
+label = "Approcher"
+when = "!golem_parti"
+do = ["fight golem"]
+[[rooms.tour.actions]]
+label = "Lire les runes"
+when = "golem_parti !porte has:grimoire"
+do = ["set porte"]
+say = "Ton grimoire traduit : « Ouvre-toi, s'il te plaît ! » Tu le dis bien fort. La porte s'ouvre."
+[[rooms.tour.actions]]
+label = "Déchiffrer"
+when = "golem_parti !porte"
+roll = "ruse 10"
+win = {say = "Tu devines : les runes disent « s'il te plaît » ! Tu le dis bien fort et la porte s'ouvre.", do = ["set porte"]}
+fail = {say = "Ces runes sont difficiles... Tu reconnais juste un mot : « plaît ». Une formule polie ?", do = ["set indice"]}
+[[rooms.tour.actions]]
+label = "« S'il te plaît »"
+when = "golem_parti !porte indice"
+do = ["set porte"]
+say = "« Porte, ouvre-toi, s'il te plaît ! » Clic ! La porte s'ouvre. La politesse, c'est magique."
+[[rooms.tour.actions]]
+label = "Entrer"
+when = "porte"
+go = "escalier"
+[[rooms.tour.actions]]
+label = "Redescendre"
+go = "grotte"
+
+[rooms.escalier]
+title = "L'escalier"
+text = "Un escalier tourne, tourne... Sur les murs, plein de dessins faits avec une griffe. Tout en haut, quelqu'un renifle."
+art = [
+  ["room", "stone", "stone", 44],
+  ["poly", "o", [0, 44, 0, 36, 20, 36, 20, 28, 40, 28, 40, 20, 60, 20, 60, 12, 80, 12, 80, 44]],
+  ["line", "K", 20, 36, 20, 44], ["line", "K", 40, 28, 40, 44], ["line", "K", 60, 20, 60, 44],
+  ["sprite", "dragon", 4, 6],
+  ["box", "W", 2, 4, 26, 22],
+  ["torch", 70, 26],
+  ["sprite", "knight", 46, 8, {when = "epee"}],
+  ["sprite", "witch", 46, 8, {tint = {K = "B"}, when = "magie"}],
+  ["sprite", "kid", 46, 9, {when = "ruse"}],
+]
+[[rooms.escalier.actions]]
+label = "Voir les dessins"
+do = ["set journal"]
+say = "Partout, le dragon s'est dessiné tout seul, à regarder la fête de loin. Sous chaque dessin : « Moi aussi, j'aimerais venir... »"
+[[rooms.escalier.actions]]
+label = "Se reposer"
+do = ["rest"]
+say = "Tu t'assois sur une marche et tu souffles un peu. PV au maximum ! Si tu tombes, tu te réveilleras ici."
+[[rooms.escalier.actions]]
+label = "Monter au sommet"
+go = "sommet"
+[[rooms.escalier.actions]]
+label = "Redescendre"
+go = "tour"
+
+[rooms.sommet]
+title = "Le sommet"
+text = "Tout en haut, le dragon Braisou couve une montagne de lampions. Il te voit et gonfle ses joues pour faire peur."
+art = [
+  ["room", "stone", "stone", 40], ["window", 8, 8, 12, 14],
+  ["sprite", "lampion", 56, 34], ["sprite", "lampion", 62, 36, {tint = {R = "F"}}], ["sprite", "lampion", 68, 33],
+  ["sprite", "lampion", 74, 36, {tint = {R = "B"}}], ["sprite", "lampion", 60, 42, {tint = {R = "G"}}],
+  ["sprite", "lampion", 70, 42], ["sprite", "lampion", 66, 28, {tint = {R = "F"}}],
+  ["sprite", "dragon", 18, 12, {scale = 2}],
+]
+[[rooms.sommet.texts]]
+when = "dragon_ami"
+text = "Braisou sourit de toutes ses dents. « Tu veux bien de moi à la fête ? Monte sur mon dos, je t'emmène ! »"
+[[rooms.sommet.texts]]
+when = "dragon_boude"
+text = "Le dragon boude dans un coin. Les lampions sont à toi. Il ne reste plus qu'à les rapporter au village."
+[[rooms.sommet.texts]]
+when = "journal"
+text = "Le dragon Braisou couve les lampions. Il gonfle ses joues pour faire peur... mais toi, tu as vu ses dessins."
+[[rooms.sommet.actions]]
+label = "Offrir la carte"
+when = "!dragon_ok has:carte"
+do = ["take carte", "set dragon_ok", "set dragon_ami", "xp 2"]
+say = "Le dragon lit la carte. « Pour moi ? Une vraie invitation ? » Il pleure de joie et te rend les lampions."
+[[rooms.sommet.actions]]
+label = "Défier le dragon"
+when = "!dragon_ok"
+do = ["fight dragon"]
+[[rooms.sommet.actions]]
+label = "Offrir la carte"
+when = "dragon_boude has:carte"
+do = ["take carte", "clear dragon_boude", "set dragon_ami"]
+say = "Le dragon renifle. « Tu m'invites ? Même après tout ça ? » Il sèche ses larmes et sourit enfin."
+[[rooms.sommet.actions]]
+label = "Voler au village"
+when = "dragon_ami"
+go = "ciel"
+[[rooms.sommet.actions]]
+label = "Rentrer à pied"
+when = "dragon_boude"
+go = "fete"
+say = "Tu ramènes les lampions au village, un grand panier sur le dos. La nuit tombe, juste à temps !"
+[[rooms.sommet.actions]]
+label = "Redescendre"
+when = "!dragon_ok"
+go = "escalier"
+
+[rooms.ciel]
+title = "Dans le ciel"
+text = "Wouh ! Braisou vole au-dessus de la forêt, du pont et de la clairière. Tout en bas, le village t'attend."
+art = [
+  ["sky", "dusk", 49], ["stars", 3], ["moon", 66, 6],
+  ["mountains", 49],
+  ["sprite", "dragon", 18, 14, {scale = 2}],
+  ["sprite", "kid", 34, 13],
+]
+[[rooms.ciel.actions]]
+label = "Atterrir"
+go = "fete"
+
+[rooms.fete]
+title = "La fête !"
+final = true
+text = "Braisou allume les lampions d'un souffle doré. Tout le village applaudit ! Ce soir, personne n'est tout seul. Bravo !"
+art = [
+  ["sky", "night", 30], ["stars", 5], ["ground", "dirt", 38],
+  ["house", 2, 18, 20, 20, "W", "r"], ["house", 60, 20, 18, 18, "O", "o"],
+  ["line", "K", 22, 12, 60, 16],
+  ["sprite", "lampion", 26, 12], ["sprite", "lampion", 34, 13, {tint = {R = "F"}}],
+  ["sprite", "lampion", 42, 14, {tint = {R = "B"}}], ["sprite", "lampion", 50, 15, {tint = {R = "G"}}],
+  ["sprite", "dragon", 26, 24],
+  ["sprite", "lila", 50, 28],
+  ["sprite", "gobelin", 64, 39, {when = "gobelin_ami"}],
+  ["sprite", "troll", 4, 35, {when = "troll_ami"}],
+]
+[[rooms.fete.texts]]
+when = "dragon_boude"
+text = "Les lampions brillent, mais le dragon boude au bout de la place... Lila lui tend une invitation. Il sourit enfin ! Bravo !"

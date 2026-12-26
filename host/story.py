@@ -12,6 +12,10 @@ A game is a module (or any object) providing:
     counter(s)             -> short text shown on the picture (e.g. "Cartes 2/6"), or None
     START_TEXT (optional)  -> text shown at the very start instead of describe()
 
+An action may leave dice rolls in s["rolls"] (a list of dicts with who
+"hero"/"foe", die, ok, label, line, verdict): the screen animates each roll
+over the picture before showing the message.
+
 The screen: picture on top, title, up to five lines of text, action buttons
 (more than four are paged with a "Suite" button), and the stash. Tap the
 picture to read the room again.
@@ -153,6 +157,41 @@ class Screen:
                     b.image(x + (w - ITEM_W * 2) // 2, y + (h - ITEM_H * 2) // 2,
                             g.icon(s["stash"][i], s), scale=2)
 
+    def show_rolls(self, s):
+        """Animate the dice rolls an action made, one after the other."""
+        rolls = s.pop("rolls", None)
+        if not rolls:
+            return
+        b = self.b
+        for r in rolls:
+            hero = r["who"] == "hero"
+            face, edge = (rgb(255, 212, 72), rgb(150, 100, 20)) if hero else \
+                         (rgb(220, 70, 60), rgb(110, 20, 20))
+            b.fill_round_rect(30, 8, 180, 134, 10, UI_BG)
+            b.text(120 - len(r["label"]) * 6, 14, r["label"], size=2, fg=TITLE)
+            cx, cy, rad = 120, 66, 30
+            pts = [(cx + int(rad * c), cy + int(rad * d)) for c, d in
+                   ((0, -1), (0.87, -0.5), (0.87, 0.5), (0, 1), (-0.87, 0.5), (-0.87, -0.5))]
+            for i in range(6):          # a hexagon: the outline of a d20
+                b.fill_triangle(cx, cy, *pts[i], *pts[(i + 1) % 6], edge)
+            inner = [(cx + (x - cx) * 4 // 5, cy + (y - cy) * 4 // 5) for x, y in pts]
+            for i in range(6):
+                b.fill_triangle(cx, cy, *inner[i], *inner[(i + 1) % 6], face)
+            for n in [random.randint(1, 20) for _ in range(5)] + [r["die"]]:
+                b.fill_rect(cx - 18, cy - 10, 36, 21, face)
+                t = str(n)
+                b.text(cx - len(t) * 9, cy - 10, t, size=3, fg=rgb(30, 24, 20), bg=face)
+                time.sleep(0.07)
+            big = len(r["line"]) * 12 <= 176
+            b.text(120 - len(r["line"]) * (6 if big else 3), 102 if big else 106, r["line"],
+                   size=2 if big else 1, fg=UI_FG)
+            v = r["verdict"]
+            b.text(120 - len(v) * 6, 122, v, size=2,
+                   fg=rgb(120, 230, 120) if r["ok"] == hero else rgb(255, 120, 100))
+            time.sleep(1.0)
+        self.last.pop("art", None)      # redraw the picture under the dice
+        self.last.pop("badge", None)
+
     def button(self, i, label, bg, fg):
         x, y, w, h = btn_rect(i)
         self.b.fill_round_rect(x, y, w, h, 5, bg)
@@ -181,10 +220,14 @@ class Screen:
                 if fn is None:          # "Suite": next page of actions
                     self.page += 1
                     return self.last.get("text")
-                return fn(s) or g.describe(s)
+                msg = fn(s)
+                self.show_rolls(s)
+                return msg or g.describe(s)
         for i, name in enumerate(list(s["stash"])):
             if inside(x, y, slot_rect(i)):
-                return g.use_item(s, name)
+                msg = g.use_item(s, name)
+                self.show_rolls(s)
+                return msg
         if y < 150:
             return g.describe(s)
         return None
@@ -271,6 +314,7 @@ def random_games(game, n=3000, steps=400, seed=1, won=lambda s: False):
             kind, c = rng.choice(choices)
             before = copy.deepcopy(s)
             msg = c[1](s) if kind == "act" else game.use_item(s, c)
+            s.pop("rolls", None)
             check_message((before["room"], c[0] if kind == "act" else c), msg)
             if won(s):
                 wins += 1

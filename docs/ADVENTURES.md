@@ -187,6 +187,89 @@ lighthouse = ["..R..", ".WWW.", ".RRR.", ".WWW.", ".RRR."]
 shell = ["............", "....FFFF....", ...]
 ```
 
+## Heroes, dice and fights (optional)
+
+Add a `[hero]` table and the adventure becomes a little role-playing game:
+the hero has hit points and stats, actions can roll a d20, and monsters
+fight back. The badge on the picture then shows `PV 5/8  Niv 2`. Nothing
+here is needed for a plain adventure.
+
+```toml
+[hero]
+hp = 6                                    # starting (and maximum) hit points
+stats = {force = 0, magie = 0, ruse = 0}  # every stat the adventure uses
+levels = [2, 5]                           # xp for level 2, 3: +2 max HP, +1 best stat
+inn = "auberge"                           # where a knocked-out hero wakes up
+ko = "Pouf ! Une petite sieste..."        # optional: the knock-out message
+level = "Niveau {n} ! Bravo !"            # optional: the level-up message
+
+[classes.guerriere]                       # effect "class guerriere" picks it
+stats = {force = 3, ruse = 1}             # added on top of hero.stats
+hp = 8
+stash = ["epee"]                          # starting items
+```
+
+Picking a class also sets a flag of the same name (`when = "guerriere"`).
+The stat names `force`, `magie` and `ruse` are what fights use; in English
+write `strength`, `magic` and `wits` and set `strength = "strength"`,
+`magic = "magic"` and `wits = "wits"` in `[hero]`.
+
+**Dice checks.** An action with `roll = "force 12"` rolls d20 + force
+against 12 (a 20 always works, a 1 always fails), then runs `win` or `fail`,
+each a table of `say`, `do` and `go`. The action's own `say` and `do` run
+first. The roll is animated on the board. Let a failed roll be tried again
+(keep the action available): never lock progress behind luck.
+
+```toml
+[[rooms.pont.actions]]
+label = "Sauter le ruisseau"
+when = "!saute"
+roll = "force 10"
+win = {say = "Hop ! De l'autre côté.", do = ["set saute"]}
+fail = {say = "Plouf ! Les pieds mouillés. On réessaie ?"}
+```
+
+**Fights.** The effect `fight gobelin` starts a fight with `[monsters.gobelin]`.
+The screen then shows the monster's art, title and text, and the buttons
+Attaquer (d20 + force against `armor`, 1 damage, 2 on a 20), Lancer un sort
+(only if magie > 0: d20 + magie, 2 damage), Parler (only if the monster has
+`talk`: d20 + ruse against `talk`; success makes it a friend at once) and
+Fuir (back to the room, the monster at full HP). After each move the
+monster rolls d20 against `to_hit` and takes `damage` HP. At 0 HP the hero
+wakes up at the inn (or the last `rest`), healed, keeping items: no game
+over. Items can be used during a fight (a potion with `do = ["heal 3"]`).
+
+```toml
+[monsters.gobelin]
+name = "Le gobelin"              # used in sentences: "Le gobelin te rate."
+title = "Un gobelin !"           # screen title (20 characters)
+text = "Un gobelin grognon te barre la route."
+art = [["fill", "g"], ["sprite", "dino", 30, 20, {tint = {G = "R"}}]]
+hp = 3                           # 2-5 for kids
+armor = 10                       # what Attaquer and Lancer un sort must reach
+to_hit = 13                      # what the monster must roll: higher is gentler
+damage = 1
+xp = 1
+talk = 12                        # optional: makes "Parler" available
+talk_label = "Offrir un gâteau"  # optional: the Parler button's label
+flee = true                      # false: no Fuir (a boss)
+win = {say = "Le gobelin s'enfuit en pleurnichant.", do = ["set gobelin_parti"]}
+friend = {say = "Le gobelin rit et te laisse passer.", do = ["set gobelin_parti"]}
+```
+
+`win` runs when its HP reach 0, `friend` when Parler works (`win` if
+there is no `friend`). Both must set whatever lets the story go on.
+
+More effects: `class NAME`, `fight MONSTER`, `heal 3` (or `heal` for full),
+`hurt 1`, `stat force 1`, `xp 2`, `rest` (full HP, and wake up here after a
+knock-out). More conditions: `stat:force>=2`, `hp<3`, `level>=2`.
+
+The checker plays the walkthrough with loaded dice (the hero always rolls
+20, monsters always 1), so a fight takes `ceil(hp / 2)` Attaquer steps in
+it. It also prints how often each class wins each fight at level 1; for
+young children keep every class above about 70%. Long fight messages are
+checked too: keep monster names short.
+
 ## Writing tips
 
 - One idea per room. Two or three puzzles per region; gate regions with an
